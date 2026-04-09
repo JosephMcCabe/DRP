@@ -18,6 +18,7 @@ enum class Opcode {
     CMP_PL,
     CMP_PZ,
     CMP_STR,
+    CMP_EQ_IMM,
 
     BT,
     BF,
@@ -29,11 +30,11 @@ struct DecodedInstruction {
     uint16_t raw = 0;
     uint32_t pc = 0;
 
-    std:: optional<uint8_t> rn;
-    std:: optional<uint8_t> rm;
-    std:: optional<uint32_t> imm;
-    std:: optional<uint32_t> disp;
-    std:: optional<uint32_t> target;
+    std::optional<uint8_t> rn;
+    std::optional<uint8_t> rm;
+    std::optional<int32_t> imm;
+    std::optional<int32_t> disp;
+    std::optional<uint32_t> target;
 
     bool isBranch = false;
     bool hasDelaySlot = false;
