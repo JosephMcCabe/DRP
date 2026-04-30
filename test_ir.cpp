@@ -208,5 +208,68 @@ int main() {
 
     std::cout << "PASS: AND lifted correctly\n\n";
     printBasicBlock(block);
+
+    // CLRT
+    // Encoding: 0000 0000 0000 1000
+    // -> 0x0008
+    decoded = decode(0x0008, 0x8C010030);
+
+    if (decoded.op != Opcode::CLRT) {
+        std::cout << "FAIL: decode did not produce CLRT\n";
+        return 1;
+    }
+
+    block = liftInstruction(decoded);
+
+    if (block.startPc != 0x8C010030) {
+        std::cout << "Fail: block startPC was wrong\n";
+        return 1;
+    }
+
+    if (block.instructions.size() != 2) {
+        std::cout << "FAIL: expected 2 IR instructions, got "
+                  << block.instructions.size() << "\n";
+        return 1;
+    }
+
+    // 0: Comment
+    if (block.instructions[0].op != IROpcode::Comment) {
+        std::cout << "FAIL: instruction 0 was not Comment\n";
+        return 1;
+    }
+
+    // 1: WriteReg SR_T, false
+    if (block.instructions[1].op != IROpcode::WriteReg) {
+        std::cout << "FAIL: instruction 1 was not WriteReg\n";
+        return 1;
+    }
+
+    if (!block.instructions[1].reg || *block.instructions[1].reg != Reg::SR_T) {
+        std::cout << "FAIL: instruction 1 did not write SR_T\n";
+        return 1;
+    }
+
+    if (!block.instructions[1].a) {
+        std::cout << "FAIL: instruction 1 had no source value\n";
+        return 1;
+    }
+
+    if (!block.instructions[1].a->isConst) {
+        std::cout << "FAIL: instruction 1 source was not a constant\n";
+        return 1;
+    }
+
+    if (block.instructions[1].a->type != IRType::U1) {
+        std::cout << "FAIL: instruction 1 source was not U1\n";
+        return 1;
+    }
+
+    if (block.instructions[1].a->constU32 != 0) {
+        std::cout << "FAIL: instruction 1 source was not false\n";
+        return 1;
+    }
+
+    std::cout << "PASS: CLRT lifted correctly\n\n";
+    printBasicBlock(block);
     return 0;
 }

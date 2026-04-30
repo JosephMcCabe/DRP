@@ -131,6 +131,13 @@ void liftAnd(IRBuilder& builder, const DecodedInstruction& insn) {
     builder.emitWriteReg(rn, result);
 }
 
+void liftClrt(IRBuilder& builder, const DecodedInstruction& insn) {
+
+    (void)insn;
+
+    builder.emitWriteReg(Reg::SR_T, IRValue::constantU1(false));
+}
+
 } // namespace
 
 BasicBlock liftInstruction(const DecodedInstruction& insn) {
@@ -150,6 +157,11 @@ BasicBlock liftInstruction(const DecodedInstruction& insn) {
         case Opcode::AND:
             builder.emitComment("Lifted AND");
             liftAnd(builder, insn);
+            break;
+
+        case Opcode::CLRT:
+            builder.emitComment("Lifted CLRT");
+            liftClrt(builder, insn);
             break;
 
         default:

@@ -117,5 +117,10 @@ DecodedInstruction decode(uint16_t word, uint32_t pc) {
         current.rm = m;
         return current;
     }
+
+    if (word == 0x0008) {
+        current.op = Opcode::CLRT;
+        return current;
+    }
     return current;
 }
