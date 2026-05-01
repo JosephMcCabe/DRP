@@ -40,3 +40,5 @@ struct DecodedInstruction {
     bool hasDelaySlot = false;
     bool isConditional = false;
 };
+
+DecodedInstruction decode(uint16_t word, uint32_t pc);

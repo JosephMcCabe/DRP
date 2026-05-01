@@ -91,3 +91,10 @@ struct BasicBlock {
     uint32_t startPc = 0;
     std::vector<IRInstruction> instructions;
 };
+
+std::string regToString(Reg reg);
+std::string irTypeToString(IRType type);
+std::string irOpcodeToString(IROpcode op);
+std::string irValueToString(const IRValue& value);
+void printIRInstruction(const IRInstruction& insn);
+void printBasicBlock(const BasicBlock& block);
