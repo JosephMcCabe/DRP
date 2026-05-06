@@ -57,6 +57,7 @@ std::string irOpcodeToString(IROpcode op) {
         case IROpcode::CmpStr32: return "CmpStr32";
         case IROpcode::Jump: return "Jump";
         case IROpcode::BranchIf: return "BranchIf";
+        case IROpcode::BranchIfFalse: return "BranchIfFalse";
         case IROpcode::Fallthrough: return "Fallthrough";
         case IROpcode::Comment: return "Comment";
         default: return "UnknownOpcode";
@@ -110,6 +111,23 @@ void printIRInstruction(const IRInstruction& insn) {
             }
             return;
 
+        case IROpcode::BranchIfFalse:
+            if (insn.a && insn.target) {
+                std::cout << " BRANCH_IF_FALSE("
+                          << irValueToString(*insn.a)
+                          << ", 0x" << std::hex << *insn.target << std::dec
+                          << ")\n";
+            }
+            return;
+        
+        case IROpcode::Fallthrough:
+            if (insn.target) {
+                std::cout << " FALLTHROUGH(0x"
+                          << std::hex << *insn.target << std::dec
+                          << ")\n";
+            }
+            return;
+        
         default:
             std::cout << "  " << irOpcodeToString(insn.op) << "\n";
             return;

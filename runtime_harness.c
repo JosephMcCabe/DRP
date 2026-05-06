@@ -8,23 +8,28 @@ typedef struct SH4CPU {
     uint8_t SR_T;
 } SH4CPU;
 
-void block_8C010000(SH4CPU* cpu);
+void block_8C010040(SH4CPU* cpu);
 
 int main(void) {
     SH4CPU cpu = {0};
 
-    cpu.R[1] = 3;
-    cpu.R[2] = 5;
+    printf("Testing BF block_8C010040\n\n");
 
-    printf("Before:\n");
-    printf("R1 = %u\n", cpu.R[1]);
-    printf("R2 = %u\n", cpu.R[2]);
+    cpu.PC = 0x8C010040;
+    cpu.SR_T = 0;
+    block_8C010040(&cpu);
 
-    block_8C010000(&cpu);
+    printf("Case 1: SR_T = 0\n");
+    printf("Expected PC = 0x8C010048\n");
+    printf("Actual PC   = 0x%08X\n\n", cpu.PC);
 
-    printf("\nAfter:\n");
-    printf("R1 = %u\n", cpu.R[1]);
-    printf("R2 = %u\n", cpu.R[2]);
+    cpu.PC = 0x8C010040;
+    cpu.SR_T = 1;
+    block_8C010040(&cpu);
+
+    printf("Case 2: SR_T = 1\n");
+    printf("Expected PC = 0x8C010042\n");
+    printf("Actual PC   = 0x%08X\n", cpu.PC);
 
     return 0;
 }

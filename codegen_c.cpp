@@ -111,6 +111,23 @@ void emitInstructionC(const IRInstruction& insn, std::ostream& out) {
                 << cValue(*insn.a) << " & " << cValue(*insn.b) << ";\n";
             return;
 
+        case IROpcode::BranchIfFalse:
+            if (!insn.a || !insn.target) {
+                throw std::runtime_error("Malformed BranchIfFalse IR");
+            }
+            out << "    if (" << cValue(*insn.a) << " == 0) {\n";
+            out << "        cpu->PC = " << *insn.target << "u;\n";
+            out << "        return;\n";
+            out << "    }\n";
+            return;
+
+        case IROpcode::Fallthrough:
+            if (!insn.target) {
+                throw std::runtime_error("Malformed Fallthrough IR");
+            }
+            out << "    cpu->PC = " << *insn.target << "u;\n";
+            return;
+
         default:
             throw std::runtime_error("Unsupported IR opcode in C backend");
     }
@@ -141,10 +158,10 @@ std::string generateCForBlock(const BasicBlock& block) {
         << std::dec << "(SH4CPU* cpu) {\n";
 
     for (uint32_t id : u1Temps) {
-        out << "    uint8_t t" << id << " = 0;\n";
+        out << "    " << cTypeFor(IRType::U1) << " t" << id << " = 0;\n";
     }
     for (uint32_t id : u32Temps) {
-        out << "    uint32_t t" << id << " = 0;\n";
+        out << "    " << cTypeFor(IRType::U32) << " t" << id << " = 0;\n";
     }
 
     if (!u1Temps.empty() || !u32Temps.empty()) {

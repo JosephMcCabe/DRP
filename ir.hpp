@@ -49,6 +49,7 @@ enum class IROpcode {
     // Control flow
     Jump,
     BranchIf,
+    BranchIfFalse,
     Fallthrough,
 
     // Metadata

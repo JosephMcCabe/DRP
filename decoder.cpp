@@ -122,5 +122,18 @@ DecodedInstruction decode(uint16_t word, uint32_t pc) {
         current.op = Opcode::CLRT;
         return current;
     }
+
+    if ((word & 0xFF00) == 0x8B00) {
+        int32_t disp = signExtend8(bits(word, 7, 0));
+
+        current.op = Opcode::BF;
+        current.disp = disp;
+        current.target = branchTarget(pc, disp);
+        current.isBranch = true;
+        current.isConditional = true;
+        current.hasDelaySlot = false;
+
+        return current;
+    }
     return current;
 }

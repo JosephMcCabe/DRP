@@ -7,14 +7,14 @@ typedef struct SH4CPU {
     uint8_t SR_T;
 } SH4CPU;
 
-void block_8C010000(SH4CPU* cpu) {
-    uint32_t t0 = 0;
-    uint32_t t1 = 0;
-    uint32_t t2 = 0;
+void block_8C010040(SH4CPU* cpu) {
+    uint8_t t0 = 0;
 
-    /* Lifted ADD */
-    t0 = cpu->R[1];
-    t1 = cpu->R[2];
-    t2 = t0 + t1;
-    cpu->R[1] = t2;
+    /* Lifted BF */
+    t0 = cpu->SR_T;
+    if (t0 == 0) {
+        cpu->PC = 2348875848u;
+        return;
+    }
+    cpu->PC = 2348875842u;
 }

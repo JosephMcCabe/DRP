@@ -84,6 +84,35 @@ public:
         block.instructions.push_back(insn);
     }
 
+    IRValue emitReadU1Reg(Reg reg) {
+        IRValue dst = makeTemp(IRType::U1);
+
+        IRInstruction insn{};
+        insn.op = IROpcode::ReadReg;
+        insn.dst = dst;
+        insn.reg = reg;
+
+        block.instructions.push_back(insn);
+        return dst;
+    }
+
+    void emitBranchIfFalse(IRValue cond, uint32_t target) {
+        IRInstruction insn{};
+        insn.op = IROpcode::BranchIfFalse;
+        insn.a = cond;
+        insn.target = target;
+
+        block.instructions.push_back(insn);
+    }
+
+    void emitFallthrough(uint32_t target) {
+        IRInstruction insn{};
+        insn.op = IROpcode::Fallthrough;
+        insn.target = target;
+
+        block.instructions.push_back(insn);
+    }
+
 private:
     BasicBlock block{};
     uint32_t nextTempId = 0;
@@ -138,6 +167,17 @@ void liftClrt(IRBuilder& builder, const DecodedInstruction& insn) {
     builder.emitWriteReg(Reg::SR_T, IRValue::constantU1(false));
 }
 
+void liftBf(IRBuilder& builder, const DecodedInstruction& insn) {
+    if (!insn.target) {
+        throw std::runtime_error("BF requires target");
+    }
+
+    IRValue t = builder.emitReadU1Reg(Reg::SR_T);
+
+    builder.emitBranchIfFalse(t, *insn.target);
+    builder.emitFallthrough(insn.pc + 2);
+}
+
 } // namespace
 
 BasicBlock liftInstruction(const DecodedInstruction& insn) {
@@ -164,6 +204,11 @@ BasicBlock liftInstruction(const DecodedInstruction& insn) {
             liftClrt(builder, insn);
             break;
 
+        case Opcode::BF:
+            builder.emitComment("Lifted BF");
+            liftBf(builder, insn);
+            break;
+            
         default:
             builder.emitComment("Unsupported instruction in current lifter");
             break;

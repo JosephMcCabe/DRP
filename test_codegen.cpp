@@ -38,11 +38,6 @@ int main() {
         BasicBlock block = liftInstruction(decoded);
         std::string c = generateCForBlock(block);
 
-        std::ofstream out("generated.c");
-        out << generateCFilePreamble();
-        out << c;
-        out.close();
-        
         std::cout << "=== GENERATED C FOR ADD ===\n";
         std::cout << c << "\n";
 
@@ -114,6 +109,27 @@ int main() {
         ok &= expectContains(c, "void block_8C010030(SH4CPU* cpu)", "CLRT function header");
         ok &= expectContains(c, "/* Lifted CLRT */", "CLRT comment");
         ok &= expectContains(c, "cpu->SR_T = 0;", "CLRT writes T bit to 0");
+    }
+
+    {
+        DecodedInstruction decoded = decode(0x8B02, 0x8C010040);
+        BasicBlock block = liftInstruction(decoded);
+        std::string c = generateCForBlock(block);
+
+        std::ofstream out("generated.c");
+        out << generateCFilePreamble();
+        out << c;
+        out.close();
+
+        std::cout << "=== GENERATED C FOR BF ===\n";
+        std::cout << c << "\n";
+
+        ok &= expectContains(c, "void block_8C010040(SH4CPU* cpu)", "BF function header");
+        ok &= expectContains(c, "/* Lifted BF */", "BF comment");
+        ok &= expectContains(c, "t0 = cpu->SR_T;", "BF read T bit");
+        ok &= expectContains(c, "if (t0 == 0)", "BF condition");
+        ok &= expectContains(c, "cpu->PC = 2348875848u;", "BF taken target");
+        ok &= expectContains(c, "cpu->PC = 2348875842u;", "BF fallthrough target");
     }
 
     if (!ok) {
