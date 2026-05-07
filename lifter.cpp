@@ -180,38 +180,44 @@ void liftBf(IRBuilder& builder, const DecodedInstruction& insn) {
 
 } // namespace
 
-BasicBlock liftInstruction(const DecodedInstruction& insn) {
-    IRBuilder builder(insn.pc);
+BasicBlock liftInstructions(const std::vector<DecodedInstruction>& instructions) {
+    if (instructions.empty()) {
+        return BasicBlock{};
+    }
 
-    switch (insn.op) {
-        case Opcode::ADD:
-            builder.emitComment("Lifted ADD");
-            liftAdd(builder, insn);
-            break;
+    IRBuilder builder(instructions[0].pc);
 
-        case Opcode::SUB:
-            builder.emitComment("Lifted SUB");
-            liftSub(builder, insn);
-            break;
+    for (const auto& insn : instructions) {
+        switch (insn.op) {
+            case Opcode::ADD:
+                builder.emitComment("Lifted ADD");
+                liftAdd(builder, insn);
+                break;
 
-        case Opcode::AND:
-            builder.emitComment("Lifted AND");
-            liftAnd(builder, insn);
-            break;
+            case Opcode::SUB:
+                builder.emitComment("Lifted SUB");
+                liftSub(builder, insn);
+                break;
 
-        case Opcode::CLRT:
-            builder.emitComment("Lifted CLRT");
-            liftClrt(builder, insn);
-            break;
+            case Opcode::AND:
+                builder.emitComment("Lifted AND");
+                liftAnd(builder, insn);
+                break;
 
-        case Opcode::BF:
-            builder.emitComment("Lifted BF");
-            liftBf(builder, insn);
-            break;
-            
-        default:
-            builder.emitComment("Unsupported instruction in current lifter");
-            break;
+            case Opcode::CLRT:
+                builder.emitComment("Lifted CLRT");
+                liftClrt(builder, insn);
+                break;
+
+            case Opcode::BF:
+                builder.emitComment("Lifted BF");
+                liftBf(builder, insn);
+                return builder.finish();
+
+            default:
+                builder.emitComment("Unsupported instruction in current lifter");
+                return builder.finish();
+        }
     }
 
     return builder.finish();

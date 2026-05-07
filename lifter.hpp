@@ -2,5 +2,6 @@
 
 #include "decoder.hpp"
 #include "ir.hpp"
+#include <vector>
 
-BasicBlock liftInstruction(const DecodedInstruction& insn);
+BasicBlock liftInstructions(const std::vector<DecodedInstruction>& instructions);
