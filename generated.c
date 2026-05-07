@@ -36,3 +36,16 @@ void block_8C010000(SH4CPU* cpu) {
     /* Lifted CLRT */
     cpu->SR_T = 0;
 }
+
+void block_8C010100(SH4CPU* cpu) {
+    uint8_t t0 = 0;
+
+    /* Lifted BF */
+    t0 = cpu->SR_T;
+    if (t0 == 0) {
+        cpu->PC = 2348876038u;
+        return;
+    }
+    cpu->PC = 2348876034u;
+}
+
