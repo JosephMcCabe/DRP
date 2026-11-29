@@ -2,8 +2,11 @@
 
 #include <stdexcept>
 #include <string>
+<<<<<<< HEAD
 #include <unordered_map>
 #include <utility>
+=======
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
 
 namespace {
 
@@ -45,10 +48,14 @@ public:
     }
 
     IRValue emitReadReg(Reg reg) {
+<<<<<<< HEAD
         // The SR bits (T, S, Q, M) are single flag bits; every other
         // register (Rn, PC, PR, GBR, MACH, MACL) is U32.
         IRType type = isFlagReg(reg) ? IRType::U1 : IRType::U32;
         IRValue dst = makeTemp(type);
+=======
+        IRValue dst = makeTemp(IRType::U32);
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
 
         IRInstruction insn{};
         insn.op = IROpcode::ReadReg;
@@ -68,6 +75,7 @@ public:
         block.instructions.push_back(insn);
     }
 
+<<<<<<< HEAD
     // NOTE: resultType is explicit rather than inferred, because the same
     // shape of instruction (op, dst, a, b) is used for both arithmetic
     // (dst: U32, e.g. Add32) and predicates (dst: U1, e.g. CmpEq32). Letting
@@ -75,6 +83,10 @@ public:
     // silently being typed as a 32-bit integer.
     IRValue emitBinary(IROpcode op, IRType resultType, IRValue lhs, IRValue rhs) {
         IRValue dst = makeTemp(resultType);
+=======
+    IRValue emitBinary(IROpcode op, IRValue lhs, IRValue rhs) {
+        IRValue dst = makeTemp(IRType::U32);
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
 
         IRInstruction insn{};
         insn.op = op;
@@ -86,6 +98,7 @@ public:
         return dst;
     }
 
+<<<<<<< HEAD
     // Single-operand version for the register-vs-zero compares (CmpPlS32,
     // CmpPzS32), logical negation (Not1), width changes (SExt8/16, ZExt1,
     // Trunc1) and loads (Load8/16/32, where the operand is the address).
@@ -152,6 +165,8 @@ public:
         block.instructions.push_back(insn);
     }
 
+=======
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     void emitComment(const std::string& text) {
         IRInstruction insn{};
         insn.op = IROpcode::Comment;
@@ -160,6 +175,7 @@ public:
         block.instructions.push_back(insn);
     }
 
+<<<<<<< HEAD
     void emitRaw(const IRInstruction& insn) {
         block.instructions.push_back(insn);
     }
@@ -177,11 +193,14 @@ public:
         return insn;
     }
 
+=======
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
 private:
     BasicBlock block{};
     uint32_t nextTempId = 0;
 };
 
+<<<<<<< HEAD
 void requireRnRm(const DecodedInstruction& insn, const char* mnemonic) {
     if (!insn.rn || !insn.rm) {
         throw std::runtime_error(std::string(mnemonic) + " requires rn and rm");
@@ -190,38 +209,72 @@ void requireRnRm(const DecodedInstruction& insn, const char* mnemonic) {
 
 void liftAdd(IRBuilder& builder, const DecodedInstruction& insn) {
     requireRnRm(insn, "ADD");
+=======
+void liftAdd(IRBuilder& builder, const DecodedInstruction& insn) {
+    if (!insn.rn || !insn.rm) {
+        throw std::runtime_error("ADD requires rn and rm");
+    }
+
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     Reg rn = regFromIndex(*insn.rn);
     Reg rm = regFromIndex(*insn.rm);
 
     IRValue lhs = builder.emitReadReg(rn);
     IRValue rhs = builder.emitReadReg(rm);
+<<<<<<< HEAD
     IRValue result = builder.emitBinary(IROpcode::Add32, IRType::U32, lhs, rhs);
+=======
+    IRValue result = builder.emitBinary(IROpcode::Add32, lhs, rhs);
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     builder.emitWriteReg(rn, result);
 }
 
 void liftSub(IRBuilder& builder, const DecodedInstruction& insn) {
+<<<<<<< HEAD
     requireRnRm(insn, "SUB");
+=======
+    if (!insn.rn || !insn.rm) {
+        throw std::runtime_error("SUB requires rn and rm");
+    }
+
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     Reg rn = regFromIndex(*insn.rn);
     Reg rm = regFromIndex(*insn.rm);
 
     IRValue lhs = builder.emitReadReg(rn);
     IRValue rhs = builder.emitReadReg(rm);
+<<<<<<< HEAD
     IRValue result = builder.emitBinary(IROpcode::Sub32, IRType::U32, lhs, rhs);
+=======
+    IRValue result = builder.emitBinary(IROpcode::Sub32, lhs, rhs);
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     builder.emitWriteReg(rn, result);
 }
 
 void liftAnd(IRBuilder& builder, const DecodedInstruction& insn) {
+<<<<<<< HEAD
     requireRnRm(insn, "AND");
+=======
+    if (!insn.rn || !insn.rm) {
+        throw std::runtime_error("AND requires rn and rm");
+    }
+
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     Reg rn = regFromIndex(*insn.rn);
     Reg rm = regFromIndex(*insn.rm);
 
     IRValue lhs = builder.emitReadReg(rn);
     IRValue rhs = builder.emitReadReg(rm);
+<<<<<<< HEAD
     IRValue result = builder.emitBinary(IROpcode::And32, IRType::U32, lhs, rhs);
+=======
+    IRValue result = builder.emitBinary(IROpcode::And32, lhs, rhs);
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     builder.emitWriteReg(rn, result);
 }
 
 void liftClrt(IRBuilder& builder, const DecodedInstruction& insn) {
+<<<<<<< HEAD
     (void)insn;
     builder.emitWriteReg(Reg::SR_T, IRValue::constantU1(false));
 }
@@ -1505,6 +1558,19 @@ BasicBlock liftInstructionWithMode(const DecodedInstruction& insn, FpMode mode) 
         }
     }
 
+=======
+
+    (void)insn;
+
+    builder.emitWriteReg(Reg::SR_T, IRValue::constantU1(false));
+}
+
+} // namespace
+
+BasicBlock liftInstruction(const DecodedInstruction& insn) {
+    IRBuilder builder(insn.pc);
+
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     switch (insn.op) {
         case Opcode::ADD:
             builder.emitComment("Lifted ADD");
@@ -1526,6 +1592,7 @@ BasicBlock liftInstructionWithMode(const DecodedInstruction& insn, FpMode mode) 
             liftClrt(builder, insn);
             break;
 
+<<<<<<< HEAD
         case Opcode::NOP: {
             // Does nothing, on purpose. Compilers use it to fill delay slots
             // they have nothing else to put in. An explicit IR NOP (rather
@@ -1663,10 +1730,15 @@ BasicBlock liftInstructionWithMode(const DecodedInstruction& insn, FpMode mode) 
                 builder.emitUnimplemented(insn.pc, insn.raw,
                                           disassemble(insn) + " is not supported by the lifter yet");
             }
+=======
+        default:
+            builder.emitComment("Unsupported instruction in current lifter");
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
             break;
     }
 
     return builder.finish();
+<<<<<<< HEAD
 }
 
 // Renumbers the temp ids in one instruction-lift's worth of IR so they
@@ -2041,3 +2113,6 @@ BasicBlock liftBlock(const DecodedBlock& block) {
     merged.instructions.push_back(end);
     return merged;
 }
+=======
+}
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af

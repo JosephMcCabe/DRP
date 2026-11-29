@@ -6,6 +6,7 @@
 
 // Registers
 enum class Reg {
+<<<<<<< HEAD
     R0, R1, R2, R3, R4, R5, R6, R7,
     R8, R9, R10, R11, R12, R13, R14, R15,   // R0-R15: General purpose registers
     PC,                                     // Program counter
@@ -48,6 +49,15 @@ inline bool isFlagReg(Reg reg) {
     return reg == Reg::SR_T || reg == Reg::SR_S || reg == Reg::SR_Q || reg == Reg::SR_M;
 }
 
+=======
+    R0, R1, R2, R3, R4, R5, R6, R7,         
+    R8, R9, R10, R11, R12, R13, R14, R15,   // R0-R15: General purpose registers
+    PC,                                     // Program counter
+    PR,                                     // Procedure register, used by subroutine-related instructions
+    SR_T                                    // T bit from the status register
+};
+
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
 enum class IRType {
     U1,                                     // 1-bit logical value
     U32                                     // unsigned 32-bit integer values
@@ -61,11 +71,16 @@ enum class IROpcode {
     ReadReg,                                // Read from a register
     WriteReg,                               // Write to a register
 
+<<<<<<< HEAD
     // Integer ops (dst: U32)
+=======
+    // Integer ops
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     Add32,
     Sub32,
     And32,
     Xor32,
+<<<<<<< HEAD
     Or32,
 
     // Shifts (dst: U32). `a` is the value, `b` the shift count, which must
@@ -119,12 +134,17 @@ enum class IROpcode {
     Xor1,                                   // e.g. DIV0S: T = Q ^ M
 
     // Predicates (dst: U1)
+=======
+
+    // Predicates
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
     CmpEq32,
     CmpGeS32,
     CmpGtS32,
     CmpHiU32,
     CmpHsU32,
 
+<<<<<<< HEAD
     // Compare register against zero (dst: U1)
     CmpPlS32,
     CmpPzS32,
@@ -190,6 +210,19 @@ enum class IROpcode {
     // (FMAC with PR=1, PR and SZ both set, ...): stops, like Unimplemented,
     // but isn't a gap in the lifter. a = pc, b = raw word, text = reason.
     FpModeStop,
+=======
+    // Compare register against zero
+    CmpPlS32,
+    CmpPzS32,
+
+    // True if corresponding bytes in operands contain any equal byte pair
+    CmpStr32,
+
+    // Control flow
+    Jump,
+    BranchIf,
+    Fallthrough,
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
 
     // Metadata
     Comment
@@ -237,4 +270,8 @@ std::string irTypeToString(IRType type);
 std::string irOpcodeToString(IROpcode op);
 std::string irValueToString(const IRValue& value);
 void printIRInstruction(const IRInstruction& insn);
+<<<<<<< HEAD
 void printBasicBlock(const BasicBlock& block);
+=======
+void printBasicBlock(const BasicBlock& block);
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af

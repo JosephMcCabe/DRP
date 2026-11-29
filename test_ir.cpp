@@ -272,4 +272,8 @@ int main() {
     std::cout << "PASS: CLRT lifted correctly\n\n";
     printBasicBlock(block);
     return 0;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
