@@ -24,7 +24,6 @@ std::string regToString(Reg reg) {
         case Reg::R15: return "R15";
         case Reg::PC: return "PC";
         case Reg::PR: return "PR";
-<<<<<<< HEAD
         case Reg::GBR: return "GBR";
         case Reg::MACH: return "MACH";
         case Reg::MACL: return "MACL";
@@ -79,9 +78,6 @@ std::string regToString(Reg reg) {
         case Reg::R5_BANK: return "R5_BANK";
         case Reg::R6_BANK: return "R6_BANK";
         case Reg::R7_BANK: return "R7_BANK";
-=======
-        case Reg::SR_T: return "SR_T";
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
         default: return "UnknownReg";
     }
 }
@@ -104,7 +100,6 @@ std::string irOpcodeToString(IROpcode op) {
         case IROpcode::Sub32: return "Sub32";
         case IROpcode::And32: return "And32";
         case IROpcode::Xor32: return "Xor32";
-<<<<<<< HEAD
         case IROpcode::Or32: return "Or32";
         case IROpcode::Shl32: return "Shl32";
         case IROpcode::Shr32: return "Shr32";
@@ -126,8 +121,6 @@ std::string irOpcodeToString(IROpcode op) {
         case IROpcode::And1: return "And1";
         case IROpcode::Or1: return "Or1";
         case IROpcode::Xor1: return "Xor1";
-=======
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
         case IROpcode::CmpEq32: return "CmpEq32";
         case IROpcode::CmpGeS32: return "CmpGeS32";
         case IROpcode::CmpGtS32: return "CmpGtS32";
@@ -139,7 +132,6 @@ std::string irOpcodeToString(IROpcode op) {
         case IROpcode::Jump: return "Jump";
         case IROpcode::BranchIf: return "BranchIf";
         case IROpcode::Fallthrough: return "Fallthrough";
-<<<<<<< HEAD
         case IROpcode::CallDirect: return "CallDirect";
         case IROpcode::CallIndirect: return "CallIndirect";
         case IROpcode::Return: return "Return";
@@ -151,8 +143,6 @@ std::string irOpcodeToString(IROpcode op) {
         case IROpcode::FpModeCase: return "FpModeCase";
         case IROpcode::FpModeEnd: return "FpModeEnd";
         case IROpcode::FpModeStop: return "FpModeStop";
-=======
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
         case IROpcode::Comment: return "Comment";
         default: return "UnknownOpcode";
     }
@@ -197,7 +187,6 @@ void printIRInstruction(const IRInstruction& insn) {
         case IROpcode::Add32:
         case IROpcode::Sub32:
         case IROpcode::And32:
-<<<<<<< HEAD
         case IROpcode::Xor32:
         case IROpcode::Or32:
         case IROpcode::Shl32:
@@ -215,8 +204,6 @@ void printIRInstruction(const IRInstruction& insn) {
         case IROpcode::CmpHiU32:
         case IROpcode::CmpHsU32:
         case IROpcode::CmpStr32:
-=======
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
             if (insn.dst && insn.a && insn.b) {
                 std::cout << "  " << irValueToString(*insn.dst)
                           << " = " << irOpcodeToString(insn.op)
@@ -225,7 +212,6 @@ void printIRInstruction(const IRInstruction& insn) {
             }
             return;
 
-<<<<<<< HEAD
         case IROpcode::Not1:
         case IROpcode::CmpPlS32:
         case IROpcode::CmpPzS32:
@@ -333,8 +319,6 @@ void printIRInstruction(const IRInstruction& insn) {
             std::cout << " (" << insn.text << ")\n";
             return;
 
-=======
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
         default:
             std::cout << "  " << irOpcodeToString(insn.op) << "\n";
             return;
@@ -347,8 +331,4 @@ void printBasicBlock(const BasicBlock& block) {
         printIRInstruction(insn);
     }
     std::cout << "\n";
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af

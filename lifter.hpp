@@ -1,5 +1,4 @@
 #pragma once
-<<<<<<< HEAD
 #include "blockbuilder.hpp"
 #include "decoder.hpp"
 #include "ir.hpp"
@@ -92,10 +91,3 @@ BasicBlock liftInstruction(const DecodedInstruction& insn, FpMode mode);
 // another branch (slot-illegal on real hardware), becomes a stop rather
 // than a branch that skips or guesses at it.
 BasicBlock liftBlock(const DecodedBlock& block);
-=======
-
-#include "decoder.hpp"
-#include "ir.hpp"
-
-BasicBlock liftInstruction(const DecodedInstruction& insn);
->>>>>>> 6eace6e50e2916cd5426b49172355fdb719d57af
