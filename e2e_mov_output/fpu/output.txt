@@ -1,0 +1,1 @@
+all FPU checks passed in both rounding modes

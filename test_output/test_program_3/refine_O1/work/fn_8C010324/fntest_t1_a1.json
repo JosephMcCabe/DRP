@@ -1,0 +1,36 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010324",
+  "entry": "0x8C010324",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 141,
+    "stopped": 2859,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 1190
+    },
+    {
+      "message": "sh4: control reached #, which was not recompiled",
+      "count": 1669
+    }
+  ],
+  "coverage": {
+    "labels": 5,
+    "missed": [
+      "0x8C010340",
+      "0x8C01033C",
+      "0x8C010348"
+    ]
+  }
+}

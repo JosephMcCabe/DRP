@@ -1,0 +1,21 @@
+Test run Tue 11/24/2026 22:20:23.67 
+test_program_1 -O0: identical
+test_program_1 -O1: identical
+test_program_1 -O2: identical
+test_program_1 -Os: identical
+test_program_2 -O0: identical
+test_program_2 -O1: identical
+test_program_2 -O2: identical
+test_program_2 -Os: identical
+test_program_3 -O0: identical
+test_program_3 -O1: identical
+test_program_3 -O2: identical
+test_program_3 -Os: identical
+test_program_4 -O0: identical
+test_program_4 -O1: identical
+test_program_4 -O2: identical
+test_program_4 -Os: identical
+test_program_5 -O0: identical
+test_program_5 -O1: identical
+test_program_5 -O2: identical
+test_program_5 -Os: identical

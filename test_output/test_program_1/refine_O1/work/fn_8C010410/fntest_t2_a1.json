@@ -1,0 +1,164 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010410",
+  "entry": "0x8C010410",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 0,
+      "inputs": {
+        "r0": "0x0000009B",
+        "r1": "0xB4F327B4",
+        "r2": "0x00000003",
+        "r3": "0x8C839A80",
+        "r4": "0x8C4EB755",
+        "r5": "0x8C85A700",
+        "r6": "0x80000001",
+        "r7": "0x8C874420",
+        "r8": "0x8C808FB0",
+        "r9": "0x00000007",
+        "r10": "0x8C828680",
+        "r11": "0x8C8316C0",
+        "r12": "0x8C84E880",
+        "r13": "0x8C851792",
+        "r14": "0x00000006",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C874E60",
+        "mach": "0xEC455F5E",
+        "macl": "0x74557F81"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: misaligned read (address error on real hardware): 4-byte access at 0x8C4EB755",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: misaligned read (address error on real hardware): 4-byte access at 0x8C4EB755",
+      "differences": [
+        {
+          "what": "r2",
+          "original": "0x8C4EB755",
+          "candidate": "0x8C4EB759"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 3,
+      "inputs": {
+        "r0": "0x00000085",
+        "r1": "0x8C811D70",
+        "r2": "0x0000F012",
+        "r3": "0x00000004",
+        "r4": "0x00000066",
+        "r5": "0xBA7DA0D7",
+        "r6": "0x000000FF",
+        "r7": "0x16F24AB2",
+        "r8": "0x8C8064C0",
+        "r9": "0x00000002",
+        "r10": "0x00000005",
+        "r11": "0x0000000C",
+        "r12": "0x00000004",
+        "r13": "0x00000000",
+        "r14": "0x80000001",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C875DC4",
+        "mach": "0x92501B92",
+        "macl": "0x4E14FA01"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: misaligned read (address error on real hardware): 4-byte access at 0x00000066",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: misaligned read (address error on real hardware): 4-byte access at 0x00000066",
+      "differences": [
+        {
+          "what": "r2",
+          "original": "0x00000066",
+          "candidate": "0x0000006A"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 4,
+      "inputs": {
+        "r0": "0x8C8070A8",
+        "r1": "0x8C8123B0",
+        "r2": "0x00000002",
+        "r3": "0x00000002",
+        "r4": "0x0000000F",
+        "r5": "0x8C85E5A0",
+        "r6": "0x8C86A3C0",
+        "r7": "0x352DE421",
+        "r8": "0xAC803740",
+        "r9": "0x8C817D80",
+        "r10": "0x59E57762",
+        "r11": "0x8C831ECD",
+        "r12": "0x8C84B000",
+        "r13": "0x80000001",
+        "r14": "0x8C868F40",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C871CE0",
+        "mach": "0x9904D750",
+        "macl": "0x1D9A3E5C"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: misaligned read (address error on real hardware): 4-byte access at 0x0000000F",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: misaligned read (address error on real hardware): 4-byte access at 0x0000000F",
+      "differences": [
+        {
+          "what": "r2",
+          "original": "0x0000000F",
+          "candidate": "0x00000013"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 1588,
+  "failed": 1412,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 427,
+    "stopped": 2573,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 1413
+    },
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: misaligned 64-bit FMOV (address error on real hardware): 8-byte access at #",
+      "count": 525
+    },
+    {
+      "message": "sh4: stopped at # (word #): FMUL FR1,FR0: odd register number in a double-precision instruction (undefined on SH-4) (FPSCR = #)",
+      "count": 175
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 7
+    },
+    {
+      "message": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (#)",
+      "count": 107
+    }
+  ],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

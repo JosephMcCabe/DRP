@@ -1,0 +1,4 @@
+Recompiled test_output\test_program_5\test_program_5_Os.elf -> test_output\test_program_5\test_program_5_Os.c
+  functions:   30
+  entry point: 0x8C010A8C  (sh4_fn_8C010A8C)
+  every reachable instruction was translated

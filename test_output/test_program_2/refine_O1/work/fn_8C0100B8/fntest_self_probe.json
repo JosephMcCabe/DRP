@@ -1,0 +1,132 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0100B8",
+  "entry": "0x8C0100B8",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 3,
+      "inputs": {
+        "r0": "0x00000085",
+        "r1": "0x8C811D70",
+        "r2": "0x00000001",
+        "r3": "0x00000001",
+        "r4": "0x00000066",
+        "r5": "0xBA7DA0D7",
+        "r6": "0x000000FF",
+        "r7": "0x16F24AB2",
+        "r8": "0x8C8064C0",
+        "r9": "0x00000002",
+        "r10": "0x00000005",
+        "r11": "0x00000001",
+        "r12": "0x00000004",
+        "r13": "0x00000000",
+        "r14": "0x80000001",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C875DC4",
+        "mach": "0x92501B92",
+        "macl": "0x4E14FA01"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "fntest probe",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 4,
+      "inputs": {
+        "r0": "0x8C8070A8",
+        "r1": "0x8C8123B0",
+        "r2": "0x00000002",
+        "r3": "0x00000002",
+        "r4": "0x0000000F",
+        "r5": "0x8C85E5A0",
+        "r6": "0x8C86A3C0",
+        "r7": "0x352DE421",
+        "r8": "0xAC803740",
+        "r9": "0x8C817D80",
+        "r10": "0x59E57762",
+        "r11": "0x8C831ECD",
+        "r12": "0x8C84B000",
+        "r13": "0x80000001",
+        "r14": "0x8C868F40",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C871CE0",
+        "mach": "0x9904D750",
+        "macl": "0x1D9A3E5C"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "fntest probe",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 7,
+      "inputs": {
+        "r0": "0x00000005",
+        "r1": "0x0000000A",
+        "r2": "0x8C82E960",
+        "r3": "0x8C83E0A0",
+        "r4": "0x00000001",
+        "r5": "0x8C85A740",
+        "r6": "0x00000010",
+        "r7": "0x00000002",
+        "r8": "0x0000000A",
+        "r9": "0x00000006",
+        "r10": "0x8C820D0E",
+        "r11": "0x8C831369",
+        "r12": "0x8C849020",
+        "r13": "0xAA3415D7",
+        "r14": "0x8C8608F0",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C8760E0",
+        "mach": "0xACF96764",
+        "macl": "0x699CA60C"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "fntest probe",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 175,
+  "failed": 682,
+  "inconclusive": 2143,
+  "original_outcomes": {
+    "returned": 857,
+    "stopped": 0,
+    "budget": 2143
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

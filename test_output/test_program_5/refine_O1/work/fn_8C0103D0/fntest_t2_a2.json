@@ -1,0 +1,65 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0103D0",
+  "entry": "0x8C0103D0",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 147,
+    "stopped": 2853,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 1081
+    },
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: misaligned 64-bit FMOV (address error on real hardware): 8-byte access at #",
+      "count": 514
+    },
+    {
+      "message": "sh4: stopped at # (word #): FLDI0 FR2: only defined with FPSCR.PR = 0 (single precision) (FPSCR = #)",
+      "count": 520
+    },
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 168
+    },
+    {
+      "message": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (#)",
+      "count": 212
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 12
+    }
+  ],
+  "coverage": {
+    "labels": 26,
+    "missed": [
+      "0xFC000006",
+      "0xFC000007",
+      "0xFC00000B",
+      "0xFC00000E",
+      "0xFC00000F",
+      "0xFC000011",
+      "0xFC000012",
+      "0xFC000013"
+    ]
+  }
+}

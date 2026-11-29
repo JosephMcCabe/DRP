@@ -1,0 +1,1 @@
+sh4: stopped at 0x8C010004: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)

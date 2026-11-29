@@ -1,0 +1,78 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010804",
+  "entry": "0x8C010804",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 2921,
+  "failed": 0,
+  "inconclusive": 79,
+  "original_outcomes": {
+    "returned": 1841,
+    "stopped": 1080,
+    "budget": 79
+  },
+  "stops": [
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: misaligned 64-bit FMOV (address error on real hardware): 8-byte access at #",
+      "count": 193
+    },
+    {
+      "message": "sh4: stopped at # (word #): FMUL FR1,FR7: odd register number in a double-precision instruction (undefined on SH-4) (FPSCR = #)",
+      "count": 186
+    },
+    {
+      "message": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (#)",
+      "count": 88
+    },
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 217
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 50
+    }
+  ],
+  "coverage": {
+    "labels": 57,
+    "missed": [
+      "0xFC000007",
+      "0xFC00000A",
+      "0xFC00000B",
+      "0xFC00000D",
+      "0xFC00000E",
+      "0xFC00000F",
+      "0xFC000011",
+      "0xFC000012",
+      "0xFC000013",
+      "0xFC000015",
+      "0xFC000016",
+      "0xFC000017",
+      "0xFC000019",
+      "0xFC00001A",
+      "0xFC00001B",
+      "0xFC00001D",
+      "0xFC00001E",
+      "0xFC00001F",
+      "0xFC000022",
+      "0xFC000023",
+      "0xFC000025",
+      "0xFC000026",
+      "0xFC000027",
+      "0xFC00002A",
+      "0xFC00002B"
+    ]
+  }
+}

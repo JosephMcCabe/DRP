@@ -1,0 +1,1 @@
+sh4: a handler returned to 0x8C010000 instead of 0x8C01000A, where the exception or interrupt happened (switching to another context isn't supported)

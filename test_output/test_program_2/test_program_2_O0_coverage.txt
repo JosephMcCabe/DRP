@@ -1,0 +1,25 @@
+File: test_output\test_program_2\test_program_2_O0.elf
+Format: ELF, entry 0x8C010A88, 21 function symbols
+Code: 6460 bytes at 0x8C010000
+
+== Reachable code
+  functions      21  (21 lift completely: 100.0%)
+  basic blocks   251
+  instructions   2602
+
+== Lifting
+  lift to code   2602  100.0%
+  would stop     0    0.0%
+
+== Control flow
+  returns (RTS/RTE)                 46
+  direct calls (BSR)                0
+  register calls (JSR/BSRF)         41   targets known only at run time
+  indirect jumps (JMP/BRAF)         0   tail calls or switch tables
+  calls to code outside the image   0
+  blocks that ran off the code      0
+  blocks ending at an invalid word  0
+  blocks that check the FPU mode    0   lifted once per FPSCR.PR/SZ setting
+
+== Most common missing instructions
+  none - everything reachable lifts

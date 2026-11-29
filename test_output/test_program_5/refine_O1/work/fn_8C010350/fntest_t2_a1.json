@@ -1,0 +1,55 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010350",
+  "entry": "0x8C010350",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 896,
+    "stopped": 2104,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 828
+    },
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: misaligned 64-bit FMOV (address error on real hardware): 8-byte access at #",
+      "count": 530
+    },
+    {
+      "message": "sh4: stopped at # (word #): FNEG FR1: odd register number in a double-precision instruction (undefined on SH-4) (FPSCR = #)",
+      "count": 293
+    },
+    {
+      "message": "sh4: call returned to #, but the caller expected #",
+      "count": 107
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    }
+  ],
+  "coverage": {
+    "labels": 19,
+    "missed": [
+      "0xFC000006",
+      "0xFC000007",
+      "0xFC00000A",
+      "0xFC00000B",
+      "0xFC00000D",
+      "0xFC00000F"
+    ]
+  }
+}

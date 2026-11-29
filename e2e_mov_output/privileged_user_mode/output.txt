@@ -1,0 +1,1 @@
+sh4: stopped at 0x8C010002 (word 0x0102): privileged instruction in user mode (SR.MD = 0; an illegal-instruction exception on SH-4, not modelled)

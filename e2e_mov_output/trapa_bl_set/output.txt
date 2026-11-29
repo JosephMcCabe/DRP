@@ -1,0 +1,1 @@
+sh4: exception 0x160 while SR.BL = 1, returning to 0x8C010002 (a real SH-4 resets instead)

@@ -1,0 +1,96 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010292",
+  "entry": "0x8C010292",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 33,
+      "inputs": {
+        "r4": "0x8C80AC00",
+        "r5": "0x8C8191E0"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: misaligned read (address error on real hardware): 2-byte access at 0x887B4CCD",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: misaligned read (address error on real hardware): 2-byte access at 0x887B4CCD",
+      "differences": [
+        {
+          "what": "number of hardware accesses",
+          "original": "0x00000006",
+          "candidate": "0x00000005"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 38,
+      "inputs": {
+        "r4": "0x8C80C280",
+        "r5": "0x8C80C28C"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: misaligned read (address error on real hardware): 2-byte access at 0xF5F2E595",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: misaligned read (address error on real hardware): 2-byte access at 0xF5F2E595",
+      "differences": [
+        {
+          "what": "number of hardware accesses",
+          "original": "0x00000005",
+          "candidate": "0x00000004"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 73,
+      "inputs": {
+        "r4": "0x8C806C68",
+        "r5": "0x8C8166C0"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: misaligned read (address error on real hardware): 2-byte access at 0xCDBD5215",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: misaligned read (address error on real hardware): 2-byte access at 0xCDBD5215",
+      "differences": [
+        {
+          "what": "number of hardware accesses",
+          "original": "0x00000004",
+          "candidate": "0x00000003"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 2856,
+  "failed": 143,
+  "inconclusive": 1,
+  "original_outcomes": {
+    "returned": 179,
+    "stopped": 2820,
+    "budget": 1
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 2-byte access at #",
+      "count": 2006
+    },
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 749
+    },
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 65
+    }
+  ],
+  "coverage": {
+    "labels": 12,
+    "missed": [
+      "0x8C0102C8"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010734",
+  "entry": "0x8C010734",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 3000,
+    "stopped": 0,
+    "budget": 0
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 46,
+    "missed": [
+      "0x8C01077A",
+      "0x8C010794",
+      "0x8C010760",
+      "0x8C01079C",
+      "0x8C010882",
+      "0x8C01076C",
+      "0x8C010768",
+      "0x8C010782",
+      "0x8C0107A2",
+      "0x8C01086A",
+      "0x8C010864",
+      "0x8C0107AA",
+      "0x8C010846",
+      "0x8C01088E",
+      "0x8C01084C",
+      "0x8C01085A",
+      "0x8C0107D2",
+      "0x8C010854",
+      "0x8C010894",
+      "0x8C01085E",
+      "0x8C01089A",
+      "0x8C0107D8",
+      "0x8C010842",
+      "0x8C0107E6",
+      "0x8C010824"
+    ]
+  }
+}

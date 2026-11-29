@@ -1,0 +1,28 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010170",
+  "entry": "0x8C010170",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 958,
+  "failed": 0,
+  "inconclusive": 2042,
+  "original_outcomes": {
+    "returned": 691,
+    "stopped": 267,
+    "budget": 2042
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 267
+    }
+  ],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

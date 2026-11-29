@@ -1,0 +1,4 @@
+Recompiled test_output\test_program_4\test_program_4_O0.elf -> test_output\test_program_4\test_program_4_O0.c
+  functions:   36
+  entry point: 0x8C0115DC  (sh4_fn_8C0115DC)
+  every reachable instruction was translated

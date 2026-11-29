@@ -1,0 +1,28 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C01006C",
+  "entry": "0x8C01006C",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 2852,
+    "stopped": 148,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: call returned to #, but the caller expected #",
+      "count": 148
+    }
+  ],
+  "coverage": {
+    "labels": 1,
+    "missed": []
+  }
+}

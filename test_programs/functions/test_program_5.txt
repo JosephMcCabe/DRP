@@ -1,0 +1,1 @@
+wrap_angle,sine,cosine,square_root,absolute,vec_normalize,vec_dot,vec_cross,mat_identity,mat_rotate_x,mat_rotate_y,mat_translate,mat_multiply,mat_transform,clear_frame,project,edge,clamp_int,fill_triangle,render_cube,depth_checksum,frame_to_text,physics_step,tp_message,tp_text,tp_pack,run_tests

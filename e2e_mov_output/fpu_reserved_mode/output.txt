@@ -1,0 +1,1 @@
+sh4: stopped at 0x8C010006 (word 0xF100): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = 0x00180000)

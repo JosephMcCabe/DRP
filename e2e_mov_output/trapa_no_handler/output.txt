@@ -1,0 +1,1 @@
+sh4: the handler at 0x00000100 (VBR + 0x100) wasn't recompiled (add it as an entry point)

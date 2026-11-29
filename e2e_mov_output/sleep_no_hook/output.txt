@@ -1,0 +1,1 @@
+sh4: stopped at 0x8C010000: SLEEP, but the host has no sleep handler (CPUState.on_sleep)

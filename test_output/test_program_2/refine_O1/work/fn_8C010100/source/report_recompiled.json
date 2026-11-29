@@ -1,0 +1,18 @@
+{
+  "fntest": 1,
+  "mode": "source",
+  "function": "sh4_fn_8C010100",
+  "entry": "0x8C010100",
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "inconclusive_reasons": {
+    "too_long": 0,
+    "unset_memory": 0,
+    "source_trapped": 0
+  },
+  "stops": []
+}

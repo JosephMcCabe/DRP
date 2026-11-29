@@ -1,0 +1,244 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0100D8",
+  "entry": "0x8C0100D8",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 3,
+      "inputs": {
+        "r0": "0x00000085",
+        "r1": "0x8C811D70",
+        "r2": "0xFFFFFFFF",
+        "r3": "0x00000004",
+        "r4": "0x00000066",
+        "r5": "0xBA7DA0D7",
+        "r6": "0x000000FF",
+        "r7": "0x16F24AB2",
+        "r8": "0x8C8064C0",
+        "r9": "0x00000002",
+        "r10": "0x00000005",
+        "r11": "0x00000001",
+        "r12": "0x00000004",
+        "r13": "0x00000000",
+        "r14": "0x80000001",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C875DC4",
+        "mach": "0x92501B92",
+        "macl": "0x4E14FA01"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r8",
+          "original": "0x8C8064C0",
+          "candidate": "0xD535214C"
+        },
+        {
+          "what": "memory word at 0x8CEFFCDC",
+          "original": "0x00000003",
+          "candidate": "0xF1D970F4"
+        },
+        {
+          "what": "memory word at 0x8CEFFCE4",
+          "original": "0x00000004",
+          "candidate": "0x6967FA11"
+        },
+        {
+          "what": "memory word at 0x8CEFFCEC",
+          "original": "0x00000005",
+          "candidate": "0x9DCEC260"
+        },
+        {
+          "what": "memory word at 0x8CEFFCF4",
+          "original": "0x00000006",
+          "candidate": "0x9AD46BA5"
+        },
+        {
+          "what": "memory word at 0x8CEFFCFC",
+          "original": "0x00000007",
+          "candidate": "0x48662FB0"
+        },
+        {
+          "what": "memory word at 0x8CEFFD04",
+          "original": "0x00000008",
+          "candidate": "0xE5D520A9"
+        },
+        {
+          "what": "memory word at 0x8CEFFD0C",
+          "original": "0x00000009",
+          "candidate": "0xF9A61EE2"
+        },
+        {
+          "what": "memory word at 0x8CEFFD14",
+          "original": "0x0000000A",
+          "candidate": "0x67A6CCC0"
+        },
+        {
+          "what": "memory word at 0x8CEFFD1C",
+          "original": "0x0000000B",
+          "candidate": "0x9B6C6B67"
+        },
+        {
+          "what": "memory word at 0x8CEFFD24",
+          "original": "0x0000000C",
+          "candidate": "0x179809D5"
+        },
+        {
+          "what": "memory word at 0x8CEFFD2C",
+          "original": "0x0000000D",
+          "candidate": "0x6A7BC890"
+        }
+      ],
+      "more_differences": 90
+    },
+    {
+      "case": 4,
+      "inputs": {
+        "r0": "0x8C8070A8",
+        "r1": "0x8C8123B0",
+        "r2": "0x00000002",
+        "r3": "0x00000002",
+        "r4": "0x0000000F",
+        "r5": "0x8C85E5A0",
+        "r6": "0x8C86A3C0",
+        "r7": "0x352DE421",
+        "r8": "0xAC803740",
+        "r9": "0x8C817D80",
+        "r10": "0x59E57762",
+        "r11": "0x8C831ECD",
+        "r12": "0x8C84B000",
+        "r13": "0x80000001",
+        "r14": "0x8C868F40",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C871CE0",
+        "mach": "0x9904D750",
+        "macl": "0x1D9A3E5C"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x77775800",
+          "candidate": "0xD4217600"
+        },
+        {
+          "what": "r8",
+          "original": "0xAC803740",
+          "candidate": "0x311C02AB"
+        },
+        {
+          "what": "macl",
+          "original": "0x77775800",
+          "candidate": "0xD4217600"
+        },
+        {
+          "what": "memory word at 0x8CEFFF94",
+          "original": "0x00000003",
+          "candidate": "0x7C00D4E4"
+        },
+        {
+          "what": "memory word at 0x8CEFFF9C",
+          "original": "0x00000004",
+          "candidate": "0x0BA9B103"
+        },
+        {
+          "what": "memory word at 0x8CEFFFA4",
+          "original": "0x00000005",
+          "candidate": "0x19B69C7D"
+        },
+        {
+          "what": "memory word at 0x8CEFFFAC",
+          "original": "0x00000006",
+          "candidate": "0xF093A81D"
+        },
+        {
+          "what": "memory word at 0x8CEFFFB4",
+          "original": "0x00000007",
+          "candidate": "0xC3189091"
+        },
+        {
+          "what": "memory word at 0x8CEFFFBC",
+          "original": "0x00000008",
+          "candidate": "0x742BCFAA"
+        },
+        {
+          "what": "memory word at 0x8CEFFFC4",
+          "original": "0x00000009",
+          "candidate": "0x96808117"
+        },
+        {
+          "what": "memory word at 0x8CEFFFCC",
+          "original": "0x0000000A",
+          "candidate": "0x9EAAD701"
+        },
+        {
+          "what": "memory word at 0x8CEFFFD4",
+          "original": "0x0000000B",
+          "candidate": "0x606AD2BF"
+        }
+      ],
+      "more_differences": 5
+    },
+    {
+      "case": 16,
+      "inputs": {
+        "r0": "0x8C80F6A4",
+        "r1": "0x8C816960",
+        "r2": "0x00008000",
+        "r3": "0xFFFFFFFF",
+        "r4": "0x00000002",
+        "r5": "0x8C850440",
+        "r6": "0x0000000E",
+        "r7": "0x8C872D50",
+        "r8": "0x00000003",
+        "r9": "0x00000005",
+        "r10": "0x00000005",
+        "r11": "0x8C83FA90",
+        "r12": "0xFFFFFFFA",
+        "r13": "0x00000006",
+        "r14": "0x3F50085C",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C876DC0",
+        "mach": "0x024C1F32",
+        "macl": "0x4465CF0C"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r8",
+          "original": "0x00000003",
+          "candidate": "0x4FADF9A4"
+        },
+        {
+          "what": "memory word at 0x8CEFFFFC",
+          "original": "0x00000003",
+          "candidate": "0x4FADF9A4"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 211,
+  "failed": 621,
+  "inconclusive": 2168,
+  "original_outcomes": {
+    "returned": 832,
+    "stopped": 0,
+    "budget": 2168
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 3,
+    "missed": []
+  }
+}

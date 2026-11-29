@@ -1,0 +1,4 @@
+Recompiled test_output\test_program_4\test_program_4_Os.elf -> test_output\test_program_4\test_program_4_Os.c
+  functions:   36
+  entry point: 0x8C01065E  (sh4_fn_8C01065E)
+  every reachable instruction was translated

@@ -1,0 +1,58 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0101CC",
+  "entry": "0x8C0101CC",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 2109,
+    "stopped": 891,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: stopped at # (word #): FLDI0 FR1: only defined with FPSCR.PR = 0 (single precision) (FPSCR = #)",
+      "count": 520
+    },
+    {
+      "message": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (#)",
+      "count": 19
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 6
+    }
+  ],
+  "coverage": {
+    "labels": 40,
+    "missed": [
+      "0xFC000006",
+      "0xFC000007",
+      "0xFC00000A",
+      "0xFC00000B",
+      "0xFC00000E",
+      "0xFC00000F",
+      "0xFC000012",
+      "0xFC000013",
+      "0xFC000017",
+      "0xFC00001A",
+      "0xFC00001B",
+      "0xFC00001E",
+      "0xFC00001F"
+    ]
+  }
+}

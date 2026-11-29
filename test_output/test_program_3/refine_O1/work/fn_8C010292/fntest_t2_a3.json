@@ -1,0 +1,38 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010292",
+  "entry": "0x8C010292",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 2999,
+  "failed": 0,
+  "inconclusive": 1,
+  "original_outcomes": {
+    "returned": 179,
+    "stopped": 2820,
+    "budget": 1
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 2-byte access at #",
+      "count": 2006
+    },
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 749
+    },
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 65
+    }
+  ],
+  "coverage": {
+    "labels": 12,
+    "missed": [
+      "0x8C0102C8"
+    ]
+  }
+}

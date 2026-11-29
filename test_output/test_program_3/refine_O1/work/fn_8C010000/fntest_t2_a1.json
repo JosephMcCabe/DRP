@@ -1,0 +1,30 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010000",
+  "entry": "0x8C010000",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 1767,
+  "failed": 0,
+  "inconclusive": 1233,
+  "original_outcomes": {
+    "returned": 1686,
+    "stopped": 81,
+    "budget": 1233
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 81
+    }
+  ],
+  "coverage": {
+    "labels": 13,
+    "missed": [
+      "0x8C010068"
+    ]
+  }
+}

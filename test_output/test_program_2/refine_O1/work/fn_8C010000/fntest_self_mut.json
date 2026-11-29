@@ -1,0 +1,138 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010000",
+  "entry": "0x8C010000",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 0,
+      "inputs": {
+        "r0": "0x0000009B",
+        "r1": "0xB4F327B4",
+        "r2": "0x00000003",
+        "r3": "0x8C839A80",
+        "r4": "0x8C4EB755",
+        "r5": "0x8C85A700",
+        "r6": "0x80000001",
+        "r7": "0x8C874420",
+        "r8": "0x8C808FB0",
+        "r9": "0x00000007",
+        "r10": "0x8C828680",
+        "r11": "0x8C8316C0",
+        "r12": "0x8C84E880",
+        "r13": "0x8C851792",
+        "r14": "0x00000006",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C874E60",
+        "mach": "0xEC455F5E",
+        "macl": "0x74557F81"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "memory word at 0x8C85A700",
+          "original": "0x65746386",
+          "candidate": "0x65746300"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 6,
+      "inputs": {
+        "r0": "0x8C803A90",
+        "r1": "0x8C81A2E0",
+        "r2": "0x8C829C68",
+        "r3": "0x00000000",
+        "r4": "0x8C84B680",
+        "r5": "0x8C851140",
+        "r6": "0x00000004",
+        "r7": "0x00000066",
+        "r8": "0x00000003",
+        "r9": "0xAC8193C0",
+        "r10": "0x0000008D",
+        "r11": "0x8C83A504",
+        "r12": "0xFFFFFFFC",
+        "r13": "0x8C85A120",
+        "r14": "0x00000000",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C87BCC4",
+        "mach": "0x5380CDCF",
+        "macl": "0x717F8C45"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "memory word at 0x8C851140",
+          "original": "0x9FF94E65",
+          "candidate": "0x9FF94E00"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 7,
+      "inputs": {
+        "r0": "0x00000005",
+        "r1": "0x0000000A",
+        "r2": "0x8C82E960",
+        "r3": "0x8C83E0A0",
+        "r4": "0x00000000",
+        "r5": "0x8C85A740",
+        "r6": "0x00000010",
+        "r7": "0x00000002",
+        "r8": "0x0000000A",
+        "r9": "0x00000006",
+        "r10": "0x8C820D0E",
+        "r11": "0x8C831369",
+        "r12": "0x8C849020",
+        "r13": "0xAA3415D7",
+        "r14": "0x8C8608F0",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C8760E0",
+        "mach": "0xACF96764",
+        "macl": "0x699CA60C"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "memory word at 0x8C85A740",
+          "original": "0x2496AD40",
+          "candidate": "0x2496AD00"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 1350,
+  "failed": 450,
+  "inconclusive": 1200,
+  "original_outcomes": {
+    "returned": 560,
+    "stopped": 1240,
+    "budget": 1200
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 1240
+    }
+  ],
+  "coverage": {
+    "labels": 13,
+    "missed": [
+      "0x8C010064",
+      "0x8C010060",
+      "0x8C010068"
+    ]
+  }
+}

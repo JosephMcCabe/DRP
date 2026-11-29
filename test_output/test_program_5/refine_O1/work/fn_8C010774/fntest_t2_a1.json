@@ -1,0 +1,237 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010774",
+  "entry": "0x8C010774",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 0,
+      "inputs": {
+        "r4": "0x8C805D00"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "memory word at 0x8C01117C",
+          "original": "0x3A25097C",
+          "candidate": "0x28D03E7C"
+        },
+        {
+          "what": "memory word at 0x8C011180",
+          "original": "0x6FDB34C9",
+          "candidate": "0x3B527FF6"
+        },
+        {
+          "what": "memory word at 0x8C011184",
+          "original": "0xB1716E83",
+          "candidate": "0x435EBF15"
+        },
+        {
+          "what": "memory word at 0x8C011188",
+          "original": "0x06FC74B4",
+          "candidate": "0x96D770A3"
+        },
+        {
+          "what": "memory word at 0x8C01118C",
+          "original": "0x1B47994A",
+          "candidate": "0x9B38AE8E"
+        },
+        {
+          "what": "memory word at 0x8C011190",
+          "original": "0x5330F8A7",
+          "candidate": "0x8BC163EB"
+        },
+        {
+          "what": "memory word at 0x8C011194",
+          "original": "0x5C86F82D",
+          "candidate": "0xC93A8414"
+        },
+        {
+          "what": "memory word at 0x8C011198",
+          "original": "0x3106C84D",
+          "candidate": "0xE9C19D39"
+        },
+        {
+          "what": "memory word at 0x8C01119C",
+          "original": "0xBD0CB4A1",
+          "candidate": "0xF852A423"
+        },
+        {
+          "what": "memory word at 0x8C0111A0",
+          "original": "0x0B2765A3",
+          "candidate": "0x5E086AB2"
+        },
+        {
+          "what": "memory word at 0x8C0111A4",
+          "original": "0x6E7952C4",
+          "candidate": "0xB48F7135"
+        },
+        {
+          "what": "memory word at 0x8C0111A8",
+          "original": "0x3CDC9977",
+          "candidate": "0x2F76CF1F"
+        }
+      ],
+      "more_differences": 294
+    },
+    {
+      "case": 1,
+      "inputs": {
+        "r4": "0x8C8069A4"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "memory word at 0x8C011104",
+          "original": "0x78ADFC7C",
+          "candidate": "0x2C522F7C"
+        },
+        {
+          "what": "memory word at 0x8C011108",
+          "original": "0x4A63BF18",
+          "candidate": "0x09E03F7D"
+        },
+        {
+          "what": "memory word at 0x8C01110C",
+          "original": "0xF382F545",
+          "candidate": "0x792ED918"
+        },
+        {
+          "what": "memory word at 0x8C011110",
+          "original": "0xD5D74128",
+          "candidate": "0xC7BF9EF8"
+        },
+        {
+          "what": "memory word at 0x8C011114",
+          "original": "0x23C2476D",
+          "candidate": "0x2D6F4747"
+        },
+        {
+          "what": "memory word at 0x8C011118",
+          "original": "0x606D9EE6",
+          "candidate": "0x3A795552"
+        },
+        {
+          "what": "memory word at 0x8C01111C",
+          "original": "0x9F53F088",
+          "candidate": "0xCB5504F0"
+        },
+        {
+          "what": "memory word at 0x8C011120",
+          "original": "0xD045E065",
+          "candidate": "0xE767A6DA"
+        },
+        {
+          "what": "memory word at 0x8C011124",
+          "original": "0xFF0A396D",
+          "candidate": "0xDFE9EEAA"
+        },
+        {
+          "what": "memory word at 0x8C011128",
+          "original": "0xA16946B8",
+          "candidate": "0xDBA9F1C6"
+        },
+        {
+          "what": "memory word at 0x8C01112C",
+          "original": "0xEA160E95",
+          "candidate": "0x2C287758"
+        },
+        {
+          "what": "memory word at 0x8C011130",
+          "original": "0xB4285647",
+          "candidate": "0x327D117C"
+        }
+      ],
+      "more_differences": 294
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "r4": "0x8C807500"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "memory word at 0x8C0110FC",
+          "original": "0xCB8D477C",
+          "candidate": "0xA41F807C"
+        },
+        {
+          "what": "memory word at 0x8C011100",
+          "original": "0xAFC93E44",
+          "candidate": "0x272E513A"
+        },
+        {
+          "what": "memory word at 0x8C011104",
+          "original": "0x0218E49F",
+          "candidate": "0x028FC5BF"
+        },
+        {
+          "what": "memory word at 0x8C011108",
+          "original": "0xA47E4B71",
+          "candidate": "0x35BE7C70"
+        },
+        {
+          "what": "memory word at 0x8C01110C",
+          "original": "0x915744AA",
+          "candidate": "0x1C347AE3"
+        },
+        {
+          "what": "memory word at 0x8C011110",
+          "original": "0x00C9A56B",
+          "candidate": "0xB44BBCE6"
+        },
+        {
+          "what": "memory word at 0x8C011114",
+          "original": "0x3064D695",
+          "candidate": "0x2F190F9A"
+        },
+        {
+          "what": "memory word at 0x8C011118",
+          "original": "0xF763916B",
+          "candidate": "0x5F063198"
+        },
+        {
+          "what": "memory word at 0x8C01111C",
+          "original": "0xEAE756FC",
+          "candidate": "0xE57FCF13"
+        },
+        {
+          "what": "memory word at 0x8C011120",
+          "original": "0xBBA2F417",
+          "candidate": "0x4E7E2BC9"
+        },
+        {
+          "what": "memory word at 0x8C011124",
+          "original": "0x84FAAA7D",
+          "candidate": "0xB3F73C54"
+        },
+        {
+          "what": "memory word at 0x8C011128",
+          "original": "0xAA10EC87",
+          "candidate": "0xB00E43E2"
+        }
+      ],
+      "more_differences": 294
+    }
+  ],
+  "passed": 0,
+  "failed": 3000,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 3000,
+    "stopped": 0,
+    "budget": 0
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 8,
+    "missed": []
+  }
+}

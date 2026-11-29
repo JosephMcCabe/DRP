@@ -1,0 +1,234 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0102B8",
+  "entry": "0x8C0102B8",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 0,
+      "inputs": {
+        "r0": "0x0000009B",
+        "r1": "0xB4F327B4",
+        "r2": "0x00000008",
+        "r3": "0x8C839A80",
+        "r4": "0x8C4EB755",
+        "r5": "0x8C85A700",
+        "r6": "0x80000001",
+        "r7": "0x8C874420",
+        "r8": "0x8C808FB0",
+        "r9": "0x00000007",
+        "r10": "0x8C828680",
+        "r11": "0x8C8316C0",
+        "r12": "0x8C84E880",
+        "r13": "0x8C851792",
+        "r14": "0x00000006",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C874E60",
+        "mach": "0xEC455F5E",
+        "macl": "0x74557F81"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x712BC39C",
+          "candidate": "0x00000001"
+        },
+        {
+          "what": "r1",
+          "original": "0x00000000",
+          "candidate": "0x0E07DF22"
+        },
+        {
+          "what": "r2",
+          "original": "0x00000002",
+          "candidate": "0x8C4EB755"
+        },
+        {
+          "what": "r3",
+          "original": "0x00000000",
+          "candidate": "0x8C4EB754"
+        },
+        {
+          "what": "r4",
+          "original": "0x00000000",
+          "candidate": "0x0E07DF22"
+        },
+        {
+          "what": "mach",
+          "original": "0x00000001",
+          "candidate": "0x703EF910"
+        },
+        {
+          "what": "macl",
+          "original": "0x9999999A",
+          "candidate": "0xE8DC8B11"
+        },
+        {
+          "what": "sr.t",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 1,
+      "inputs": {
+        "r0": "0x00000007",
+        "r1": "0xFFFFFFFE",
+        "r2": "0x0000000B",
+        "r3": "0x00000006",
+        "r4": "0x8C8482A0",
+        "r5": "0x00000000",
+        "r6": "0x8C86ED40",
+        "r7": "0x0000000D",
+        "r8": "0x00000008",
+        "r9": "0xEA6B7903",
+        "r10": "0x8C820264",
+        "r11": "0x00000000",
+        "r12": "0x8C84C808",
+        "r13": "0x8C850356",
+        "r14": "0x8C86A1E0",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C879FE0",
+        "mach": "0x781E4574",
+        "macl": "0x47AD6066"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x8BC50F4C",
+          "candidate": "0x00000002"
+        },
+        {
+          "what": "r1",
+          "original": "0x00000000",
+          "candidate": "0x0E0D4043"
+        },
+        {
+          "what": "r2",
+          "original": "0x00000002",
+          "candidate": "0x8C8482A0"
+        },
+        {
+          "what": "r3",
+          "original": "0x00000000",
+          "candidate": "0x8C84829E"
+        },
+        {
+          "what": "r4",
+          "original": "0x00000000",
+          "candidate": "0x0E0D4043"
+        },
+        {
+          "what": "mach",
+          "original": "0x00000001",
+          "candidate": "0x706A0219"
+        },
+        {
+          "what": "macl",
+          "original": "0x9999999A",
+          "candidate": "0xB5B41A20"
+        },
+        {
+          "what": "sr.t",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "r0": "0xAC808420",
+        "r1": "0x00000000",
+        "r2": "0x8C827580",
+        "r3": "0x8C835104",
+        "r4": "0x8C84FE30",
+        "r5": "0x00000001",
+        "r6": "0x8C865730",
+        "r7": "0x00000002",
+        "r8": "0x8C806CC4",
+        "r9": "0x8C810600",
+        "r10": "0x00000003",
+        "r11": "0x00000004",
+        "r12": "0x8C843B7E",
+        "r13": "0x0000000C",
+        "r14": "0x5897DE42",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C879E40",
+        "mach": "0x243460F4",
+        "macl": "0x8BB55485"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x128DE97C",
+          "candidate": "0x00000004"
+        },
+        {
+          "what": "r1",
+          "original": "0x00000000",
+          "candidate": "0x0E0D4C9E"
+        },
+        {
+          "what": "r2",
+          "original": "0x00000002",
+          "candidate": "0x8C84FE30"
+        },
+        {
+          "what": "r3",
+          "original": "0x00000000",
+          "candidate": "0x8C84FE2C"
+        },
+        {
+          "what": "r4",
+          "original": "0x00000000",
+          "candidate": "0x0E0D4C9E"
+        },
+        {
+          "what": "mach",
+          "original": "0x00000001",
+          "candidate": "0x706A64F3"
+        },
+        {
+          "what": "macl",
+          "original": "0x9999999A",
+          "candidate": "0x4F4DCC70"
+        },
+        {
+          "what": "sr.t",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 134,
+  "failed": 2866,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 3000,
+    "stopped": 0,
+    "budget": 0
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

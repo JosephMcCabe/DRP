@@ -1,0 +1,75 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C01057E",
+  "entry": "0x8C01057E",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 0,
+      "inputs": {
+        "r4": "0x5F7476A0",
+        "r5": "0x4F2059C0"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r7 (callers rely on it)",
+          "original": "0x48969800",
+          "candidate": "0x8C874420"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 1,
+      "inputs": {
+        "r4": "0xFFFFFFFA",
+        "r5": "0x00000001"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r7 (callers rely on it)",
+          "original": "0xFFFFFFFA",
+          "candidate": "0x0000000D"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "r4": "0x00000001",
+        "r5": "0xFFFFFFFE"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r7 (callers rely on it)",
+          "original": "0xFFFFFFFE",
+          "candidate": "0x00000002"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 16,
+  "failed": 2984,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 3000,
+    "stopped": 0,
+    "budget": 0
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 0,
+    "missed": []
+  }
+}

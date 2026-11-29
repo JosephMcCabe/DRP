@@ -1,0 +1,181 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010138",
+  "entry": "0x8C010138",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 284,
+      "inputs": {
+        "r0": "0xFFFFFFFF",
+        "r1": "0x8C81099B",
+        "r2": "0x00000003",
+        "r3": "0x8C839D00",
+        "r4": "0x36D65D57",
+        "r5": "0x8C85F2E4",
+        "r6": "0x8C863B20",
+        "r7": "0x00008000",
+        "r8": "0xD155F176",
+        "r9": "0x8C81E100",
+        "r10": "0x8C8272A4",
+        "r11": "0xFFFFFFFF",
+        "r12": "0x00000006",
+        "r13": "0x8C8591C4",
+        "r14": "0x8C86DB80",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C87F590",
+        "mach": "0x6FBEB66C",
+        "macl": "0xBDF74C85"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (0x00000000)",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (0x00000000)",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x8C01019C",
+          "candidate": "0x8C0101AC"
+        },
+        {
+          "what": "fr3",
+          "original": "0x0470E931",
+          "candidate": "0xBBC0D2A7"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 650,
+      "inputs": {
+        "r0": "0xFFFFFFFD",
+        "r1": "0xAC811B90",
+        "r2": "0x8C822440",
+        "r3": "0xAC83EA60",
+        "r4": "0x86014956",
+        "r5": "0x8C85A3C8",
+        "r6": "0x8C860EA7",
+        "r7": "0x62F3ED12",
+        "r8": "0x8C804900",
+        "r9": "0xAC8163A0",
+        "r10": "0xFFFFFFFF",
+        "r11": "0x00000001",
+        "r12": "0x7FB60F4C",
+        "r13": "0xDA808C77",
+        "r14": "0x00000051",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C871CA0",
+        "mach": "0xF5E9BCE6",
+        "macl": "0x87FFFD3A"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (0x00200000)",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (0x00200000)",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x8C01019C",
+          "candidate": "0x8C0101AC"
+        },
+        {
+          "what": "fr3",
+          "original": "0x05311D14",
+          "candidate": "0x5631DE46"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 681,
+      "inputs": {
+        "r0": "0x00000001",
+        "r1": "0x8C81AB80",
+        "r2": "0x00000010",
+        "r3": "0x8C830CE0",
+        "r4": "0x8C84A7C0",
+        "r5": "0x00000002",
+        "r6": "0x8C86E6C0",
+        "r7": "0x00000006",
+        "r8": "0x0000F41B",
+        "r9": "0x8C814E20",
+        "r10": "0x8C8274A0",
+        "r11": "0x90282015",
+        "r12": "0x8C848040",
+        "r13": "0x8C855D80",
+        "r14": "0x8C86BDC0",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C874CE0",
+        "mach": "0xE206A80E",
+        "macl": "0x11FA6CDF"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (0x00200000)",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (0x00200000)",
+      "differences": [
+        {
+          "what": "r0",
+          "original": "0x8C01019C",
+          "candidate": "0x8C0101AC"
+        },
+        {
+          "what": "fr3",
+          "original": "0x0672CD6A",
+          "candidate": "0xD6CCFE9D"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 2981,
+  "failed": 19,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 1785,
+    "stopped": 1215,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 177
+    },
+    {
+      "message": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (#)",
+      "count": 245
+    },
+    {
+      "message": "sh4: stopped at # (word #): FMUL FR1,FR4: odd register number in a double-precision instruction (undefined on SH-4) (FPSCR = #)",
+      "count": 489
+    },
+    {
+      "message": "sh4: call returned to #, but the caller expected #",
+      "count": 148
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 153
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 3
+    }
+  ],
+  "coverage": {
+    "labels": 30,
+    "missed": [
+      "0xFC000007",
+      "0xFC00000B",
+      "0xFC00000F",
+      "0xFC000013",
+      "0xFC000017"
+    ]
+  }
+}

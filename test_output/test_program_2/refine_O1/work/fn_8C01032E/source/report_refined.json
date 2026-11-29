@@ -1,0 +1,18 @@
+{
+  "fntest": 1,
+  "mode": "source",
+  "function": "sh4_fn_8C01032E",
+  "entry": "0x8C01032E",
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 1256,
+  "failed": 0,
+  "inconclusive": 1744,
+  "inconclusive_reasons": {
+    "too_long": 1744,
+    "unset_memory": 0,
+    "source_trapped": 0
+  },
+  "stops": []
+}

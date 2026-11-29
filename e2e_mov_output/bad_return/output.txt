@@ -1,0 +1,1 @@
+sh4: call returned to 0x00000040, but the caller expected 0x8C010004

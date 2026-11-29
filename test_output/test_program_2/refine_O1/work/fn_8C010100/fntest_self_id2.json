@@ -1,0 +1,30 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010100",
+  "entry": "0x8C010100",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 146,
+    "stopped": 2854,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: control reached #, which was not recompiled",
+      "count": 2854
+    }
+  ],
+  "coverage": {
+    "labels": 5,
+    "missed": [
+      "0x8C010122"
+    ]
+  }
+}

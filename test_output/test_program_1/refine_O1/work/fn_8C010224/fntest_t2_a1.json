@@ -1,0 +1,28 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010224",
+  "entry": "0x8C010224",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 1850,
+  "failed": 0,
+  "inconclusive": 1150,
+  "original_outcomes": {
+    "returned": 1435,
+    "stopped": 415,
+    "budget": 1150
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 415
+    }
+  ],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

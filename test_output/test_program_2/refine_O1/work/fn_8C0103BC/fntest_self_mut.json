@@ -1,0 +1,141 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0103BC",
+  "entry": "0x8C0103BC",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 1,
+      "inputs": {
+        "r0": "0x00000007",
+        "r1": "0xFFFFFFFE",
+        "r2": "0x0000000B",
+        "r3": "0x00000006",
+        "r4": "0x8C8482A0",
+        "r5": "0x0000007C",
+        "r6": "0x8C86ED40",
+        "r7": "0x0000000D",
+        "r8": "0x0000002B",
+        "r9": "0xEA6B7903",
+        "r10": "0x8C820264",
+        "r11": "0x00000000",
+        "r12": "0x8C84C808",
+        "r13": "0x8C850356",
+        "r14": "0x8C86A1E0",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C879FE0",
+        "mach": "0x781E4574",
+        "macl": "0x47AD6066"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: call returned to 0x8C0104A1, but the caller expected 0x8C0104A0",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "r0": "0xAC808420",
+        "r1": "0x00000000",
+        "r2": "0x8C827580",
+        "r3": "0x8C835104",
+        "r4": "0x8C84FE30",
+        "r5": "0x00000001",
+        "r6": "0x8C865730",
+        "r7": "0x00000002",
+        "r8": "0x8C806CC4",
+        "r9": "0x8C810600",
+        "r10": "0x00000003",
+        "r11": "0x00000004",
+        "r12": "0x8C843B7E",
+        "r13": "0x0000000C",
+        "r14": "0x5897DE42",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C879E40",
+        "mach": "0x243460F4",
+        "macl": "0x8BB55485"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: call returned to 0x8C0104A1, but the caller expected 0x8C0104A0",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 5,
+      "inputs": {
+        "r0": "0x8C80A064",
+        "r1": "0x8C8146A0",
+        "r2": "0xFFFFFFF9",
+        "r3": "0x8C831D40",
+        "r4": "0x8C8403C0",
+        "r5": "0x8C85CC84",
+        "r6": "0x8C86E780",
+        "r7": "0x00000080",
+        "r8": "0x8C80A2C0",
+        "r9": "0x8C814B68",
+        "r10": "0xE0801256",
+        "r11": "0x00000000",
+        "r12": "0x8C847AE0",
+        "r13": "0xFA2A8D0E",
+        "r14": "0x8C860A9F",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C8748C0",
+        "mach": "0xB6E07C68",
+        "macl": "0x82AA44CB"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: call returned to 0x8C0104A1, but the caller expected 0x8C0104A0",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 1338,
+  "failed": 1662,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 1662,
+    "stopped": 1338,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 1190
+    },
+    {
+      "message": "sh4: call returned to #, but the caller expected #",
+      "count": 148
+    }
+  ],
+  "coverage": {
+    "labels": 34,
+    "missed": []
+  }
+}

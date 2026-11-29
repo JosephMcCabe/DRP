@@ -1,0 +1,122 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C01048A",
+  "entry": "0x8C01048A",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 123,
+      "inputs": {
+        "r0": "0x535289FF",
+        "r1": "0x00000009",
+        "r2": "0x2FD3A73F",
+        "r3": "0x00000000",
+        "r4": "0x8C8499C8",
+        "r5": "0x00008000",
+        "r6": "0x8C86A6A0",
+        "r7": "0x8C87A3A0",
+        "r8": "0x00000003",
+        "r9": "0x8C816B20",
+        "r10": "0x00000004",
+        "r11": "0x8C831D24",
+        "r12": "0x8C842F40",
+        "r13": "0xCF59E756",
+        "r14": "0x0000F08E",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0xAC871D84",
+        "mach": "0x618BD3A9",
+        "macl": "0x2530164B"
+      },
+      "original": "returned",
+      "candidate": "budget",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000002"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 149,
+      "inputs": {
+        "r0": "0x00000002",
+        "r1": "0xFFFFFFFB",
+        "r2": "0x00000009",
+        "r3": "0x35D5783D",
+        "r4": "0x8C849C60",
+        "r5": "0x00007FFF",
+        "r6": "0x00000000",
+        "r7": "0x8C871AA4",
+        "r8": "0x8C80B7E8",
+        "r9": "0x8C81C740",
+        "r10": "0x8C824310",
+        "r11": "0x7E116511",
+        "r12": "0x8C84D3A4",
+        "r13": "0x0000F14A",
+        "r14": "0x00000007",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C87BE84",
+        "mach": "0xCAA7D70B",
+        "macl": "0x988B28D5"
+      },
+      "original": "returned",
+      "candidate": "budget",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000002"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 2336,
+  "failed": 2,
+  "inconclusive": 662,
+  "original_outcomes": {
+    "returned": 341,
+    "stopped": 1997,
+    "budget": 662
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 632
+    },
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: stopped at # (word #): FLDI0 FR0: only defined with FPSCR.PR = 0 (single precision) (FPSCR = #)",
+      "count": 520
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 187
+    },
+    {
+      "message": "sh4: misaligned 64-bit FMOV (address error on real hardware): 8-byte access at #",
+      "count": 312
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    }
+  ],
+  "coverage": {
+    "labels": 16,
+    "missed": [
+      "0xFC00000A",
+      "0xFC00000B"
+    ]
+  }
+}

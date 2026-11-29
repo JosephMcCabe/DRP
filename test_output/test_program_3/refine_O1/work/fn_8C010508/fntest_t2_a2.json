@@ -1,0 +1,163 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010508",
+  "entry": "0x8C010508",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 4,
+      "inputs": {
+        "r4": "0x8C80DB88",
+        "r5": "0x00000100",
+        "r6": "0xFFFFFFFC",
+        "r7": "0x0000002D"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r8 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0xAC803740"
+        },
+        {
+          "what": "r9 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x8C817D80"
+        },
+        {
+          "what": "r10 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x59E57762"
+        },
+        {
+          "what": "r11 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x8C831ECD"
+        },
+        {
+          "what": "r12 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x8C84B000"
+        },
+        {
+          "what": "r13 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x80000001"
+        },
+        {
+          "what": "r14 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x8C868F40"
+        },
+        {
+          "what": "memory word at 0x8CF00000",
+          "original": "0x20202020",
+          "candidate": "0xAAD70660"
+        },
+        {
+          "what": "memory word at 0x8CF00004",
+          "original": "0x8171B020",
+          "candidate": "0x8171B085"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 9,
+      "inputs": {
+        "r4": "0x8C80E400",
+        "r5": "0x0000004D",
+        "r6": "0x0000002D",
+        "r7": "0x0000000E"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r14 (preserved)",
+          "original": "0x8C862020",
+          "candidate": "0x8C86C9C4"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 11,
+      "inputs": {
+        "r4": "0x8C80E560",
+        "r5": "0x0000004C",
+        "r6": "0x00007FFF",
+        "r7": "0x0000002E"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "r8 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x000000D1"
+        },
+        {
+          "what": "r9 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x8C817A80"
+        },
+        {
+          "what": "r10 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x00000000"
+        },
+        {
+          "what": "r11 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x000000F3"
+        },
+        {
+          "what": "r12 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x0000000B"
+        },
+        {
+          "what": "r13 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x00000020"
+        },
+        {
+          "what": "r14 (preserved)",
+          "original": "0x20202020",
+          "candidate": "0x00010000"
+        },
+        {
+          "what": "memory word at 0x8CF00000",
+          "original": "0x20202020",
+          "candidate": "0x038AC4E4"
+        },
+        {
+          "what": "memory word at 0x8CF00004",
+          "original": "0xDDC02020",
+          "candidate": "0xDDC09624"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 905,
+  "failed": 789,
+  "inconclusive": 1306,
+  "original_outcomes": {
+    "returned": 1694,
+    "stopped": 0,
+    "budget": 1306
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 14,
+    "missed": [
+      "0x8C010588"
+    ]
+  }
+}

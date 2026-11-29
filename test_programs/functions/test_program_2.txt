@@ -1,0 +1,1 @@
+fib_recursive,fib_loop,factorial,gcd,ackermann,hanoi,collatz_steps,power_mod,digit_sum,reverse_digits,triangle_signed,count_primes,nth_prime,tp_message,tp_pack,run_tests

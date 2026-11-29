@@ -1,0 +1,184 @@
+function         symbol             status    tier  refined as                        source
+sh4_fn_8C0104AA  run_tests          rejected
+sh4_fn_8C010000  rt_popcount        accepted  2     u32 rt_popcount(u32)              recompiled:ok refined:ok
+sh4_fn_8C01001C  rt_bswap           accepted  2     u32 rt_bswap(u32)                 recompiled:ok refined:ok
+sh4_fn_8C010044  rt_rotl            accepted  2     u32 rt_rotl(u32, u32)             recompiled:ok refined:ok
+sh4_fn_8C01005A  rt_sar             accepted  2     i32 rt_sar(i32, u32)              recompiled:ok refined:ok
+sh4_fn_8C010066  rt_shl             accepted  2     u32 rt_shl(u32, u32)              recompiled:ok refined:ok
+sh4_fn_8C010070  rt_shr             accepted  2     u32 rt_shr(u32, u32)              recompiled:ok refined:ok
+sh4_fn_8C01007C  rt_sext8           accepted  2     i32 rt_sext8(u32)                 recompiled:ok refined:ok
+sh4_fn_8C010080  rt_sext16          accepted  2     i32 rt_sext16(u32)                recompiled:ok refined:ok
+sh4_fn_8C010084  rt_zext16          accepted  2     u32 rt_zext16(u32)                recompiled:ok refined:ok
+sh4_fn_8C010088  rt_logic           accepted  2     u32 rt_logic(u32, u32)            recompiled:ok refined:ok
+sh4_fn_8C0100A0  rt_select          accepted  2     u32 rt_select(u32, u32)           recompiled:ok refined:ok
+sh4_fn_8C0100BA  rt_signed_compare  accepted  2     u32 rt_signed_compare(i32, i32)   recompiled:ok refined:ok
+sh4_fn_8C0100CC  rt_add64           accepted  1     rt_add64 (exact state)
+sh4_fn_8C0100D8  rt_sub64           accepted  1     rt_sub64 (exact state)
+sh4_fn_8C0100E4  rt_neg64           accepted  1     rt_neg64 (exact state)
+sh4_fn_8C0100EC  rt_cmp64           accepted  2     i32 rt_cmp64(u32, i32, u32, i32)
+sh4_fn_8C010104  rt_shl64           accepted  1     rt_shl64 (exact state)
+sh4_fn_8C01012E  rt_shr64           accepted  1     rt_shr64 (exact state)
+sh4_fn_8C01015C  rt_mul32           accepted  2     u32 rt_mul32(u32, u32)            recompiled:ok refined:ok
+sh4_fn_8C010162  rt_mulhi_s         accepted  2     i32 rt_mulhi_s(i32, i32)          recompiled:ok refined:ok
+sh4_fn_8C01017E  rt_mulhi_u         accepted  2     u32 rt_mulhi_u(u32, u32)          recompiled:ok refined:ok
+sh4_fn_8C010184  rt_mul16           accepted  2     i32 rt_mul16(i32, i32)            recompiled:ok refined:ok
+sh4_fn_8C01018A  rt_mul64           accepted  1     rt_mul64 (exact state)
+sh4_fn_8C01019E  rt_div             accepted  2     i32 rt_div(i32, i32)              recompiled:error refined:error
+sh4_fn_8C0101B0  rt_mod             accepted  2     i32 rt_mod(i32, i32)              recompiled:error refined:error
+sh4_fn_8C0101CC  rt_udiv            accepted  2     u32 rt_udiv(u32, u32)             recompiled:ok refined:ok
+sh4_fn_8C0101E0  rt_umod            accepted  2     u32 rt_umod(u32, u32)             recompiled:ok refined:ok
+sh4_fn_8C0101FC  rt_div7            accepted  2     i32 rt_div7(i32)                  recompiled:ok refined:ok
+sh4_fn_8C010214  rt_udiv10          accepted  2     u32 rt_udiv10(u32)                recompiled:ok refined:ok
+sh4_fn_8C010224  rt_dot_int         accepted  2     i32 rt_dot_int(ptr, ptr, u32)
+sh4_fn_8C01024A  rt_fill            accepted  2     void rt_fill(ptr, u32, u32)
+sh4_fn_8C010260  rt_fletcher        accepted  2     u32 rt_fletcher(ptr, u32)
+sh4_fn_8C0102B4  rt_reverse16       accepted  2     void rt_reverse16(ptr, u32)
+sh4_fn_8C0102EC  rt_load_mix        accepted  2     i32 rt_load_mix(ptr)
+sh4_fn_8C01030C  rt_strlen          accepted  2     u32 rt_strlen(ptr)
+sh4_fn_8C010326  rt_strcpy          accepted  2     void rt_strcpy(ptr, ptr)
+sh4_fn_8C01033A  rt_pack            accepted  2     void rt_pack(ptr, ptr, u32)
+sh4_fn_8C010398  rt_fadd            accepted  1     rt_fadd (exact state)
+sh4_fn_8C01039E  rt_fsub            accepted  1     rt_fsub (exact state)
+sh4_fn_8C0103A4  rt_fmul            accepted  1     rt_fmul (exact state)
+sh4_fn_8C0103AA  rt_fdiv            accepted  1     rt_fdiv (exact state)
+sh4_fn_8C0103B0  rt_madd            accepted  1     rt_madd (exact state)
+sh4_fn_8C0103B8  rt_fneg            accepted  1     rt_fneg (exact state)
+sh4_fn_8C0103BE  rt_fabs            accepted  1     rt_fabs (exact state)
+sh4_fn_8C0103CE  rt_ftoi            accepted  1     rt_ftoi (exact state)
+sh4_fn_8C0103D4  rt_itof            accepted  1     rt_itof (exact state)
+sh4_fn_8C0103DA  rt_fless           accepted  1     rt_fless (exact state)
+sh4_fn_8C0103E0  rt_fequal          accepted  1     rt_fequal (exact state)
+sh4_fn_8C0103E6  rt_poly            accepted  1     rt_poly (exact state)
+sh4_fn_8C010410  rt_dot4            accepted  1     rt_dot4 (exact state)
+sh4_fn_8C010440  rt_mat4vec         accepted  1     rt_mat4vec (exact state)
+sh4_fn_8C01048A  rt_sum_floats      accepted  1     rt_sum_floats (exact state)
+sh4_fn_8C010A38  __udivsi3_i4i      pending
+sh4_fn_8C010B08  __sdivsi3_i4i      pending
+  52 accepted, 2 pending, 1 rejected
+function         symbol           status    tier  refined as                                source
+sh4_fn_8C0103BC  run_tests        accepted  2     u32 run_tests(ptr)
+sh4_fn_8C010000  tp_pack          accepted  2     i32 tp_pack(ptr, ptr, u32)
+sh4_fn_8C01006C  tp_message       accepted  2     void tp_message(ptr, ptr)
+sh4_fn_8C010084  fib_recursive    accepted  2     u32 fib_recursive(u32)                    recompiled:ok refined:ok
+sh4_fn_8C0100B8  fib_loop         accepted  2     u32 fib_loop(u32)                         recompiled:ok refined:ok
+sh4_fn_8C0100D8  factorial        accepted  2     u32 factorial(u32)                        recompiled:ok refined:ok
+sh4_fn_8C010100  gcd              accepted  1     gcd (exact state)                         recompiled:ok refined:ok
+sh4_fn_8C010134  ackermann        accepted  2     u32 ackermann(u32, u32)                   recompiled:ok refined:ok
+sh4_fn_8C010170  hanoi            accepted  2     void hanoi(u32, u32, u32, u32, ptr, ptr)
+sh4_fn_8C0101E8  collatz_steps    accepted  2     u32 collatz_steps(u32)                    recompiled:ok refined:ok
+sh4_fn_8C01020E  power_mod        accepted  1     power_mod (exact state)                   recompiled:ok refined:ok
+sh4_fn_8C010284  digit_sum        accepted  2     u32 digit_sum(u32)                        recompiled:ok refined:ok
+sh4_fn_8C0102B8  reverse_digits   accepted  2     u32 reverse_digits(u32)                   recompiled:ok refined:ok
+sh4_fn_8C0102F8  triangle_signed  accepted  2     i32 triangle_signed(i32)                  recompiled:ok refined:ok
+sh4_fn_8C01032E  count_primes     accepted  2     i32 count_primes(u32)                     recompiled:ok refined:ok
+sh4_fn_8C010390  nth_prime        accepted  2     u32 nth_prime(u32)                        recompiled:n/a refined:n/a
+sh4_fn_8C0105B8  __udivsi3_i4i    pending
+sh4_fn_8C010688  __sdivsi3_i4i    pending
+sh4_fn_8C0109DC  __umoddi3        pending
+sh4_fn_8C010C28  __udiv_qrnnd_16  pending
+  16 accepted, 4 pending
+function         symbol               status    tier  refined as                           source
+sh4_fn_8C010958  run_tests            accepted  2     u32 run_tests(ptr)
+sh4_fn_8C010000  tp_pack              accepted  2     u32 tp_pack(ptr, ptr, u32)
+sh4_fn_8C01006C  tp_message           accepted  2     void tp_message(ptr, ptr)
+sh4_fn_8C010084  tp_text              accepted  2     i32 tp_text(ptr, u32, ptr, u32)
+sh4_fn_8C010100  tree_insert          accepted  1     tree_insert (exact state)
+sh4_fn_8C01017C  tree_inorder         accepted  1     tree_inorder (exact state)
+sh4_fn_8C0101C8  tree_height          accepted  1     tree_height (exact state)
+sh4_fn_8C010200  tree_find            accepted  1     tree_find (exact state)
+sh4_fn_8C010226  tree_sum_flags       accepted  1     tree_sum_flags (exact state)
+sh4_fn_8C010258  list_push            accepted  2     ptr list_push(u32, u32)
+sh4_fn_8C010278  list_reverse         accepted  1     list_reverse (exact state)
+sh4_fn_8C010292  list_merge           accepted  1     list_merge (exact state)
+sh4_fn_8C0102D6  list_store           accepted  1     list_store (exact state)
+sh4_fn_8C0102F4  op_add               accepted  2     i32 op_add(i32, i32)                 recompiled:ok refined:ok
+sh4_fn_8C0102FA  op_sub               accepted  2     i32 op_sub(i32, i32)                 recompiled:ok refined:ok
+sh4_fn_8C010300  op_xor               accepted  2     u32 op_xor(u32, u32)                 recompiled:ok refined:ok
+sh4_fn_8C010306  op_mul               accepted  2     i32 op_mul(i32, i32)                 recompiled:ok refined:ok
+sh4_fn_8C01030C  op_min               accepted  2     i32 op_min(i32, i32)                 recompiled:ok refined:ok
+sh4_fn_8C010318  op_max               accepted  2     i32 op_max(i32, i32)                 recompiled:ok refined:ok
+sh4_fn_8C010324  fold                 accepted  1     fold (exact state)
+sh4_fn_8C010358  name_compare         accepted  2     i32 name_compare(ptr, ptr)
+sh4_fn_8C01037E  name_length          accepted  2     u32 name_length(ptr)
+sh4_fn_8C010398  by_score             accepted  2     i32 by_score(ptr, ptr)
+sh4_fn_8C0103AA  by_name              accepted  2     i32 by_name(ptr, ptr)
+sh4_fn_8C0103BC  by_level_then_score  accepted  2     i32 by_level_then_score(ptr, ptr)
+sh4_fn_8C0103E0  copy_record          accepted  2     void copy_record(ptr, ptr)
+sh4_fn_8C0103FE  sort_records         accepted  1     sort_records (exact state)
+sh4_fn_8C010484  records_signature    accepted  2     u32 records_signature(ptr, u32)
+sh4_fn_8C0104E4  text_append          accepted  2     u32 text_append(ptr, u32, ptr)
+sh4_fn_8C010508  text_number          accepted  2     u32 text_number(ptr, u32, i32, u32)
+sh4_fn_8C0105B8  records_table        accepted  2     u32 records_table(ptr, u32, ptr)
+sh4_fn_8C010684  classify             accepted  2     i32 classify(i32)
+sh4_fn_8C0106DA  precedence           accepted  2     i32 precedence(u32)
+sh4_fn_8C0106F2  apply                accepted  2     i32 apply(i32, i32, i32)
+sh4_fn_8C010734  evaluate             accepted  2     i32 evaluate(ptr)
+sh4_fn_8C0108B4  ring_run             accepted  2     u32 ring_run(u32)                    recompiled:ok refined:ok
+  36 accepted
+function         symbol             status    tier  refined as                        source
+sh4_fn_8C010762  run_tests          accepted  2     u32 run_tests(ptr)
+sh4_fn_8C010000  tp_pack            accepted  2     i32 tp_pack(ptr, ptr, u32)
+sh4_fn_8C01006C  tp_message         accepted  2     i32 tp_message(ptr, ptr)
+sh4_fn_8C010084  tp_text            accepted  2     i32 tp_text(ptr, u32, ptr, u32)
+sh4_fn_8C010100  make_data          accepted  2     void make_data(ptr, u32, u32)
+sh4_fn_8C010124  crc32_bitwise      accepted  2     u32 crc32_bitwise(ptr, u32)
+sh4_fn_8C010158  crc32_make_table   accepted  2     void crc32_make_table(ptr)
+sh4_fn_8C01018C  crc32_table        accepted  2     u32 crc32_table(ptr, ptr, u32)
+sh4_fn_8C0101AC  adler32            accepted  2     u32 adler32(ptr, u32)
+sh4_fn_8C010210  base64_encode      accepted  2     u32 base64_encode(ptr, u32, ptr)
+sh4_fn_8C010324  xorshift32         accepted  2     u32 xorshift32(ptr)
+sh4_fn_8C010342  xorshift64         accepted  1     xorshift64 (exact state)
+sh4_fn_8C010390  lcg64              accepted  1     lcg64 (exact state)
+sh4_fn_8C0103CC  udiv64             accepted  2     u32 udiv64(u32, u32, u32, u32)
+sh4_fn_8C0103E0  umod64             accepted  2     u32 umod64(u32, u32, u32, u32)
+sh4_fn_8C0103F4  sdiv64             accepted  2     u32 sdiv64(u32, u32, u32, u32)
+sh4_fn_8C010408  smod64             accepted  2     u32 smod64(u32, u32, u32, u32)
+sh4_fn_8C01041C  isqrt32            accepted  2     u32 isqrt32(u32)                  recompiled:ok refined:ok
+sh4_fn_8C010460  isqrt64            accepted  1     isqrt64 (exact state)
+sh4_fn_8C01051C  bit_reverse        accepted  2     u32 bit_reverse(u32)              recompiled:ok refined:ok
+sh4_fn_8C010530  leading_zeros      accepted  2     u32 leading_zeros(u32)            recompiled:ok refined:ok
+sh4_fn_8C01054E  next_power_of_two  accepted  2     u32 next_power_of_two(u32)        recompiled:ok refined:ok
+sh4_fn_8C01057E  fixed_mul          accepted  2     i32 fixed_mul(i32, i32)
+sh4_fn_8C0105AA  fixed_div          accepted  2     i32 fixed_div(i32, i32)
+sh4_fn_8C0105D0  cordic             accepted  2     void cordic(i32, ptr, ptr)
+sh4_fn_8C010628  big_set            accepted  2     void big_set(ptr, u32)
+sh4_fn_8C010634  big_mul_small      accepted  2     void big_mul_small(ptr, u32)
+sh4_fn_8C01065A  big_div_small      accepted  2     u32 big_div_small(ptr, u32)
+sh4_fn_8C0106B4  big_is_zero        accepted  2     i32 big_is_zero(ptr)
+sh4_fn_8C0106CA  big_to_decimal     accepted  2     i32 big_to_decimal(ptr, ptr)
+sh4_fn_8C010740  copy_text          accepted  2     i32 copy_text(ptr, ptr)
+sh4_fn_8C010BA4  __divdi3           pending
+sh4_fn_8C010DA4  __moddi3           pending
+sh4_fn_8C010FEC  __udivdi3          pending
+sh4_fn_8C0111DC  __umoddi3          pending
+sh4_fn_8C011428  __udiv_qrnnd_16    pending
+  31 accepted, 5 pending
+function         symbol          status    tier  refined as                             source
+sh4_fn_8C010BFC  run_tests       error
+sh4_fn_8C010000  tp_pack         accepted  2     u32 tp_pack(ptr, ptr, u32)
+sh4_fn_8C01006C  tp_message      accepted  2     void tp_message(ptr, ptr)
+sh4_fn_8C010084  tp_text         accepted  2     i32 tp_text(ptr, u32, ptr, u32)
+sh4_fn_8C010100  wrap_angle      accepted  1     wrap_angle (exact state)
+sh4_fn_8C010138  sine            accepted  1     sine (exact state)
+sh4_fn_8C0101B0  cosine          accepted  1     cosine (exact state)
+sh4_fn_8C0101CC  square_root     accepted  1     square_root (exact state)
+sh4_fn_8C010204  absolute        accepted  1     absolute (exact state)
+sh4_fn_8C010214  vec_normalize   accepted  1     vec_normalize (exact state)
+sh4_fn_8C010260  vec_dot         accepted  1     vec_dot (exact state)
+sh4_fn_8C010280  vec_cross       accepted  1     vec_cross (exact state)
+sh4_fn_8C0102C8  mat_identity    accepted  2     void mat_identity(ptr)
+sh4_fn_8C010304  mat_rotate_x    accepted  1     mat_rotate_x (exact state)
+sh4_fn_8C010350  mat_rotate_y    accepted  1     mat_rotate_y (exact state)
+sh4_fn_8C01039C  mat_translate   accepted  1     mat_translate (exact state)
+sh4_fn_8C0103D0  mat_multiply    accepted  1     mat_multiply (exact state)
+sh4_fn_8C01041A  mat_transform   accepted  1     mat_transform (exact state)
+sh4_fn_8C01049C  clear_frame     accepted  2     void clear_frame()
+sh4_fn_8C0104D8  project         accepted  1     project (exact state)
+sh4_fn_8C010518  edge            accepted  1     edge (exact state)
+sh4_fn_8C010530  clamp_int       accepted  2     i32 clamp_int(i32, i32, i32)           recompiled:ok refined:ok
+sh4_fn_8C010542  fill_triangle   accepted  2     i32 fill_triangle(ptr, ptr, ptr, i32)
+sh4_fn_8C010774  frame_to_text   accepted  2     u32 frame_to_text(ptr)
+sh4_fn_8C010804  physics_step    accepted  1     physics_step (exact state)
+sh4_fn_8C0108C0  depth_checksum  accepted  2     u32 depth_checksum()                   recompiled:n/a refined:n/a
+sh4_fn_8C0108F0  render_cube     error
+  25 accepted, 2 error

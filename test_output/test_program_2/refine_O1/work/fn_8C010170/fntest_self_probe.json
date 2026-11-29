@@ -1,0 +1,137 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010170",
+  "entry": "0x8C010170",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 335,
+      "inputs": {
+        "r0": "0x000000FF",
+        "r1": "0xBF24CFEB",
+        "r2": "0x8C824104",
+        "r3": "0x8C83065F",
+        "r4": "0x00000001",
+        "r5": "0x8C8587E4",
+        "r6": "0x8C862D4A",
+        "r7": "0x00000001",
+        "r8": "0x8C80DBE0",
+        "r9": "0xFFFFFFFB",
+        "r10": "0x8C82F0E0",
+        "r11": "0x8C8377E0",
+        "r12": "0x8C843348",
+        "r13": "0x00000006",
+        "r14": "0x8C86F808",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C87C480",
+        "mach": "0xEA5CFB7F",
+        "macl": "0x459B55C1"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "fntest probe",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 708,
+      "inputs": {
+        "r0": "0x00000000",
+        "r1": "0x8C81E7A4",
+        "r2": "0x00000000",
+        "r3": "0x709F25B6",
+        "r4": "0x00000003",
+        "r5": "0x00000003",
+        "r6": "0x00000001",
+        "r7": "0x8C877A90",
+        "r8": "0x00000009",
+        "r9": "0x80000001",
+        "r10": "0xFFFFFFFE",
+        "r11": "0x26E4580C",
+        "r12": "0x8F12E3E7",
+        "r13": "0x8C851CE0",
+        "r14": "0x6FBFFA32",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0xAC87C744",
+        "mach": "0x1192A43D",
+        "macl": "0x89B9060C"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "fntest probe",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 1054,
+      "inputs": {
+        "r0": "0x8C805AA0",
+        "r1": "0x8C817FC0",
+        "r2": "0x00000001",
+        "r3": "0x66A670FA",
+        "r4": "0x00000003",
+        "r5": "0x8C8589A8",
+        "r6": "0x8C868140",
+        "r7": "0x00000009",
+        "r8": "0x8C801860",
+        "r9": "0xA6665AF0",
+        "r10": "0x8C829604",
+        "r11": "0xFFFFFFFC",
+        "r12": "0x0000002D",
+        "r13": "0x8C8522E0",
+        "r14": "0x00000007",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C875FE0",
+        "mach": "0x5844709D",
+        "macl": "0x7044138F"
+      },
+      "original": "returned",
+      "candidate": "stopped",
+      "candidate_stop": "fntest probe",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000001"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 583,
+  "failed": 15,
+  "inconclusive": 2402,
+  "original_outcomes": {
+    "returned": 113,
+    "stopped": 485,
+    "budget": 2402
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 485
+    }
+  ],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

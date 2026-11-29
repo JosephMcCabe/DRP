@@ -1,0 +1,58 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010100",
+  "entry": "0x8C010100",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 2276,
+  "failed": 0,
+  "inconclusive": 724,
+  "original_outcomes": {
+    "returned": 877,
+    "stopped": 1399,
+    "budget": 724
+  },
+  "stops": [
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: misaligned 64-bit FMOV (address error on real hardware): 8-byte access at #",
+      "count": 530
+    },
+    {
+      "message": "sh4: stopped at # (word #): FCMP/GT FR1,FR4: odd register number in a double-precision instruction (undefined on SH-4) (FPSCR = #)",
+      "count": 520
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 3
+    }
+  ],
+  "coverage": {
+    "labels": 31,
+    "missed": [
+      "0xFC000005",
+      "0xFC000006",
+      "0xFC000007",
+      "0xFC000009",
+      "0xFC00000A",
+      "0xFC00000B",
+      "0xFC00000D",
+      "0xFC00000E",
+      "0xFC00000F",
+      "0xFC000012",
+      "0xFC000013",
+      "0xFC000016",
+      "0xFC000017"
+    ]
+  }
+}

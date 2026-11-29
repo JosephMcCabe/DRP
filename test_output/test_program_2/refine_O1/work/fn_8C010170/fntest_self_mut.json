@@ -1,0 +1,189 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010170",
+  "entry": "0x8C010170",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 335,
+      "inputs": {
+        "r0": "0xFFFFFFFF",
+        "r1": "0xBF24CFEB",
+        "r2": "0x8C824104",
+        "r3": "0x8C83065F",
+        "r4": "0x00000001",
+        "r5": "0x8C8587E4",
+        "r6": "0x8C862D4A",
+        "r7": "0x00000009",
+        "r8": "0x8C80DBE0",
+        "r9": "0x00000003",
+        "r10": "0x8C82F0E0",
+        "r11": "0x8C8377E0",
+        "r12": "0x8C843348",
+        "r13": "0x0000000E",
+        "r14": "0x8C86F808",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C87C480",
+        "mach": "0xEA5CFB7F",
+        "macl": "0x459B55C1"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "hardware write #1 at 0xC5AED0C4: value",
+          "original": "0x48608AED",
+          "candidate": "0x2F557B25"
+        },
+        {
+          "what": "r1",
+          "original": "0x48608AED",
+          "candidate": "0x2F557B25"
+        },
+        {
+          "what": "r2",
+          "original": "0xA59097AC",
+          "candidate": "0x8C8587E4"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 411,
+      "inputs": {
+        "r0": "0x8C8018C0",
+        "r1": "0x0000000A",
+        "r2": "0x8C82DC20",
+        "r3": "0x8C837180",
+        "r4": "0x00000003",
+        "r5": "0x00000007",
+        "r6": "0x00000000",
+        "r7": "0x8C872410",
+        "r8": "0x8C80CA40",
+        "r9": "0xAC81EFA0",
+        "r10": "0x0000FFFF",
+        "r11": "0x8C839F80",
+        "r12": "0x00000005",
+        "r13": "0x00000009",
+        "r14": "0x00000000",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C8770A0",
+        "mach": "0x71C70EA2",
+        "macl": "0xAAA8CC89"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "hardware write #3 at 0x21BD2D54: value",
+          "original": "0x85D5B505",
+          "candidate": "0x85D5B4F7"
+        },
+        {
+          "what": "hardware write #7 at 0x21BD2D54: value",
+          "original": "0xE61CF3D9",
+          "candidate": "0xE61CF3CB"
+        },
+        {
+          "what": "hardware write #15 at 0x21BD2D54: value",
+          "original": "0xC561D7BD",
+          "candidate": "0xC561D7AF"
+        },
+        {
+          "what": "hardware write #19 at 0x21BD2D54: value",
+          "original": "0xD02AA3C9",
+          "candidate": "0xB71C5BA9"
+        },
+        {
+          "what": "hardware write #23 at 0x21BD2D54: value",
+          "original": "0xE618CDE5",
+          "candidate": "0xCD0A85C5"
+        },
+        {
+          "what": "hardware write #27 at 0x21BD2D54: value",
+          "original": "0x1951E62A",
+          "candidate": "0x1951E61C"
+        },
+        {
+          "what": "r1",
+          "original": "0x1951E62A",
+          "candidate": "0x1951E61C"
+        },
+        {
+          "what": "r2",
+          "original": "0x00000015",
+          "candidate": "0x00000007"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 708,
+      "inputs": {
+        "r0": "0x00000000",
+        "r1": "0x8C81E7A4",
+        "r2": "0x00000000",
+        "r3": "0x709F25B6",
+        "r4": "0x00000001",
+        "r5": "0x8C8577A0",
+        "r6": "0xFFFFFFF8",
+        "r7": "0x8C877A90",
+        "r8": "0x0000007F",
+        "r9": "0x00000003",
+        "r10": "0x8C821788",
+        "r11": "0x26E4580C",
+        "r12": "0x8F12E3E7",
+        "r13": "0x8C851CE0",
+        "r14": "0x6FBFFA32",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0xAC87C744",
+        "mach": "0x1192A43D",
+        "macl": "0x89B9060C"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "hardware write #3 at 0x5C19A2DC: value",
+          "original": "0x25F480C9",
+          "candidate": "0x0CE99189"
+        },
+        {
+          "what": "r1",
+          "original": "0x25F480C9",
+          "candidate": "0x0CE99189"
+        },
+        {
+          "what": "r2",
+          "original": "0xA59066E0",
+          "candidate": "0x8C8577A0"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 796,
+  "failed": 15,
+  "inconclusive": 2189,
+  "original_outcomes": {
+    "returned": 111,
+    "stopped": 700,
+    "budget": 2189
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 4-byte access at #",
+      "count": 700
+    }
+  ],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}

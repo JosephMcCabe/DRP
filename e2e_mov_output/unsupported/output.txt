@@ -1,0 +1,1 @@
+sh4: stopped at 0x8C010002 (word 0x0038): LDTLB is not supported: the runtime assumes the MMU is off (no address translation)

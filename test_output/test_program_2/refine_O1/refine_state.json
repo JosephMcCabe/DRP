@@ -1,0 +1,1379 @@
+{
+  "format": "drp-refine-1",
+  "functions": {
+    "0x8C010000": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1650,
+            "cache_creation_input_tokens": 14611,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ],
+      "original_sha256": "216b5fa1968b1e8a277ec03840031bc4cd45cd420a08e019a39c9f5f390fe42f",
+      "model": "claude-opus-5-5",
+      "name": "tp_pack",
+      "tier": 2,
+      "signature": {
+        "return_kind": "i32",
+        "params": [
+          {
+            "name": "src",
+            "kind": "ptr"
+          },
+          {
+            "name": "dst",
+            "kind": "ptr"
+          },
+          {
+            "name": "word_count",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Clears word_count words at dst, then packs the NUL-terminated byte string at src into them, four bytes per word (little-endian), stopping at the terminator or when the buffer is full; returns the number of bytes packed.",
+      "assumptions": [
+        "The saved/restored R8 on the stack is frame-internal and not reproduced.",
+        "SHLD counts are always 0, 8, 16 or 24 (positive), so it is a plain left shift.",
+        "Returning the count in R0 is harmless even though callers don't read it."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 1767,
+        "failed": 0,
+        "inconclusive": 1233,
+        "coverage_missed": [
+          "0x8C010068"
+        ],
+        "labels": 13
+      },
+      "readability": {
+        "original": {
+          "lines": 420,
+          "gotos": 18,
+          "temps": 153,
+          "cpu_refs": 164
+        },
+        "refined": {
+          "lines": 39,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 6
+        }
+      },
+      "source_benchmark": "`tp_pack` not found in the source",
+      "time": "2026-11-25T20:03:43",
+      "refined_sha256": "54dd04bce05b56f177c95f3d33de9a4340a114c82eb3c4a8ed0ea4f38baefc2d",
+      "file": "refined\\fn_8C010000.c"
+    },
+    "0x8C01006C": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 819,
+            "cache_creation_input_tokens": 1697,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "7301a2187fcc8b131d92791b67ca8f1992e2ecaec5a72d41a985bebca3731022",
+      "model": "claude-opus-5-5",
+      "name": "tp_message",
+      "tier": 2,
+      "signature": {
+        "return_kind": "void",
+        "params": [
+          {
+            "name": "dst",
+            "kind": "ptr"
+          },
+          {
+            "name": "message",
+            "kind": "ptr"
+          }
+        ]
+      },
+      "summary": "Wrapper that calls tp_pack(message, dst, 16), packing a NUL-terminated string into a 16-word (64-byte) buffer.",
+      "assumptions": [
+        "The literal pool word at 0x8C010080 holds the address of _tp_pack (0x8C010000) and is not modified at run time, so the JSR is written as a direct call.",
+        "No caller reads R0 after the call, so the function returns void and the result of tp_pack is discarded."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [],
+        "labels": 1
+      },
+      "readability": {
+        "original": {
+          "lines": 44,
+          "gotos": 1,
+          "temps": 12,
+          "cpu_refs": 18
+        },
+        "refined": {
+          "lines": 11,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": "`tp_message` not found in the source",
+      "time": "2026-11-25T20:03:53",
+      "refined_sha256": "1f5fda0fa1d4d0ea27cbb1f893f42bed0983baa6c1e00623519433421e14179a",
+      "file": "refined\\fn_8C01006C.c"
+    },
+    "0x8C010084": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1020,
+            "cache_creation_input_tokens": 3848,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "0550719dd1512dd924bd54eeb2105ddf1a65ac9a3a9b25c31e0848132501a6ac",
+      "model": "claude-opus-5-5",
+      "name": "fib_recursive",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "n",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Computes the n-th Fibonacci number recursively: returns n when n <= 1 (unsigned), otherwise the sum of the results of calling itself with n-1 and n-2.",
+      "assumptions": [
+        "The function pointer loaded from the literal pool at 0x8C0100B4 (code in RAM, never written) is the address of _fib_recursive itself, as the analysis resolved, so the JSRs become direct recursive calls and the literal read is dropped.",
+        "The comparison CMP/HI is unsigned, so n is treated as uint32_t."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 1205,
+        "failed": 0,
+        "inconclusive": 1795,
+        "coverage_missed": [],
+        "labels": 4
+      },
+      "readability": {
+        "original": {
+          "lines": 138,
+          "gotos": 4,
+          "temps": 45,
+          "cpu_refs": 53
+        },
+        "refined": {
+          "lines": 13,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 745,
+          "failed": 0,
+          "inconclusive": 2255,
+          "inconclusive_reasons": {
+            "too_long": 2255,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 877,
+          "failed": 0,
+          "inconclusive": 2123,
+          "inconclusive_reasons": {
+            "too_long": 2123,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t fib_recursive(uint32_t)"
+      },
+      "time": "2026-11-25T20:04:23",
+      "refined_sha256": "915ebfc0ad24dacf3c0c32c841f87ad79b70dd2671014be63a96cb99ec1a512d",
+      "file": "refined\\fn_8C010084.c"
+    },
+    "0x8C0100B8": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 683,
+            "cache_creation_input_tokens": 2627,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "569216793fc717b6e5c7f5b9f37a63cd4f27b61e3202e229ac0915d8bd1ae55c",
+      "model": "claude-opus-5-5",
+      "name": "fib_loop",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "n",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Computes the n-th Fibonacci number iteratively (fib(0)=0, fib(1)=1) with 32-bit wrapping arithmetic and returns it in R0.",
+      "assumptions": [
+        "n is treated as unsigned; the loop runs n times (DT-counted), so very large n just iterates with wrapping arithmetic like the original"
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 1734,
+        "failed": 0,
+        "inconclusive": 1266,
+        "coverage_missed": [],
+        "labels": 4
+      },
+      "readability": {
+        "original": {
+          "lines": 106,
+          "gotos": 6,
+          "temps": 35,
+          "cpu_refs": 42
+        },
+        "refined": {
+          "lines": 21,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 1264,
+          "failed": 0,
+          "inconclusive": 1736,
+          "inconclusive_reasons": {
+            "too_long": 1736,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 1264,
+          "failed": 0,
+          "inconclusive": 1736,
+          "inconclusive_reasons": {
+            "too_long": 1736,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t fib_loop(uint32_t)"
+      },
+      "time": "2026-11-25T20:06:36",
+      "refined_sha256": "3e042895b5d0d9e735e23f8f068dce71d4969533f10f22f2af86dce413c028f4",
+      "file": "refined\\fn_8C0100B8.c"
+    },
+    "0x8C0100D8": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 953,
+            "cache_creation_input_tokens": 2633,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "071bdbddfafe13239ee6f48f0d1884613d38036d996a03be66cd1d23a8c4830b",
+      "model": "claude-opus-5-5",
+      "name": "factorial",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "n",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Computes n! recursively for an unsigned 32-bit argument: returns 1 when n <= 1, otherwise n times the recursive call on n - 1, truncated to 32 bits.",
+      "assumptions": [
+        "The JSR target loaded from the literal pool at 0x8C0100FC is the function itself (0x8C0100D8), as the analysis reports, so it is called directly as sh4_fn_8C0100D8.",
+        "The saved R8/PR in the stack frame are not observable; the recursive callee reads no stack arguments, so R15 is left alone around the call."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 1698,
+        "failed": 0,
+        "inconclusive": 1302,
+        "coverage_missed": [],
+        "labels": 3
+      },
+      "readability": {
+        "original": {
+          "lines": 87,
+          "gotos": 3,
+          "temps": 27,
+          "cpu_refs": 34
+        },
+        "refined": {
+          "lines": 13,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 1256,
+          "failed": 0,
+          "inconclusive": 1744,
+          "inconclusive_reasons": {
+            "too_long": 1744,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 1256,
+          "failed": 0,
+          "inconclusive": 1744,
+          "inconclusive_reasons": {
+            "too_long": 1744,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t factorial(uint32_t)"
+      },
+      "time": "2026-11-25T20:06:55",
+      "refined_sha256": "efd663784eda6a8569ed23f0bb98d3ec31c97492fb1eb81b1b4c9eaab806a6c5",
+      "file": "refined\\fn_8C0100D8.c"
+    },
+    "0x8C010100": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 1,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 2016,
+            "cache_creation_input_tokens": 3560,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "88b35914123d8517b6899191a48903426fe08859fee5826d8206bc45d4f4192b",
+      "model": "claude-opus-5-5",
+      "name": "gcd",
+      "tier": 1,
+      "signature": null,
+      "summary": "Computes the greatest common divisor of R4 and R5 with Euclid's algorithm, using the libgcc unsigned division helper to form each remainder; returns R4 directly when R5 is zero.",
+      "assumptions": [
+        "Answered Tier 1 instead of Tier 2: after each call the loop reads R2, R3, R6 and R7 from the CPU state, relying on the special ___udivsi3_i4i preserving them; a stub callee may change them, so only an exact register-level rewrite is guaranteed to match.",
+        "The division routine is called indirectly through the literal at 0x8C010130, re-read from R6 before each call as the original does."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [
+          "0x8C010122"
+        ],
+        "labels": 5
+      },
+      "readability": {
+        "original": {
+          "lines": 129,
+          "gotos": 6,
+          "temps": 41,
+          "cpu_refs": 55
+        },
+        "refined": {
+          "lines": 33,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 43
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 3000,
+          "failed": 0,
+          "inconclusive": 0,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 3000,
+          "failed": 0,
+          "inconclusive": 0,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t gcd(uint32_t, uint32_t)"
+      },
+      "time": "2026-11-25T20:07:17",
+      "refined_sha256": "94e7ff26186c44f6b18a2c147315ea0bbfc1cceac83b253d6638392039cc3331",
+      "file": "refined\\fn_8C010100.c"
+    },
+    "0x8C010134": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1261,
+            "cache_creation_input_tokens": 4234,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "336ab461a5dde0eb9e606d9bb89a38cfa87026add4b9feca9eb204af37ad69c7",
+      "model": "claude-opus-5-5",
+      "name": "ackermann",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "m",
+            "kind": "u32"
+          },
+          {
+            "name": "n",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Recursive Ackermann function: A(0,n)=n+1, A(m,0)=A(m-1,1), A(m,n)=A(m-1,A(m,n-1)), with recursive calls made through the literal-pool function pointer.",
+      "assumptions": [
+        "The callee address is read from the literal pool at 0x8C01016C (normally 0x8C010134, the function itself) and called through sh4_invoke_at2, as the original does with JSR @Rn.",
+        "The literal is read once on the m!=0,n!=0 path and reused for both calls, matching the original which keeps it in R9."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 384,
+        "failed": 0,
+        "inconclusive": 2616,
+        "coverage_missed": [],
+        "labels": 7
+      },
+      "readability": {
+        "original": {
+          "lines": 151,
+          "gotos": 8,
+          "temps": 47,
+          "cpu_refs": 55
+        },
+        "refined": {
+          "lines": 20,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 5
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 124,
+          "failed": 0,
+          "inconclusive": 2876,
+          "inconclusive_reasons": {
+            "too_long": 2876,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 128,
+          "failed": 0,
+          "inconclusive": 2872,
+          "inconclusive_reasons": {
+            "too_long": 2872,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t ackermann(uint32_t, uint32_t)"
+      },
+      "time": "2026-11-25T20:07:42",
+      "refined_sha256": "1c4efc0a17179bf43d676bc34cfce41afff90072b987cfaf9283ad948550676d",
+      "file": "refined\\fn_8C010134.c"
+    },
+    "0x8C010170": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1961,
+            "cache_creation_input_tokens": 8644,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "ba06bbcb0d5693599dd1a33742317f751e13faebd6f891f4706209bfad991a26",
+      "model": "claude-opus-5-5",
+      "name": "hanoi",
+      "tier": 2,
+      "signature": {
+        "return_kind": "void",
+        "params": [
+          {
+            "name": "disks",
+            "kind": "u32"
+          },
+          {
+            "name": "from",
+            "kind": "u32"
+          },
+          {
+            "name": "to",
+            "kind": "u32"
+          },
+          {
+            "name": "via",
+            "kind": "u32"
+          },
+          {
+            "name": "move_count",
+            "kind": "ptr"
+          },
+          {
+            "name": "checksum",
+            "kind": "ptr"
+          }
+        ]
+      },
+      "summary": "Recursive Towers of Hanoi: for n>0 it moves n-1 disks from->via, increments *move_count, updates *checksum = *checksum*31 + to + from*3, then moves n-1 disks via->to.",
+      "assumptions": [
+        "The literal at 0x8C0101E4 holds the address of _hanoi itself (as the analysis reports), so the indirect JSR is written as a direct call to sh4_fn_8C010170.",
+        "Stack arguments 5 and 6 are pointers to a move counter and a checksum word; they are re-pushed at entry r15 - 40 / - 36, the same addresses the original uses.",
+        "The SHLD by constant 5 is a plain left shift, so x<<5 - x is written as x*31."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 958,
+        "failed": 0,
+        "inconclusive": 2042,
+        "coverage_missed": [],
+        "labels": 4
+      },
+      "readability": {
+        "original": {
+          "lines": 331,
+          "gotos": 5,
+          "temps": 121,
+          "cpu_refs": 132
+        },
+        "refined": {
+          "lines": 33,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 10
+        }
+      },
+      "source_benchmark": "not integers only: void hanoi(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t *, uint32_t *)",
+      "time": "2026-11-25T20:08:10",
+      "refined_sha256": "3772a69d3c8bd55a78c5115394446f4444a4a3a855a7d77c17f2c2cf686a1cef",
+      "file": "refined\\fn_8C010170.c"
+    },
+    "0x8C0101E8": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 648,
+            "cache_creation_input_tokens": 3104,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "1173d0cb7e417b567a74daba2d6e34bd51e81ae2c0daeae45adab71579105af9",
+      "model": "claude-opus-5-5",
+      "name": "collatz_steps",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "n",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Counts how many Collatz steps (halve if even, 3n+1 if odd) it takes for n to reach 1, and returns that count.",
+      "assumptions": [
+        "r4 is an unsigned 32-bit starting value; 3n+1 wraps modulo 2^32 exactly as the ADDC sequence does (its carry-out goes only to T, which is not preserved).",
+        "n == 0 loops forever, the same as the original."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 2771,
+        "failed": 0,
+        "inconclusive": 229,
+        "coverage_missed": [],
+        "labels": 7
+      },
+      "readability": {
+        "original": {
+          "lines": 124,
+          "gotos": 12,
+          "temps": 41,
+          "cpu_refs": 42
+        },
+        "refined": {
+          "lines": 19,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 2933,
+          "failed": 0,
+          "inconclusive": 67,
+          "inconclusive_reasons": {
+            "too_long": 67,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 2933,
+          "failed": 0,
+          "inconclusive": 67,
+          "inconclusive_reasons": {
+            "too_long": 67,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t collatz_steps(uint32_t)"
+      },
+      "time": "2026-11-25T20:08:22",
+      "refined_sha256": "c4563ae0c53737e48fda34ca7f9971b7df4ce36c05c7f3156685ca06c4750ab0",
+      "file": "refined\\fn_8C0101E8.c"
+    },
+    "0x8C01020E": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "weak",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 2354,
+            "cache_creation_input_tokens": 8456,
+            "cache_read_input_tokens": 4950
+          },
+          "detail": "The original stopped on 3000 of 3000 inputs generated from your signature, so it was hardly tested. If a parameter is an address, declare it ptr."
+        },
+        {
+          "tier": 2,
+          "attempt": 2,
+          "answered_tier": 2,
+          "result": "weak",
+          "usage": {
+            "input_tokens": 1210,
+            "output_tokens": 3358,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 13406
+          },
+          "detail": "The original stopped on 3000 of 3000 inputs generated from your signature, so it was hardly tested. If a parameter is an address, declare it ptr."
+        },
+        {
+          "tier": 2,
+          "attempt": 3,
+          "answered_tier": 1,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 3062,
+            "output_tokens": 3850,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 13406
+          }
+        }
+      ],
+      "original_sha256": "8ee6d8911e45ec1a09e402173efea343704fb7b343e99aeb8760da8244062398",
+      "model": "claude-opus-5-5",
+      "name": "power_mod",
+      "tier": 1,
+      "signature": null,
+      "summary": "Computes base^exponent mod modulus by square-and-multiply: reduces the initial values with unsigned divisions and every 64-bit product with ___umoddi3, returning the accumulated result in R0.",
+      "assumptions": [
+        "Fell back to Tier 1: the second division is called through R2 as left by the first callee and reads R5/R6 as the callee left them, so the function depends on non-argument register state and the stop inside that indirect call needs the exact register state (R1, MACL, T, stack frame).",
+        "sh4_invoke_at sets PR to the given return address, calls the target and checks the return, like sh4_call + sh4_check_return."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [
+          "0x8C010232",
+          "0x8C01026C",
+          "0x8C01023C",
+          "0x8C010256",
+          "0x8C010244",
+          "0x8C01025E",
+          "0x8C01024E",
+          "0x8C010268",
+          "0x8C010242"
+        ],
+        "labels": 10
+      },
+      "readability": {
+        "original": {
+          "lines": 316,
+          "gotos": 13,
+          "temps": 104,
+          "cpu_refs": 131
+        },
+        "refined": {
+          "lines": 68,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 85
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 2947,
+          "failed": 0,
+          "inconclusive": 53,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 53
+          }
+        },
+        "refined": {
+          "passed": 2947,
+          "failed": 0,
+          "inconclusive": 53,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 53
+          }
+        },
+        "prototype": "uint32_t power_mod(uint32_t, uint32_t, uint32_t)"
+      },
+      "time": "2026-11-25T20:09:55",
+      "refined_sha256": "ec30177ce484d242250d143b72729113d21c9e8c39c409c54a1fd16545ed3f67",
+      "file": "refined\\fn_8C01020E.c"
+    },
+    "0x8C010284": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "compile",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 848,
+            "cache_creation_input_tokens": 4713,
+            "cache_read_input_tokens": 4950
+          },
+          "detail": "It doesn't compile cleanly (-Wall -Wextra -Werror):\nC:\\DRP\\test_output\\test_program_2\\refine_O1\\work\\fn_8C010284\\candidate_t2_a1.c: In function 'digit_sum':\nC:\\DRP\\test_output\\test_program_2\\refine_O1\\work\\fn_8C010284\\candidate_t2_a1.c:16:9: error: unknown type name 'bool'\n   16 |         bool more = n > 9u;\n      |         ^~~~\nC:\\DRP\\test_output\\test_program_2\\refine_O1\\work\\fn_8C010284\\candidate_t2_a1.c:2:1: note: 'bool' is defined in header '<stdbool.h>'; this is probably fixable by adding '#include <stdbool.h>'\n    1 | #include \"program.h\"\n  +++ |+#include <stdbool.h>\n    2 |"
+        },
+        {
+          "tier": 2,
+          "attempt": 2,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 954,
+            "output_tokens": 668,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 9663
+          }
+        }
+      ],
+      "original_sha256": "2c165b502eac7eacff90f6c3f9f4bd0709ce486b3d80b4a3cdbbc55d32f4f42e",
+      "model": "claude-opus-5-5",
+      "name": "digit_sum",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "value",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Returns the sum of the decimal digits of the unsigned argument in R4, using a multiply-high reciprocal to divide by 10 on each iteration.",
+      "assumptions": [
+        "The literal at 0x8C0102B4 is the divide-by-10 magic constant; it is still read from guest memory so the result matches whatever value is there.",
+        "Arithmetic is done in uint32_t with the same wraparound as the original.",
+        "Attempt 1 failed only because <stdbool.h> was not included; this version adds the include."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [],
+        "labels": 4
+      },
+      "readability": {
+        "original": {
+          "lines": 201,
+          "gotos": 6,
+          "temps": 73,
+          "cpu_refs": 87
+        },
+        "refined": {
+          "lines": 26,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 3000,
+          "failed": 0,
+          "inconclusive": 0,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 3000,
+          "failed": 0,
+          "inconclusive": 0,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t digit_sum(uint32_t)"
+      },
+      "time": "2026-11-25T20:10:13",
+      "refined_sha256": "cc94d8a24c7d7219b2171f01a7bd7c9bfc29c6996ab8f62d9ce07d4ba39ec3ed",
+      "file": "refined\\fn_8C010284.c"
+    },
+    "0x8C0102B8": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "compile",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 831,
+            "cache_creation_input_tokens": 5822,
+            "cache_read_input_tokens": 4950
+          },
+          "detail": "It doesn't compile cleanly (-Wall -Wextra -Werror):\nC:\\DRP\\test_output\\test_program_2\\refine_O1\\work\\fn_8C0102B8\\candidate_t2_a1.c: In function 'reverse_digits':\nC:\\DRP\\test_output\\test_program_2\\refine_O1\\work\\fn_8C0102B8\\candidate_t2_a1.c:17:9: error: unknown type name 'bool'\n   17 |         bool more = n > 9u;\n      |         ^~~~\nC:\\DRP\\test_output\\test_program_2\\refine_O1\\work\\fn_8C0102B8\\candidate_t2_a1.c:2:1: note: 'bool' is defined in header '<stdbool.h>'; this is probably fixable by adding '#include <stdbool.h>'\n    1 | #include \"program.h\"\n  +++ |+#include <stdbool.h>\n    2 |"
+        },
+        {
+          "tier": 2,
+          "attempt": 2,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 996,
+            "output_tokens": 672,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 10772
+          }
+        }
+      ],
+      "original_sha256": "561f224f4e86374a6fdac28d09dbf263edb69c99a6f6f35a099b61be61bceded",
+      "model": "claude-opus-5-5",
+      "name": "reverse_digits",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "value",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Returns the number formed by reversing the decimal digits of the unsigned argument (0 returns 0), using a multiply-by-reciprocal division by 10.",
+      "assumptions": [
+        "The literal at 0x8C0102F4 is read from guest memory as the original does (expected 0xCCCCCCCD, i.e. division by 10 via multiply-high and >>3).",
+        "r4 is an unsigned 32-bit value."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [],
+        "labels": 4
+      },
+      "readability": {
+        "original": {
+          "lines": 251,
+          "gotos": 6,
+          "temps": 93,
+          "cpu_refs": 111
+        },
+        "refined": {
+          "lines": 27,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 3000,
+          "failed": 0,
+          "inconclusive": 0,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 3000,
+          "failed": 0,
+          "inconclusive": 0,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t reverse_digits(uint32_t)"
+      },
+      "time": "2026-11-25T20:10:30",
+      "refined_sha256": "7cb1ba6d7772496166b32c4d5d9b106bdc408c41426248f787c4111e993677fa",
+      "file": "refined\\fn_8C0102B8.c"
+    },
+    "0x8C0102F8": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 990,
+            "cache_creation_input_tokens": 4209,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "56340829aaeb30eb6146521ea2137fb5f1bdd4a7a17a0baab248c775b9ff6023",
+      "model": "claude-opus-5-5",
+      "name": "triangle_signed",
+      "tier": 2,
+      "signature": {
+        "return_kind": "i32",
+        "params": [
+          {
+            "name": "n",
+            "kind": "i32"
+          }
+        ]
+      },
+      "summary": "Returns the signed triangular number of n: 1+2+...+n for positive n, -(1+2+...+|n|) for negative n, and 0 for n == 0 (with 32-bit wraparound).",
+      "assumptions": [
+        "The guest loops (n iterations of adding 1..n, or -n iterations of adding -1..n) are replaced by the closed form k(k+1)/2 computed in 64 bits and truncated to 32 bits, which equals the wrapping loop sum, including n = INT_MIN (k = 2^31)."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 2088,
+        "failed": 0,
+        "inconclusive": 912,
+        "coverage_missed": [],
+        "labels": 8
+      },
+      "readability": {
+        "original": {
+          "lines": 183,
+          "gotos": 12,
+          "temps": 62,
+          "cpu_refs": 65
+        },
+        "refined": {
+          "lines": 21,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 1545,
+          "failed": 0,
+          "inconclusive": 1455,
+          "inconclusive_reasons": {
+            "too_long": 1455,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 1545,
+          "failed": 0,
+          "inconclusive": 1455,
+          "inconclusive_reasons": {
+            "too_long": 1455,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "int32_t triangle_signed(int32_t)"
+      },
+      "time": "2026-11-25T20:10:45",
+      "refined_sha256": "2e514c76f1bfdfe2062ff7b33b2061873ef6c9168fd8dd0f580076b8dca37899",
+      "file": "refined\\fn_8C0102F8.c"
+    },
+    "0x8C01032E": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1481,
+            "cache_creation_input_tokens": 6907,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "818f61c71049f70136b36e5558315237545f99a79fa3e008f52800b6e6c73e1c",
+      "model": "claude-opus-5-5",
+      "name": "count_primes",
+      "tier": 2,
+      "signature": {
+        "return_kind": "i32",
+        "params": [
+          {
+            "name": "limit",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Clears a sieve byte array of limit entries, then runs the Sieve of Eratosthenes over it and returns the number of primes below limit (0 for limit <= 2).",
+      "assumptions": [
+        "The literal pool words at 0x8C010388 (sieve start) and 0x8C01038C (sieve entry 2) are read from guest memory as in the original, in the same order",
+        "All products and sums are 32-bit unsigned wraparound as in the original (MUL.L low word)"
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 1680,
+        "failed": 0,
+        "inconclusive": 1320,
+        "coverage_missed": [],
+        "labels": 13
+      },
+      "readability": {
+        "original": {
+          "lines": 283,
+          "gotos": 21,
+          "temps": 97,
+          "cpu_refs": 103
+        },
+        "refined": {
+          "lines": 40,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 1256,
+          "failed": 0,
+          "inconclusive": 1744,
+          "inconclusive_reasons": {
+            "too_long": 1744,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 1256,
+          "failed": 0,
+          "inconclusive": 1744,
+          "inconclusive_reasons": {
+            "too_long": 1744,
+            "unset_memory": 0,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t count_primes(uint32_t)"
+      },
+      "time": "2026-11-25T20:11:05",
+      "refined_sha256": "4ae9670954ce031f2ebaf6204558c9cd1ab79b710e4fbb611d61df23330da09d",
+      "file": "refined\\fn_8C01032E.c"
+    },
+    "0x8C010390": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 963,
+            "cache_creation_input_tokens": 3097,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "dc62c5af91c6dfc65806f76ef15ede0f38398bc02909672f580ec800c051dccb",
+      "model": "claude-opus-5-5",
+      "name": "nth_prime",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "n",
+            "kind": "u32"
+          }
+        ]
+      },
+      "summary": "Scans a byte sieve table starting at the number 2 and returns the n-th (0-based) prime, or 0 if the table length is exhausted first.",
+      "assumptions": [
+        "0x8C0103B8 holds the sieve table address and 0x8C0103B6 the (sign-extended 16-bit) table length; both are re-read each call as in the original.",
+        "A zero byte in the table marks a prime."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [],
+        "labels": 7
+      },
+      "readability": {
+        "original": {
+          "lines": 114,
+          "gotos": 10,
+          "temps": 36,
+          "cpu_refs": 35
+        },
+        "refined": {
+          "lines": 26,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 4
+        }
+      },
+      "source_benchmark": {
+        "recompiled": {
+          "passed": 0,
+          "failed": 0,
+          "inconclusive": 3000,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 3000,
+            "source_trapped": 0
+          }
+        },
+        "refined": {
+          "passed": 0,
+          "failed": 0,
+          "inconclusive": 3000,
+          "inconclusive_reasons": {
+            "too_long": 0,
+            "unset_memory": 3000,
+            "source_trapped": 0
+          }
+        },
+        "prototype": "uint32_t nth_prime(uint32_t)"
+      },
+      "time": "2026-11-25T20:11:19",
+      "refined_sha256": "803bb8c0c4806de329ecef0bafc696258d4131f9a214db887dd1a009a806a964",
+      "file": "refined\\fn_8C010390.c"
+    },
+    "0x8C0103BC": {
+      "status": "accepted",
+      "attempts": [
+        {
+          "tier": 2,
+          "attempt": 1,
+          "answered_tier": 2,
+          "result": "accepted",
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 6204,
+            "cache_creation_input_tokens": 32696,
+            "cache_read_input_tokens": 4950
+          }
+        }
+      ],
+      "original_sha256": "a243b7a87f2762234b6997e0ea244356d265d5d49b82c3f2d7550e6f766b4464",
+      "model": "claude-opus-5-5",
+      "name": "run_tests",
+      "tier": 2,
+      "signature": {
+        "return_kind": "u32",
+        "params": [
+          {
+            "name": "results",
+            "kind": "ptr"
+          }
+        ]
+      },
+      "summary": "Test driver that runs a suite of arithmetic routines (fibonacci, factorial, gcd, power_mod, ackermann, hanoi, collatz, digit sum, reverse digits, triangle numbers, prime counting, nth prime) and stores each result plus marker words into the results buffer passed in R4, returning 120.",
+      "assumptions": [
+        "Literal-pool words (function pointers, constants, 16-bit offsets) are read from guest memory exactly as the original does, so their values need not be known.",
+        "Calls are made through the loaded function pointers with sh4_invoke_at*, matching the original JSRs.",
+        "The hanoi call's two stack arguments point to two zeroed locals in the guest stack frame; the frame is placed at entry r15 - 48 as in the original, and r15 is set to it only around that call.",
+        "Return value 120 in R0 is kept since callers are unknown."
+      ],
+      "fntest": {
+        "cases": 3000,
+        "seed": 1,
+        "passed": 3000,
+        "failed": 0,
+        "inconclusive": 0,
+        "coverage_missed": [],
+        "labels": 34
+      },
+      "readability": {
+        "original": {
+          "lines": 1115,
+          "gotos": 43,
+          "temps": 380,
+          "cpu_refs": 404
+        },
+        "refined": {
+          "lines": 137,
+          "gotos": 0,
+          "temps": 0,
+          "cpu_refs": 8
+        }
+      },
+      "source_benchmark": "not integers only: int run_tests(uint32_t *)",
+      "time": "2026-11-25T20:12:11",
+      "refined_sha256": "a0457fb3382f2b0a49f569466661c8025d247c679a451f090929e6d7d1b4142c",
+      "file": "refined\\fn_8C0103BC.c"
+    }
+  },
+  "usage": {
+    "input_tokens": 6286,
+    "output_tokens": 33230,
+    "cache_creation_input_tokens": 110858,
+    "cache_read_input_tokens": 121497
+  },
+  "selftest": {
+    "passed": true,
+    "fingerprint": "e46b102c3d005639993f1ae2d6721420307793f454ff2968d91e255bd2d7cbd9",
+    "time": "2026-11-25T19:19:50"
+  },
+  "bench": {
+    "time": "2026-11-25T20:12:28",
+    "identical": true,
+    "results": {
+      "native": {
+        "status": 0,
+        "lines": 106
+      },
+      "recompiled": {
+        "status": 0,
+        "lines": 106
+      },
+      "refined": {
+        "status": 0,
+        "lines": 106
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0100D8",
+  "entry": "0x8C0100D8",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 832,
+  "failed": 0,
+  "inconclusive": 2168,
+  "original_outcomes": {
+    "returned": 832,
+    "stopped": 0,
+    "budget": 2168
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 3,
+    "missed": []
+  }
+}

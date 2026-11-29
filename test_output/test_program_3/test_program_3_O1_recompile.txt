@@ -1,0 +1,4 @@
+Recompiled test_output\test_program_3\test_program_3_O1.elf -> test_output\test_program_3\test_program_3_O1.c
+  functions:   36
+  entry point: 0x8C010958  (sh4_fn_8C010958)
+  every reachable instruction was translated

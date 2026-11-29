@@ -1,0 +1,41 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0103FE",
+  "entry": "0x8C0103FE",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 3000,
+  "failed": 0,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 172,
+    "stopped": 2828,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: control reached #, which was not recompiled",
+      "count": 2689
+    },
+    {
+      "message": "sh4: call returned to #, but the caller expected #",
+      "count": 139
+    }
+  ],
+  "coverage": {
+    "labels": 12,
+    "missed": [
+      "0x8C010456",
+      "0x8C010426",
+      "0x8C01045C",
+      "0x8C010438",
+      "0x8C010462",
+      "0x8C01044E",
+      "0x8C010468",
+      "0x8C010428"
+    ]
+  }
+}

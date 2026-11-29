@@ -1,0 +1,4 @@
+Recompiled test_output\test_program_1\test_program_1_O2.elf -> test_output\test_program_1\test_program_1_O2.c
+  functions:   55
+  entry point: 0x8C01049C  (sh4_fn_8C01049C)
+  every reachable instruction was translated

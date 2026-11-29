@@ -1,0 +1,186 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0104AA",
+  "entry": "0x8C0104AA",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 0,
+      "inputs": {
+        "r4": "0x8C805D00"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "call #339 to 0x8C010440: r5",
+          "original": "0x8CEFFFC0",
+          "candidate": "0x8CEFFFBC"
+        },
+        {
+          "what": "call #339 to 0x8C010440: r6",
+          "original": "0x8CEFFFB0",
+          "candidate": "0x8CEFFFAC"
+        },
+        {
+          "what": "memory word at 0x8C806344",
+          "original": "0x5171A0DF",
+          "candidate": "0xD7161111"
+        },
+        {
+          "what": "memory word at 0x8C806348",
+          "original": "0x7D243BD3",
+          "candidate": "0x5171A0DF"
+        },
+        {
+          "what": "memory word at 0x8C80634C",
+          "original": "0x6A15CE01",
+          "candidate": "0x7D243BD3"
+        },
+        {
+          "what": "memory word at 0x8C806350",
+          "original": "0x1ED293BD",
+          "candidate": "0x6A15CE01"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 1,
+      "inputs": {
+        "r4": "0x8C8069A4"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "call #339 to 0x8C010440: r5",
+          "original": "0x8CEFFFC0",
+          "candidate": "0x8CEFFFBC"
+        },
+        {
+          "what": "call #339 to 0x8C010440: r6",
+          "original": "0x8CEFFFB0",
+          "candidate": "0x8CEFFFAC"
+        },
+        {
+          "what": "memory word at 0x8C806FE8",
+          "original": "0xE45BB953",
+          "candidate": "0x1A7CDDEE"
+        },
+        {
+          "what": "memory word at 0x8C806FEC",
+          "original": "0x35349143",
+          "candidate": "0xE45BB953"
+        },
+        {
+          "what": "memory word at 0x8C806FF0",
+          "original": "0x7CEF7026",
+          "candidate": "0x35349143"
+        },
+        {
+          "what": "memory word at 0x8C806FF4",
+          "original": "0x0D292964",
+          "candidate": "0x7CEF7026"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "r4": "0x8C807500"
+      },
+      "original": "returned",
+      "candidate": "returned",
+      "differences": [
+        {
+          "what": "call #339 to 0x8C010440: r5",
+          "original": "0x8CEFFFC0",
+          "candidate": "0x8CEFFFBC"
+        },
+        {
+          "what": "call #339 to 0x8C010440: r6",
+          "original": "0x8CEFFFB0",
+          "candidate": "0x8CEFFFAC"
+        },
+        {
+          "what": "memory word at 0x8C807B44",
+          "original": "0xEDA2EE24",
+          "candidate": "0x791E6BA3"
+        },
+        {
+          "what": "memory word at 0x8C807B48",
+          "original": "0x89E3D00C",
+          "candidate": "0xEDA2EE24"
+        },
+        {
+          "what": "memory word at 0x8C807B4C",
+          "original": "0x6BA18B12",
+          "candidate": "0x89E3D00C"
+        },
+        {
+          "what": "memory word at 0x8C807B50",
+          "original": "0xA3AC1F66",
+          "candidate": "0x6BA18B12"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 361,
+  "failed": 2639,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 2639,
+    "stopped": 361,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned write (address error on real hardware): 4-byte access at #",
+      "count": 361
+    }
+  ],
+  "coverage": {
+    "labels": 127,
+    "missed": [
+      "0xFC000002",
+      "0xFC000003",
+      "0xFC000006",
+      "0xFC000007",
+      "0xFC00000A",
+      "0xFC00000B",
+      "0xFC00000E",
+      "0xFC00000F",
+      "0xFC000011",
+      "0xFC000012",
+      "0xFC000013",
+      "0xFC000016",
+      "0xFC000017",
+      "0xFC00001A",
+      "0xFC00001B",
+      "0xFC00001E",
+      "0xFC00001F",
+      "0xFC000021",
+      "0xFC000022",
+      "0xFC000023",
+      "0xFC000026",
+      "0xFC000027",
+      "0xFC00002A",
+      "0xFC00002B",
+      "0xFC00002E",
+      "0xFC00002F",
+      "0xFC000032",
+      "0xFC000033",
+      "0xFC000035",
+      "0xFC000036",
+      "0xFC000037",
+      "0xFC00003A",
+      "0xFC00003B"
+    ]
+  }
+}

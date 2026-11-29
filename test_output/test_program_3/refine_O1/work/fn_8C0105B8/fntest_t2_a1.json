@@ -1,0 +1,28 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0105B8",
+  "entry": "0x8C0105B8",
+  "tier": 2,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [],
+  "passed": 1769,
+  "failed": 0,
+  "inconclusive": 1231,
+  "original_outcomes": {
+    "returned": 1533,
+    "stopped": 236,
+    "budget": 1231
+  },
+  "stops": [
+    {
+      "message": "sh4: misaligned read (address error on real hardware): 2-byte access at #",
+      "count": 236
+    }
+  ],
+  "coverage": {
+    "labels": 14,
+    "missed": []
+  }
+}

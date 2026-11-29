@@ -1,0 +1,1 @@
+sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x00000001)

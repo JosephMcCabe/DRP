@@ -1,0 +1,129 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C010134",
+  "entry": "0x8C010134",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 25,
+      "inputs": {
+        "r0": "0x00000000",
+        "r1": "0x00000003",
+        "r2": "0x8C828DA4",
+        "r3": "0x8C8391C0",
+        "r4": "0x00000002",
+        "r5": "0x00000002",
+        "r6": "0x00000003",
+        "r7": "0x8C87C304",
+        "r8": "0x8C8097F0",
+        "r9": "0x00000004",
+        "r10": "0x8C8240C0",
+        "r11": "0xFFFFFFFE",
+        "r12": "0x00000001",
+        "r13": "0x8C85B0A4",
+        "r14": "0x00000074",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C873A40",
+        "mach": "0x054CF24A",
+        "macl": "0xD34ED28B"
+      },
+      "original": "returned",
+      "candidate": "budget",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000002"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 58,
+      "inputs": {
+        "r0": "0x00000008",
+        "r1": "0x8C814B40",
+        "r2": "0x00000007",
+        "r3": "0x8C8321E0",
+        "r4": "0x00000001",
+        "r5": "0x00000005",
+        "r6": "0x8C862E7E",
+        "r7": "0x00000007",
+        "r8": "0x8C803C80",
+        "r9": "0x8C81FCC0",
+        "r10": "0x8C822F65",
+        "r11": "0xFFC85BC6",
+        "r12": "0x00000005",
+        "r13": "0x406EC488",
+        "r14": "0x8C864480",
+        "r15": "0x8CF00000",
+        "t": 1,
+        "gbr": "0x8C878C84",
+        "mach": "0xDB0BBCBD",
+        "macl": "0x36F1C780"
+      },
+      "original": "returned",
+      "candidate": "budget",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000002"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 77,
+      "inputs": {
+        "r0": "0xFFFFFFF9",
+        "r1": "0x0000000E",
+        "r2": "0x8C82E0E4",
+        "r3": "0xFFFFFFF9",
+        "r4": "0x00000002",
+        "r5": "0x00000001",
+        "r6": "0x8C8649C4",
+        "r7": "0x00000000",
+        "r8": "0x00000000",
+        "r9": "0x8C81CAE0",
+        "r10": "0x8C8225F2",
+        "r11": "0xFFFFFFFA",
+        "r12": "0x000000CE",
+        "r13": "0x8C85F060",
+        "r14": "0x8C866C60",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C87F484",
+        "mach": "0xBF66EBC8",
+        "macl": "0xE26D3E1F"
+      },
+      "original": "returned",
+      "candidate": "budget",
+      "differences": [
+        {
+          "what": "outcome",
+          "original": "0x00000000",
+          "candidate": "0x00000002"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 152,
+  "failed": 47,
+  "inconclusive": 2801,
+  "original_outcomes": {
+    "returned": 199,
+    "stopped": 0,
+    "budget": 2801
+  },
+  "stops": [],
+  "coverage": {
+    "labels": 7,
+    "missed": []
+  }
+}

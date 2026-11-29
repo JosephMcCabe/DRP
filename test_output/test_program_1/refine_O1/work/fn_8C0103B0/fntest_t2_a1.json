@@ -1,0 +1,156 @@
+{
+  "fntest": 1,
+  "mode": "equivalence",
+  "function": "sh4_fn_8C0103B0",
+  "entry": "0x8C0103B0",
+  "tier": 1,
+  "seed": 1,
+  "cases": 3000,
+  "failures": [
+    {
+      "case": 376,
+      "inputs": {
+        "r0": "0x00000000",
+        "r1": "0x29DBC466",
+        "r2": "0x00000000",
+        "r3": "0x00000000",
+        "r4": "0x8C84E020",
+        "r5": "0x8C85C9C0",
+        "r6": "0x00007FFF",
+        "r7": "0x00000005",
+        "r8": "0x8C803755",
+        "r9": "0x8C810D13",
+        "r10": "0x00000000",
+        "r11": "0x00000032",
+        "r12": "0x8C84C720",
+        "r13": "0x8C85BCA4",
+        "r14": "0x8C86F880",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C874320",
+        "mach": "0xF3D7782A",
+        "macl": "0x777AF386"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x806A63A4)",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x806A63A4)",
+      "differences": [
+        {
+          "what": "fr0",
+          "original": "0x653ADFF3",
+          "candidate": "0x84B8EF2A"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 1124,
+      "inputs": {
+        "r0": "0x00000059",
+        "r1": "0xB24EB02E",
+        "r2": "0xFB4159B1",
+        "r3": "0x00000009",
+        "r4": "0x8C84F4C0",
+        "r5": "0x00007FFF",
+        "r6": "0x0D4D123B",
+        "r7": "0x8C87B740",
+        "r8": "0x00000005",
+        "r9": "0xAC81AA10",
+        "r10": "0x8C82D6F0",
+        "r11": "0x8C8335AF",
+        "r12": "0x8C84EBA0",
+        "r13": "0xABCB3F05",
+        "r14": "0x00000000",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x8C874C40",
+        "mach": "0x2079A294",
+        "macl": "0x3B6E29B8"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x80772EB0)",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x80772EB0)",
+      "differences": [
+        {
+          "what": "fr0",
+          "original": "0xC95A5D05",
+          "candidate": "0x094F3349"
+        }
+      ],
+      "more_differences": 0
+    },
+    {
+      "case": 1806,
+      "inputs": {
+        "r0": "0x0000000E",
+        "r1": "0x8C819440",
+        "r2": "0x0000F451",
+        "r3": "0x00000003",
+        "r4": "0xAC84C960",
+        "r5": "0x8C850600",
+        "r6": "0x8C86DAC0",
+        "r7": "0x000000FF",
+        "r8": "0x8C8093E8",
+        "r9": "0x00000007",
+        "r10": "0x00000003",
+        "r11": "0x0000000A",
+        "r12": "0x000000D6",
+        "r13": "0x8C85B3C4",
+        "r14": "0x8C866A30",
+        "r15": "0x8CF00000",
+        "t": 0,
+        "gbr": "0x00000000",
+        "mach": "0xFBD3352C",
+        "macl": "0x9CC64DEC"
+      },
+      "original": "stopped",
+      "original_stop": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x002A003E)",
+      "candidate": "stopped",
+      "candidate_stop": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (0x002A003E)",
+      "differences": [
+        {
+          "what": "fr0",
+          "original": "0xC453148F",
+          "candidate": "0xABF9140B"
+        }
+      ],
+      "more_differences": 0
+    }
+  ],
+  "passed": 2997,
+  "failed": 3,
+  "inconclusive": 0,
+  "original_outcomes": {
+    "returned": 1991,
+    "stopped": 1009,
+    "budget": 0
+  },
+  "stops": [
+    {
+      "message": "sh4: stopped at # (word #): FPSCR.PR and FPSCR.SZ are both 1, a reserved setting on SH-4 (FPU instructions undefined) (FPSCR = #)",
+      "count": 182
+    },
+    {
+      "message": "sh4: stopped at # (word #): FMUL FR5,FR4: odd register number in a double-precision instruction (undefined on SH-4) (FPSCR = #)",
+      "count": 520
+    },
+    {
+      "message": "sh4: FPU result below the normal range with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); FPSCR = (#)",
+      "count": 131
+    },
+    {
+      "message": "sh4: stopped at #: FPU instructions with SR.FD = 1 (an FPU-disable exception on SH-4, not modelled)",
+      "count": 164
+    },
+    {
+      "message": "sh4: denormalized FPU operand with FPSCR.DN = 0 (an FPU error exception on SH-4, not modelled); operand (#)",
+      "count": 12
+    }
+  ],
+  "coverage": {
+    "labels": 4,
+    "missed": []
+  }
+}
