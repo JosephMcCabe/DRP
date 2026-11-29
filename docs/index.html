@@ -8,20 +8,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<!--
-  DRAFT MODE
-  ==========
-  Text in <span class="fill">...</span> is placeholder or draft text for you to replace or confirm.
-  While <body class="draft"> is set, those spots are highlighted yellow and a banner shows at the top.
-  When everything is filled in, change <body class="draft"> to <body> to turn the highlighting off.
-
-  Image slots are <div class="placeholder"><div> blocks. Each one has a commented-out <img> right above it:
-  drop the image into docs/images/, uncomment the <img>, and delete the placeholder <div>.
--->
-<body class="draft">
-
-<div class="draft-banner">Draft: highlighted text and dashed boxes still need your input.</div></div>
-
 <!-- ======================= NAVIGATION ======================= -->
 <nav class="site-nav" aria-label="Sections">
   <div class="container">
@@ -173,6 +159,7 @@
       <li><strong>Refine with AI, and verify every rewrite.</strong>The AI refinement layer rewrites one function at a time, callees first. <em>Tier 2</em> asks for a clean, typed C function that matches the original at the calling-convention level. <em>Tier 1</em> is the fallback and requires an exact match of all CPU state. The original C source is never shown to the model. It is used only as an independent benchmark.</li>
     </ol>
 
+    <div hidden>
     <h3>Example: one function, four ways</h3>
     <p>The <code>gcd</code> function from test program 2, as written in C, as SH-4 machine code, as recompiled C, and as rewritten by the AI layer.</p>
     <div class="code-grid">
@@ -203,6 +190,7 @@
         <div class="placeholder"><div><strong>Paste refined C</strong>from <code>refined/fn_XXXXXXXX.c</code></div></div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 

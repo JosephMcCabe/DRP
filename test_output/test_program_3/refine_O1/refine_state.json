@@ -2991,7 +2991,7 @@
     "cache_read_input_tokens": 579428
   },
   "bench": {
-    "time": "2026-11-25T21:16:34",
+    "time": "2026-11-28T23:20:53",
     "identical": true,
     "results": {
       "native": {
