@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dreamcast Static Recompiler | Capstone Project</title>
-  <meta name="description" content="A static recompiler that turns Sega Dreamcast (SH-4) machine code into portable C, with an AI layer that rewrites the output into readable code and tests every rewrite.">
+  <meta name="description"
+    content="A static recompiler that turns Sega Dreamcast (SH-4) machine code into portable C, with an AI layer that rewrites the output into readable code and tests every rewrite.">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -29,7 +31,8 @@
   <div class="container">
     <div class="eyebrow">Capstone Project · COMP SCI 499 · Fall 2026</div>
     <h1>Recompiling the Sega Dreamcast: From SH-4 Machine Code to Readable C</h1>
-    <p class="subtitle">A static recompiler that translates Dreamcast programs into portable C, plus an AI layer that rewrites that C into code a person can read, without taking the AI's word that the rewrite is correct.</p>
+    <p class="subtitle">A static recompiler that translates Dreamcast programs into portable C, plus an AI layer that
+      rewrites that C into code a person can read, without taking the AI's word that the rewrite is correct.</p>
     <p class="byline">Joseph McCabe · California State University of Channel Islands · Advisor: Reza Abdolee</p>
     <div class="hero-links">
       <a class="button primary" href="https://github.com/JosephMcCabe/DRP">View the code on GitHub</a>
@@ -37,134 +40,185 @@
     </div>
 
     <div class="stats" aria-label="Key results">
-      <div class="stat"><div class="value">20 / 20</div><div class="label">test builds print output identical to the original C</div></div>
-      <div class="stat"><div class="value">160 / 163</div><div class="label">AI rewrites accepted after testing (98%)</div></div>
-      <div class="stat"><div class="value">≈85%</div><div class="label">fewer lines of C after refinement </div></div>
-      <div class="stat"><div class="value">743 → 2</div><div class="label"><code>goto</code> statements after refinement (programs 3 and 5)</div></div>
+      <div class="stat">
+        <div class="value">20 / 20</div>
+        <div class="label">test builds print output identical to the original C</div>
+      </div>
+      <div class="stat">
+        <div class="value">160 / 163</div>
+        <div class="label">AI rewrites accepted after testing (98%)</div>
+      </div>
+      <div class="stat">
+        <div class="value">≈85%</div>
+        <div class="label">fewer lines of C after refinement </div>
+      </div>
+      <div class="stat">
+        <div class="value">743 → 2</div>
+        <div class="label"><code>goto</code> statements after refinement (programs 3 and 5)</div>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
 
-<!-- ======================= 1. INTRODUCTION ======================= -->
-<section id="introduction">
-  <div class="container prose">
-    <div class="section-number">01 · INTRODUCTION</div>
-    <h2>Project overview</h2>
-    <p class="lead">
-      Games and software written for the Sega Dreamcast only run on its Hitachi SH-4 processor. Today the usual way to run them is an emulator, which interprets or translates the machine code while the program runs. <strong>Static recompilation</strong> takes another route: it translates the entire program ahead of time into C source code. That C can then be compiled for a modern PC, studied, and modified like any other program.
-    </p>
-    <p>
-      The catch is readability. Recompiled code is accurate but mechanical: every CPU register becomes a variable, every branch becomes a <code>goto</code>, and a ten-line function can turn into hundreds of lines. This project had two goals. The first was to build a static recompiler for the Dreamcast's SH-4 CPU whose output behaves exactly like the original program. The second was to find out whether an AI model can turn that output back into readable C, with every rewrite automatically tested against the recompiled version before it's accepted.
-    </p>
-  </div>
-</section>
+  <!-- ======================= 1. INTRODUCTION ======================= -->
+  <section id="introduction">
+    <div class="container prose">
+      <div class="section-number">01 · INTRODUCTION</div>
+      <h2>Project overview</h2>
+      <p class="lead">
+        Games and software written for the Sega Dreamcast only run on its Hitachi SH-4 processor. Today the usual way to
+        run them is an emulator, which interprets or translates the machine code while the program runs. <strong>Static
+          recompilation</strong> takes another route: it translates the entire program ahead of time into C source code.
+        That C can then be compiled for a modern PC, studied, and modified like any other program.
+      </p>
+      <p>
+        The catch is readability. Recompiled code is accurate but mechanical: every CPU register becomes a variable,
+        every branch becomes a <code>goto</code>, and a ten-line function can turn into hundreds of lines. This project
+        had two goals. The first was to build a static recompiler for the Dreamcast's SH-4 CPU whose output behaves
+        exactly like the original program. The second was to find out whether an AI model can turn that output back into
+        readable C, with every rewrite automatically tested against the recompiled version before it's accepted.
+      </p>
+    </div>
+  </section>
 
-<!-- ======================= 2. BACKGROUND & MOTIVATION ======================= -->
-<section id="background">
-  <div class="container">
-    <div class="section-number">02 · BACKGROUND &amp; MOTIVATION</div>
-    <h2>Why recompile the Dreamcast?</h2>
+  <!-- ======================= 2. BACKGROUND & MOTIVATION ======================= -->
+  <section id="background">
+    <div class="container">
+      <div class="section-number">02 · BACKGROUND &amp; MOTIVATION</div>
+      <h2>Why recompile the Dreamcast?</h2>
 
-    <div class="two-col">
-      <div>
-        <p>
-          The Dreamcast (1998–2001) was Sega's last home console. Its library is small but has a devoted following, and an active homebrew community still writes new software for it with open tools such as KallistiOS. Like a lot of older software, its games are tied to hardware that is no longer made.
-        </p>
-        <p>
-          Static recompilation has recently become a practical preservation method. Projects such as N64Recomp (Nintendo 64) and XenonRecomp (Xbox 360) have produced native PC versions of console games. Recompiled code has one big drawback, though: people can't easily read it, so fixing, porting or modding a recompiled game still takes a lot of manual work.
-        </p>
-        <p>
-          In creating the DRP, I hope to use my love of old video games and interest in low-level systems to create the foundation towards a true dreamcast recompiler. 
-        </p>
-      </div>
+      <div class="two-col">
+        <div>
+          <p>
+            The Dreamcast (1998–2001) was Sega's last home console. Its library is small but has a devoted following,
+            and an active homebrew community still writes new software for it with open tools such as KallistiOS. Like a
+            lot of older software, its games are tied to hardware that is no longer made.
+          </p>
+          <p>
+            Static recompilation has recently become a practical preservation method. Projects such as N64Recomp
+            (Nintendo 64) and XenonRecomp (Xbox 360) have produced native PC versions of console games. Recompiled code
+            has one big drawback, though: people can't easily read it, so fixing, porting or modding a recompiled game
+            still takes a lot of manual work.
+          </p>
+          <p>
+            In creating the DRP, I hope to use my love of old video games and interest in low-level systems to create
+            the foundation towards a true dreamcast recompiler.
+          </p>
+        </div>
 
-      <div>
-        <!-- ELEVATOR-PITCH VIDEO
+        <div>
+          <!-- ELEVATOR-PITCH VIDEO
              1. Upload to YouTube (Unlisted is fine).
              2. Replace VIDEO_ID below, uncomment the <iframe>, and delete the placeholder <div>. -->
-        <div class="video">
-          <!--
+          <div class="video">
+            <!--
           <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
                   title="Dreamcast Static Recompiler: 2-minute elevator pitch"
                   allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen loading="lazy"></iframe>
           -->
-          <div class="placeholder"><div>
-            <strong>Elevator-pitch video (2 min)</strong>
-            YouTube embed goes here
-          </div></div>
+            <div class="placeholder">
+              <div>
+                <strong>Elevator-pitch video (2 min)</strong>
+                YouTube embed goes here
+              </div>
+            </div>
+          </div>
+          <p class="note">Two-minute elevator pitch: the problem, how the recompiler works, a short demo, and the
+            results.</p>
         </div>
-        <p class="note">Two-minute elevator pitch: the problem, how the recompiler works, a short demo, and the results.</p>
+      </div>
+
+      <h3>From the poster</h3>
+      <div class="gallery">
+        <figure>
+          <img src="images/poster-pipeline.png"
+            alt="Recompiler pipeline: Dreamcast binary, loader, decoder, block builder, lifter, emitter, AI refinement, host C compiler, native program">
+          <figcaption>The recompiler pipeline, from a Dreamcast binary to a native PC program.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/poster-readability.png"
+            alt="A 103-line recompiled C function next to the same function rewritten by Claude in 13 lines">
+          <figcaption>One function before and after the AI readability pass: 103 lines of recompiled C become 13.
+          </figcaption>
+        </figure>
       </div>
     </div>
+  </section>
 
-    <h3>From the poster</h3>
-    <div class="gallery">
-  <figure>
-    <img src="images/poster-pipeline.png" alt="Recompiler pipeline: Dreamcast binary, loader, decoder, block builder, lifter, emitter, AI refinement, host C compiler, native program">
-    <figcaption>The recompiler pipeline, from a Dreamcast binary to a native PC program.</figcaption>
-  </figure>
-  <figure>
-    <img src="images/poster-readability.png" alt="A 103-line recompiled C function next to the same function rewritten by Claude in 13 lines">
-    <figcaption>One function before and after the AI readability pass: 103 lines of recompiled C become 13.</figcaption>
-  </figure>
-</div>
-  </div>
-</section>
+  <!-- ======================= 3. METHODOLOGY ======================= -->
+  <section id="methodology">
+    <div class="container">
+      <div class="section-number">03 · METHODOLOGY</div>
+      <h2>How it works</h2>
+      <p class="lead">The project is two pipelines in a row. The recompiler translates the program, then the refinement
+        layer rewrites it one function at a time. Each stage was tested on its own before the next one was built on top
+        of it.</p>
 
-<!-- ======================= 3. METHODOLOGY ======================= -->
-<section id="methodology">
-  <div class="container">
-    <div class="section-number">03 · METHODOLOGY</div>
-    <h2>How it works</h2>
-    <p class="lead">The project is two pipelines in a row. The recompiler translates the program, then the refinement layer rewrites it one function at a time. Each stage was tested on its own before the next one was built on top of it.</p>
+      <div class="pipeline-label">Pipeline 1: static recompiler</div>
+      <ol class="pipeline">
+        <li><strong>Dreamcast binary</strong><span>ELF / BIN built with sh-elf-gcc</span></li>
+        <li><strong>Loader &amp; decoder</strong><span>209 SH-4 opcodes decoded</span></li>
+        <li><strong>Function &amp; block discovery</strong><span>control flow, delay slots</span></li>
+        <li><strong>Lifter → IR</strong><span>208 opcodes lifted to an intermediate form</span></li>
+        <li><strong>C emitter + runtime</strong><span>portable C, CPU state as a struct</span></li>
+      </ol>
 
-    <div class="pipeline-label">Pipeline 1: static recompiler</div>
-    <ol class="pipeline">
-      <li><strong>Dreamcast binary</strong><span>ELF / BIN built with sh-elf-gcc</span></li>
-      <li><strong>Loader &amp; decoder</strong><span>209 SH-4 opcodes decoded</span></li>
-      <li><strong>Function &amp; block discovery</strong><span>control flow, delay slots</span></li>
-      <li><strong>Lifter → IR</strong><span>208 opcodes lifted to an intermediate form</span></li>
-      <li><strong>C emitter + runtime</strong><span>portable C, CPU state as a struct</span></li>
-    </ol>
+      <div class="pipeline-label">Pipeline 2: AI refinement</div>
+      <ol class="pipeline ai">
+        <li><strong>Split per function</strong><span>plus a static analysis of each one</span></li>
+        <li><strong>Claude rewrites</strong><span>typed, readable C</span></li>
+        <li><strong>Compile &amp; fntest</strong><span>thousands of generated inputs vs. the recompiled version</span>
+        </li>
+        <li><strong>Refined program</strong><span>compared three ways: original, recompiled, refined</span></li>
+      </ol>
+      <p class="loop-note">A failed rewrite goes back to the model along with the test's feedback, up to 3 attempts per
+        tier. The original recompiled code is never modified, so a function that can't be refined keeps its working
+        version.</p>
 
-    <div class="pipeline-label">Pipeline 2: AI refinement</div>
-    <ol class="pipeline ai">
-      <li><strong>Split per function</strong><span>plus a static analysis of each one</span></li>
-      <li><strong>Claude rewrites</strong><span>typed, readable C</span></li>
-      <li><strong>Compile &amp; fntest</strong><span>thousands of generated inputs vs. the recompiled version</span></li>
-      <li><strong>Refined program</strong><span>compared three ways: original, recompiled, refined</span></li>
-    </ol>
-    <p class="loop-note">A failed rewrite goes back to the model along with the test's feedback, up to 3 attempts per tier. The original recompiled code is never modified, so a function that can't be refined keeps its working version.</p>
+      <h3>Tools and technologies</h3>
+      <ul class="tool-grid">
+        <li><strong>C++17</strong>Recompiler: loader, decoder, lifter, IR, C emitter, coverage reports</li>
+        <li><strong>C99</strong>Runtime (CPU state, FPU, exceptions) and the fntest equivalence tester</li>
+        <li><strong>Python</strong><code>refine.py</code>: drives the AI layer, tests, builds and the HTML report</li>
+        <li><strong>DreamSDK (sh-elf-gcc)</strong>Builds real Dreamcast test programs on Windows 11</li>
+        <li><strong>MinGW gcc / clang</strong>Compiles recompiled and refined C for the PC</li>
+        <li><strong>Claude API</strong>Claude Opus 5.5 with structured output, rewriting each function</li>
+        <li><strong>SH-4 hardware manual</strong>Source for an independent reference model of every instruction</li>
+      </ul>
 
-    <h3>Tools and technologies</h3>
-    <ul class="tool-grid">
-      <li><strong>C++17</strong>Recompiler: loader, decoder, lifter, IR, C emitter, coverage reports</li>
-      <li><strong>C99</strong>Runtime (CPU state, FPU, exceptions) and the fntest equivalence tester</li>
-      <li><strong>Python</strong><code>refine.py</code>: drives the AI layer, tests, builds and the HTML report</li>
-      <li><strong>DreamSDK (sh-elf-gcc)</strong>Builds real Dreamcast test programs on Windows 11</li>
-      <li><strong>MinGW gcc / clang</strong>Compiles recompiled and refined C for the PC</li>
-      <li><strong>Claude API</strong>Claude Opus 5.5 with structured output, rewriting each function</li>
-      <li><strong>SH-4 hardware manual</strong>Source for an independent reference model of every instruction</li>
-    </ul>
+      <h3>Key steps</h3>
+      <ol class="steps">
+        <li><strong>Decode and lift the instruction set, in stages.</strong>Instructions were added in dependency order:
+          integer ALU, carry arithmetic, multiply/divide, memory and cache operations, the FPU, and privileged/exception
+          instructions. 208 of 209 opcodes are lifted. The one exception, LDTLB, is a deliberate stop because the
+          runtime assumes the MMU is off.</li>
+        <li><strong>Match the original hardware.</strong>The SH-4 powers up rounding floats toward zero, so the runtime
+          corrects every float result to the last bit. Places where the real SH7091 chip differs from its manual, such
+          as MAC saturation and 64-bit FMOV word order, were researched and pinned down with tests.</li>
+        <li><strong>Check every instruction four ways.</strong>IR-shape unit tests; a test that runs each instruction on
+          ~3,000 input states against a reference model written directly from the manual (196 forms, 4,106 encodings);
+          end-to-end scenarios; and coverage reports.</li>
+        <li><strong>Test on real compiler output.</strong>Five C test programs were built with DreamSDK at four
+          optimization levels, recompiled, run on the PC, and compared line for line with the same source compiled
+          natively for the PC.</li>
+        <li><strong>Refine with AI, and verify every rewrite.</strong>The AI refinement layer rewrites one function at a
+          time, callees first. <em>Tier 2</em> asks for a clean, typed C function that matches the original at the
+          calling-convention level. <em>Tier 1</em> is the fallback and requires an exact match of all CPU state. The
+          original C source is never shown to the model. It is used only as an independent benchmark.</li>
+      </ol>
 
-    <h3>Key steps</h3>
-    <ol class="steps">
-      <li><strong>Decode and lift the instruction set, in stages.</strong>Instructions were added in dependency order: integer ALU, carry arithmetic, multiply/divide, memory and cache operations, the FPU, and privileged/exception instructions. 208 of 209 opcodes are lifted. The one exception, LDTLB, is a deliberate stop because the runtime assumes the MMU is off.</li>
-      <li><strong>Match the original hardware.</strong>The SH-4 powers up rounding floats toward zero, so the runtime corrects every float result to the last bit. Places where the real SH7091 chip differs from its manual, such as MAC saturation and 64-bit FMOV word order, were researched and pinned down with tests.</li>
-      <li><strong>Check every instruction four ways.</strong>IR-shape unit tests; a test that runs each instruction on ~3,000 input states against a reference model written directly from the manual (196 forms, 4,106 encodings); end-to-end scenarios; and coverage reports.</li>
-      <li><strong>Test on real compiler output.</strong>Five C test programs were built with DreamSDK at four optimization levels, recompiled, run on the PC, and compared line for line with the same source compiled natively for the PC.</li>
-      <li><strong>Refine with AI, and verify every rewrite.</strong>The AI refinement layer rewrites one function at a time, callees first. <em>Tier 2</em> asks for a clean, typed C function that matches the original at the calling-convention level. <em>Tier 1</em> is the fallback and requires an exact match of all CPU state. The original C source is never shown to the model. It is used only as an independent benchmark.</li>
-    </ol>
-
-    <h3>Example: one function, four ways</h3>
-    <p>The <code>collatz_steps</code> function from test program 2, shown as written in C, as SH-4 machine code, as recompiled C, and as rewritten by the AI layer. The rewrite was accepted at Tier 2 after matching the recompiled version on 2,771 generated inputs. On every benchmark input that finished (2,933), its results agree with the original C.</p>
-    <div class="code-grid">
-      <div class="code-panel">
-        <header>Original C <span>benchmark only, never shown to the model</span></header>
-<pre><code>static uint32_t collatz_steps(uint32_t n) {
+      <h3>Example: one function, four ways</h3>
+      <p>The <code>collatz_steps</code> function from test program 2, shown as written in C, as SH-4 machine code, as
+        recompiled C, and as rewritten by the AI layer. The rewrite was accepted at Tier 2 after matching the recompiled
+        version on 2,771 generated inputs. On every benchmark input that finished (2,933), its results agree with the
+        original C.</p>
+      <div class="code-grid">
+        <div class="code-panel">
+          <header>Original C <span>benchmark only, never shown to the model</span></header>
+          <pre><code>static uint32_t collatz_steps(uint32_t n) {
     uint32_t steps = 0;
     while (n != 1u) {
         n = (n &amp; 1u) ? 3u * n + 1u : n / 2u;
@@ -172,10 +226,10 @@
     }
     return steps;
 }</code></pre>
-      </div>
-      <div class="code-panel">
-        <header>SH-4 disassembly <span>sh-elf-gcc -O1 · 19 instructions</span></header>
-<pre><code>8C0101E8  6043  MOV R4,R0
+        </div>
+        <div class="code-panel">
+          <header>SH-4 disassembly <span>sh-elf-gcc -O1 · 19 instructions</span></header>
+          <pre><code>8C0101E8  6043  MOV R4,R0
 8C0101EA  8801  CMP/EQ #1,R0
 8C0101EC  8D0D  BT/S 0x8C01020A
 8C0101EE  E100  MOV #0,R1
@@ -194,10 +248,10 @@
 8C010208  302E  ADDC R2,R0
 8C01020A  000B  RTS
 8C01020C  6013  MOV R1,R0</code></pre>
-      </div>
-      <div class="code-panel">
-        <header>Recompiled C <span>148 lines · 12 gotos · scroll to see all</span></header>
-<pre class="scroll"><code>void sh4_fn_8C0101E8(CPUState* cpu) {
+        </div>
+        <div class="code-panel">
+          <header>Recompiled C <span>148 lines · 12 gotos · scroll to see all</span></header>
+          <pre class="scroll"><code>void sh4_fn_8C0101E8(CPUState* cpu) {
     uint32_t b0_t0;
     uint32_t b0_t1;
     uint8_t b0_t2;
@@ -345,10 +399,10 @@ L_8C0101F6:
     if (b7_t2) goto L_8C01020A;
     goto L_8C0101FC;
 }</code></pre>
-      </div>
-      <div class="code-panel">
-        <header>Refined C <span>Tier 2 · 0 gotos · accepted after testing</span></header>
-<pre><code>/* Number of Collatz steps needed to reach 1 from n (32-bit wrapping arithmetic). */
+        </div>
+        <div class="code-panel">
+          <header>Refined C <span>Tier 2 · 0 gotos · accepted after testing</span></header>
+          <pre><code>/* Number of Collatz steps needed to reach 1 from n (32-bit wrapping arithmetic). */
 static uint32_t collatz_steps(uint32_t n)
 {
     uint32_t steps = 0;
@@ -368,220 +422,339 @@ void sh4_fn_8C0101E8(CPUState* cpu)
     cpu-&gt;r[0] = collatz_steps(cpu-&gt;r[4]);
     cpu-&gt;pc = ret;
 }</code></pre>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ======================= 4. RESULTS & FINDINGS ======================= -->
-<section id="results">
-  <div class="container">
-    <div class="section-number">04 · RESULTS &amp; FINDINGS</div>
-    <h2>What the tests showed</h2>
+  <!-- ======================= 4. RESULTS & FINDINGS ======================= -->
+  <section id="results">
+    <div class="container">
+      <div class="section-number">04 · RESULTS &amp; FINDINGS</div>
+      <h2>What the tests showed</h2>
 
-    <h3>Recompiler accuracy: 20 of 20 identical</h3>
-    <p class="prose">Five freestanding test programs, ranging from simple recursion to a floating-point 3D renderer, were each built at -O0, -O1, -O2 and -Os. All 20 recompiled builds print output identical to the same C source compiled for the PC.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Program</th><th>Complexity</th><th>What it tests</th><th class="num">Identical builds</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>Medium (broad)</td><td>One function per operation: ALU, shifts, 64-bit, multiply/divide, memory, floats</td><td class="num">4 / 4</td></tr>
-          <tr><td>2</td><td>Low</td><td>Recursion, loops, calls: fib, Ackermann, Towers of Hanoi, prime sieve</td><td class="num">4 / 4</td></tr>
-          <tr><td>3</td><td>Medium</td><td>Structs, pointers, function pointers, binary tree, lists, expression evaluator</td><td class="num">4 / 4</td></tr>
-          <tr><td>4</td><td>Medium-high</td><td>CRC-32, Adler-32, Base64, 64-bit division, CORDIC, 30! as a bignum</td><td class="num">4 / 4</td></tr>
-          <tr><td>5</td><td>High</td><td>Float 3D renderer (matrices, projection, rasterizer) and physics</td><td class="num">4 / 4</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>AI refinement: 160 of 163 functions accepted</h3>
-    <p class="prose">Each program's own functions (at -O1) went to Claude. A rewrite counts only if it compiles cleanly and passes fntest against the recompiled code.</p>
-
-    <div class="chart" role="figure" aria-labelledby="chart1-title">
-      <h4 id="chart1-title">Refinement outcome per test program</h4>
-      <p class="chart-sub">Functions sent to Claude. Hover or tap a segment for the count.</p>
-      <div class="legend">
-        <span><i class="swatch" style="background:var(--series-1)"></i>Accepted, Tier 2 (typed C)</span>
-        <span><i class="swatch" style="background:var(--series-2)"></i>Accepted, Tier 1 (exact state)</span>
-        <span><i class="swatch" style="background:var(--series-rest)"></i>Not accepted / not run</span>
+      <h3>Recompiler accuracy: 20 of 20 identical</h3>
+      <p class="prose">Five freestanding test programs, ranging from simple recursion to a floating-point 3D renderer,
+        were each built at -O0, -O1, -O2 and -Os. All 20 recompiled builds print output identical to the same C source
+        compiled for the PC.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Complexity</th>
+              <th>What it tests</th>
+              <th class="num">Identical builds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Medium (broad)</td>
+              <td>One function per operation: ALU, shifts, 64-bit, multiply/divide, memory, floats</td>
+              <td class="num">4 / 4</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Low</td>
+              <td>Recursion, loops, calls: fib, Ackermann, Towers of Hanoi, prime sieve</td>
+              <td class="num">4 / 4</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Medium</td>
+              <td>Structs, pointers, function pointers, binary tree, lists, expression evaluator</td>
+              <td class="num">4 / 4</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Medium-high</td>
+              <td>CRC-32, Adler-32, Base64, 64-bit division, CORDIC, 30! as a bignum</td>
+              <td class="num">4 / 4</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>High</td>
+              <td>Float 3D renderer (matrices, projection, rasterizer) and physics</td>
+              <td class="num">4 / 4</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <!-- bar widths are % of the largest program (53 functions) -->
-      <div class="bar-row"><div class="row-label">Program 1<small>53 functions</small></div>
-        <div class="bar-track">
-          <div class="seg t2" style="width:58.49%" tabindex="0" data-tip="Tier 2: 31"><span class="seg-val">31</span></div>
-          <div class="seg t1" style="width:39.62%" tabindex="0" data-tip="Tier 1: 21"><span class="seg-val">21</span></div>
-          <div class="seg rest" style="width:1.89%" tabindex="0" data-tip="Rejected: 1"></div>
-        </div></div>
-      <div class="bar-row"><div class="row-label">Program 2<small>16 functions</small></div>
-        <div class="bar-track">
-          <div class="seg t2" style="width:26.42%" tabindex="0" data-tip="Tier 2: 14"><span class="seg-val">14</span></div>
-          <div class="seg t1" style="width:3.77%" tabindex="0" data-tip="Tier 1: 2"></div>
-        </div></div>
-      <div class="bar-row"><div class="row-label">Program 3<small>36 functions</small></div>
-        <div class="bar-track">
-          <div class="seg t2" style="width:49.06%" tabindex="0" data-tip="Tier 2: 26"><span class="seg-val">26</span></div>
-          <div class="seg t1" style="width:18.87%" tabindex="0" data-tip="Tier 1: 10"><span class="seg-val">10</span></div>
-        </div></div>
-      <div class="bar-row"><div class="row-label">Program 4<small>31 functions</small></div>
-        <div class="bar-track">
-          <div class="seg t2" style="width:52.83%" tabindex="0" data-tip="Tier 2: 28"><span class="seg-val">28</span></div>
-          <div class="seg t1" style="width:5.66%" tabindex="0" data-tip="Tier 1: 3"></div>
-        </div></div>
-      <div class="bar-row"><div class="row-label">Program 5<small>27 functions</small></div>
-        <div class="bar-track">
-          <div class="seg t2" style="width:16.98%" tabindex="0" data-tip="Tier 2: 9"><span class="seg-val">9</span></div>
-          <div class="seg t1" style="width:30.19%" tabindex="0" data-tip="Tier 1: 16"><span class="seg-val">16</span></div>
-          <div class="seg rest" style="width:3.77%" tabindex="0" data-tip="Not run (API credits): 2"></div>
-        </div></div>
-    </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th></th><th class="num">P1</th><th class="num">P2</th><th class="num">P3</th><th class="num">P4</th><th class="num">P5</th><th class="num">Total</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Functions sent to Claude</td><td class="num">53</td><td class="num">16</td><td class="num">36</td><td class="num">31</td><td class="num">27</td><td class="num">163</td></tr>
-          <tr><td>Accepted, Tier 2 (typed C)</td><td class="num">31</td><td class="num">14</td><td class="num">26</td><td class="num">28</td><td class="num">9</td><td class="num">108</td></tr>
-          <tr><td>Accepted, Tier 1 (exact state)</td><td class="num">21</td><td class="num">2</td><td class="num">10</td><td class="num">3</td><td class="num">16</td><td class="num">52</td></tr>
-          <tr><td>Rejected</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
-          <tr><td>Not run (API credits ran out)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">2</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Program 5 is float-heavy, and Tier 2 doesn't yet handle float arguments or results, so most of its functions landed at Tier 1: restructured with no <code>goto</code>s, but still register-level.</p>
+      <h3>AI refinement: 160 of 163 functions accepted</h3>
+      <p class="prose">Each program's own functions (at -O1) went to Claude. A rewrite counts only if it compiles
+        cleanly and passes fntest against the recompiled code.</p>
 
-    <h3>Readability</h3>
-    <p class="prose">For the accepted functions of programs 3 and 5, refinement shrank the code by about 85% and removed nearly all <code>goto</code> statements. An independent check against the original C source (integer-only functions) found <strong>43 of 43</strong> functions where the recompiled and refined versions both agree with the source, and no disagreements.</p>
-
-    <div class="chart-grid compare-bars">
-      <div class="chart" role="figure" aria-labelledby="chart2-title">
-        <h4 id="chart2-title">Lines of C</h4>
-        <p class="chart-sub">Programs 3 and 5, accepted functions</p>
-        <div class="bar-row"><div class="row-label">Recompiled</div>
-          <div class="bar-track"><div class="seg rest" style="width:72%" tabindex="0" data-tip="Recompiled: 23,347 lines"></div><span class="val-out">23,347</span></div></div>
-        <div class="bar-row"><div class="row-label">Refined</div>
-          <div class="bar-track"><div class="seg t2" style="width:10.45%" tabindex="0" data-tip="Refined: 3,389 lines"></div><span class="val-out">3,389</span></div></div>
+      <div class="chart" role="figure" aria-labelledby="chart1-title">
+        <h4 id="chart1-title">Refinement outcome per test program</h4>
+        <p class="chart-sub">Functions sent to Claude. Hover or tap a segment for the count.</p>
+        <div class="legend">
+          <span><i class="swatch" style="background:var(--series-1)"></i>Accepted, Tier 2 (typed C)</span>
+          <span><i class="swatch" style="background:var(--series-2)"></i>Accepted, Tier 1 (exact state)</span>
+          <span><i class="swatch" style="background:var(--series-rest)"></i>Not accepted / not run</span>
+        </div>
+        <!-- bar widths are % of the largest program (53 functions) -->
+        <div class="bar-row">
+          <div class="row-label">Program 1<small>53 functions</small></div>
+          <div class="bar-track">
+            <div class="seg t2" style="width:58.49%" tabindex="0" data-tip="Tier 2: 31"><span class="seg-val">31</span>
+            </div>
+            <div class="seg t1" style="width:39.62%" tabindex="0" data-tip="Tier 1: 21"><span class="seg-val">21</span>
+            </div>
+            <div class="seg rest" style="width:1.89%" tabindex="0" data-tip="Rejected: 1"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="row-label">Program 2<small>16 functions</small></div>
+          <div class="bar-track">
+            <div class="seg t2" style="width:26.42%" tabindex="0" data-tip="Tier 2: 14"><span class="seg-val">14</span>
+            </div>
+            <div class="seg t1" style="width:3.77%" tabindex="0" data-tip="Tier 1: 2"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="row-label">Program 3<small>36 functions</small></div>
+          <div class="bar-track">
+            <div class="seg t2" style="width:49.06%" tabindex="0" data-tip="Tier 2: 26"><span class="seg-val">26</span>
+            </div>
+            <div class="seg t1" style="width:18.87%" tabindex="0" data-tip="Tier 1: 10"><span class="seg-val">10</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="row-label">Program 4<small>31 functions</small></div>
+          <div class="bar-track">
+            <div class="seg t2" style="width:52.83%" tabindex="0" data-tip="Tier 2: 28"><span class="seg-val">28</span>
+            </div>
+            <div class="seg t1" style="width:5.66%" tabindex="0" data-tip="Tier 1: 3"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="row-label">Program 5<small>27 functions</small></div>
+          <div class="bar-track">
+            <div class="seg t2" style="width:16.98%" tabindex="0" data-tip="Tier 2: 9"><span class="seg-val">9</span>
+            </div>
+            <div class="seg t1" style="width:30.19%" tabindex="0" data-tip="Tier 1: 16"><span class="seg-val">16</span>
+            </div>
+            <div class="seg rest" style="width:3.77%" tabindex="0" data-tip="Not run (API credits): 2"></div>
+          </div>
+        </div>
       </div>
-      <div class="chart" role="figure" aria-labelledby="chart3-title">
-        <h4 id="chart3-title"><code>goto</code> statements</h4>
-        <p class="chart-sub">Programs 3 and 5, accepted functions</p>
-        <div class="bar-row"><div class="row-label">Recompiled</div>
-          <div class="bar-track"><div class="seg rest" style="width:72%" tabindex="0" data-tip="Recompiled: 743 gotos"></div><span class="val-out">743</span></div></div>
-        <div class="bar-row"><div class="row-label">Refined</div>
-          <div class="bar-track"><div class="seg t2" style="width:0.5%" tabindex="0" data-tip="Refined: 2 gotos"></div><span class="val-out">2</span></div></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th class="num">P1</th>
+              <th class="num">P2</th>
+              <th class="num">P3</th>
+              <th class="num">P4</th>
+              <th class="num">P5</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Functions sent to Claude</td>
+              <td class="num">53</td>
+              <td class="num">16</td>
+              <td class="num">36</td>
+              <td class="num">31</td>
+              <td class="num">27</td>
+              <td class="num">163</td>
+            </tr>
+            <tr>
+              <td>Accepted, Tier 2 (typed C)</td>
+              <td class="num">31</td>
+              <td class="num">14</td>
+              <td class="num">26</td>
+              <td class="num">28</td>
+              <td class="num">9</td>
+              <td class="num">108</td>
+            </tr>
+            <tr>
+              <td>Accepted, Tier 1 (exact state)</td>
+              <td class="num">21</td>
+              <td class="num">2</td>
+              <td class="num">10</td>
+              <td class="num">3</td>
+              <td class="num">16</td>
+              <td class="num">52</td>
+            </tr>
+            <tr>
+              <td>Rejected</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+            </tr>
+            <tr>
+              <td>Not run (API credits ran out)</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">2</td>
+              <td class="num">2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Program 5 is float-heavy, and Tier 2 doesn't yet handle float arguments or results, so most of its
+        functions landed at Tier 1: restructured with no <code>goto</code>s, but still register-level.</p>
+
+      <h3>Readability</h3>
+      <p class="prose">For the accepted functions of programs 3 and 5, refinement shrank the code by about 85% and
+        removed nearly all <code>goto</code> statements. An independent check against the original C source
+        (integer-only functions) found <strong>43 of 43</strong> functions where the recompiled and refined versions
+        both agree with the source, and no disagreements.</p>
+
+      <div class="chart-grid compare-bars">
+        <div class="chart" role="figure" aria-labelledby="chart2-title">
+          <h4 id="chart2-title">Lines of C</h4>
+          <p class="chart-sub">Programs 3 and 5, accepted functions</p>
+          <div class="bar-row">
+            <div class="row-label">Recompiled</div>
+            <div class="bar-track">
+              <div class="seg rest" style="width:72%" tabindex="0" data-tip="Recompiled: 23,347 lines"></div><span
+                class="val-out">23,347</span>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="row-label">Refined</div>
+            <div class="bar-track">
+              <div class="seg t2" style="width:10.45%" tabindex="0" data-tip="Refined: 3,389 lines"></div><span
+                class="val-out">3,389</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart" role="figure" aria-labelledby="chart3-title">
+          <h4 id="chart3-title"><code>goto</code> statements</h4>
+          <p class="chart-sub">Programs 3 and 5, accepted functions</p>
+          <div class="bar-row">
+            <div class="row-label">Recompiled</div>
+            <div class="bar-track">
+              <div class="seg rest" style="width:72%" tabindex="0" data-tip="Recompiled: 743 gotos"></div><span
+                class="val-out">743</span>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="row-label">Refined</div>
+            <div class="bar-track">
+              <div class="seg t2" style="width:0.5%" tabindex="0" data-tip="Refined: 2 gotos"></div><span
+                class="val-out">2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Test program screenshots</h3>
+      <div class="gallery">
+        <figure>
+          <img src="images/run-all-summary.png" alt="run_all.bat output: all 20 builds identical">
+          <figcaption>All five programs at all four optimization levels match the PC build.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/tp5-cube.png" alt="Test program 5 drawing a cube as ASCII art">
+          <figcaption>Test program 5's software 3D renderer, drawn by recompiled Dreamcast code running on a PC.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/refine-report.png" alt="report.html showing recompiled and refined C side by side">
+          <figcaption>The refinement report shows each function before and after, along with its test results.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/refine-summary.png" alt="refine_test.bat summary output">
+          <figcaption>the refinement summary shows the results of AI refinement as well as tracks how much the process
+            costs.
+        </figure>
       </div>
     </div>
+  </section>
 
-    <h3>Test program screenshots</h3>
-    <div class="gallery">
-      <figure>
-        <img src="images/run-all-summary.png" alt="run_all.bat output: all 20 builds identical"> 
-        <figcaption>All five programs at all four optimization levels match the PC build.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/tp5-cube.png" alt="Test program 5 drawing a cube as ASCII art">
-        <figcaption>Test program 5's software 3D renderer, drawn by recompiled Dreamcast code running on a PC.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/refine-report.png" alt="report.html showing recompiled and refined C side by side">
-        <figcaption>The refinement report shows each function before and after, along with its test results.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/refine-summary.png" alt="refine_test.bat summary output">
-        <figcaption>the refinement summary shows the results of AI refinement as well as tracks how much the process costs.
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 5. DISCUSSION & FUTURE WORK ======================= -->
-<section id="discussion">
-  <div class="container">
-    <div class="section-number">05 · DISCUSSION &amp; FUTURE WORK</div>
-    <h2>What I learned, and what's next</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>What I learned</h3>
-        <ul>
-          <li>Accuracy depends on the details. The SH-4 rounds floats toward zero by default, and the real chip differs from its own manual in places, so "close enough" C gives wrong answers.</li>
-          <li>Testers need testing too. Planting deliberate bugs exposed blind spots in my tests that random inputs never reached.</li>
-          <li>AI is useful here only if its output is verified. Treating the model's answer with skepticism is what makes the readable code trustworthy.</li>
-          <li>Projects with large codebases are difficult to manage, and require a lot of disipline to prevent scope creep. Such projects are a challenge for a single person to handle alone.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Limitations</h3>
-        <ul>
-          <li>The test programs are freestanding (no KallistiOS, no graphics or sound hardware). Real games need hardware emulation first.</li>
-          <li>Switch jump tables and thread context switches aren't supported yet. Both stop the program with a clear message.</li>
-          <li>fntest is only as good as its generated inputs. Functions that need specific data structures in memory get less coverage.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Future work</h3>
-        <ul>
-          <li>Jump tables and KallistiOS threads (host fibers or a replaced scheduler), then a KallistiOS example program.</li>
-          <li>Hardware support (graphics, sound, input) to move from test programs to real homebrew and games.</li>
-          <li>Static FPU-mode tracking to remove run-time mode checks and duplicated code.</li>
-        </ul>
+  <!-- ======================= 5. DISCUSSION & FUTURE WORK ======================= -->
+  <section id="discussion">
+    <div class="container">
+      <div class="section-number">05 · DISCUSSION &amp; FUTURE WORK</div>
+      <h2>What I learned, and what's next</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>What I learned</h3>
+          <ul>
+            <li>Accuracy depends on the details. The SH-4 rounds floats toward zero by default, and the real chip
+              differs from its own manual in places, so "close enough" C gives wrong answers.</li>
+            <li>Testers need testing too. Planting deliberate bugs exposed blind spots in my tests that random inputs
+              never reached.</li>
+            <li>AI is useful here only if its output is verified. Treating the model's answer with skepticism is what
+              makes the readable code trustworthy.</li>
+            <li>Projects with large codebases are difficult to manage, and require a lot of disipline to prevent scope
+              creep. Such projects are a challenge for a single person to handle alone.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Limitations</h3>
+          <ul>
+            <li>The test programs are freestanding (no KallistiOS, no graphics or sound hardware). Real games need
+              hardware emulation first.</li>
+            <li>Switch jump tables and thread context switches aren't supported yet. Both stop the program with a clear
+              message.</li>
+            <li>fntest is only as good as its generated inputs. Functions that need specific data structures in memory
+              get less coverage.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Future work</h3>
+          <ul>
+            <li>Jump tables and KallistiOS threads (host fibers or a replaced scheduler), then a KallistiOS example
+              program.</li>
+            <li>Hardware support (graphics, sound, input) to move from test programs to real homebrew and games.</li>
+            <li>Static FPU-mode tracking to remove run-time mode checks and duplicated code.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ======================= 6. FEEDBACK ======================= -->
-<section id="feedback">
-  <div class="container prose">
-    <div class="section-number">06 · FEEDBACK</div>
-    <h2>Questions and comments</h2>
-    <p>I'd like to hear from you: questions about the approach, ideas for future work, or suggestions to improve the project. Comments below are public and use a GitHub account. If you'd rather not post publicly, email me.</p>
+  <!-- ======================= 6. FEEDBACK ======================= -->
+  <section id="feedback">
+    <div class="container prose">
+      <div class="section-number">06 · FEEDBACK</div>
+      <h2>Questions and comments</h2>
+      <p>I'd like to hear from you: questions about the approach, ideas for future work, or suggestions to improve the project. Use the form below, or email me directly.</p>
 
-    <div class="feedback-box">
-      <!-- GISCUS COMMENTS
-           1. In the repo: Settings → General → Features → turn on Discussions.
-           2. Install the giscus app on the repo: https://github.com/apps/giscus
-           3. Go to https://giscus.app, enter the repo, and copy the generated <script> tag.
-           4. Paste it below in place of this comment and the placeholder <div>. It looks like:
-
-           <script src="https://giscus.app/client.js"
-                   data-repo="JosephMcCabe/DRP"
-                   data-repo-id="..."
-                   data-category="General"
-                   data-category-id="..."
-                   data-mapping="pathname"
-                   data-reactions-enabled="1"
-                   data-input-position="top"
-                   data-theme="light"
-                   data-lang="en"
-                   crossorigin="anonymous" async></script>
-      -->
-      <div class="placeholder" style="min-height:140px"><div><strong>Comment box (giscus)</strong>paste the script from giscus.app here</div></div>
-
-      <p style="margin:1.2em 0 0">Prefer email? <a href="mailto:you@example.edu?subject=Dreamcast%20Recompiler%20capstone%20feedback">Send feedback by email</a> joseph.mccabe959@myci.csuci.edu</p>
+      <div class="feedback-box">
+        <iframe width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=21sP4xh_W0OENp2EqnuW3b7YYaOf-1FCg-EN-qrUYsJUM1RMR0RNTFRHUkFBSEVMQzAwQ0RHWVdQRS4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen> </iframe>
+        <p style="margin:1.2em 0 0">Prefer email?
+        <a href="mailto:joseph.mccabe959@myci.csuci.edu?subject=Dreamcast%20Recompiler%20capstone%20feedback">Send feedback by email</a></p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ======================= 7. ACKNOWLEDGMENTS ======================= -->
-<section id="acknowledgments">
-  <div class="container prose">
-    <div class="section-number">07 · ACKNOWLEDGMENTS</div>
-    <h2>Thank you</h2>
-    <p>This project would not have been possible without the help of:</p>
-    <ul class="ack-list">
-      <li>Reza Abdolee, capstone advisor, for guidance and feedback throughout the project.</li>
-      <li>My classmates and the review team, for their questions and feedback during the progress presentations.</li>
-      <li>The <strong>DreamSDK</strong> and <strong>KallistiOS</strong> developers, whose toolchain built every Dreamcast test program in this project.</li>
-      <li>The <strong>GCC</strong>, <strong>MinGW</strong> and <strong>Clang</strong> projects, which compiled both the Dreamcast and the PC sides.</li>
-      <li><strong>Renesas (Hitachi)</strong>, for the SH-4 software manual that the reference model is based on.</li>
-      <li><strong>Anthropic</strong>, for the Claude API used in the refinement layer.</li>
-      <li>Earlier static recompilation projects such as <strong>N64Recomp</strong> and <strong>XenonRecomp</strong>, which showed the approach can work.</li>
-    </ul>
-  </div>
-</section>
+  <!-- ======================= 7. ACKNOWLEDGMENTS ======================= -->
+  <section id="acknowledgments">
+    <div class="container prose">
+      <div class="section-number">07 · ACKNOWLEDGMENTS</div>
+      <h2>Thank you</h2>
+      <p>This project would not have been possible without the help of:</p>
+      <ul class="ack-list">
+        <li>Reza Abdolee, capstone advisor, for guidance and feedback throughout the project.</li>
+        <li>My classmates and the review team, for their questions and feedback during the progress presentations.</li>
+        <li>The <strong>DreamSDK</strong> and <strong>KallistiOS</strong> developers, whose toolchain built every
+          Dreamcast test program in this project.</li>
+        <li>The <strong>GCC</strong>, <strong>MinGW</strong> and <strong>Clang</strong> projects, which compiled both
+          the Dreamcast and the PC sides.</li>
+        <li><strong>Renesas (Hitachi)</strong>, for the SH-4 software manual that the reference model is based on.</li>
+        <li><strong>Anthropic</strong>, for the Claude API used in the refinement layer.</li>
+        <li>Earlier static recompilation projects such as <strong>N64Recomp</strong> and <strong>XenonRecomp</strong>,
+          which showed the approach can work.</li>
+      </ul>
+    </div>
+  </section>
 
 </main>
 
@@ -615,4 +788,5 @@ void sh4_fn_8C0101E8(CPUState* cpu)
   })();
 </script>
 </body>
+
 </html>
