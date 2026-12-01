@@ -494,3 +494,6 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.code-panel pre.scroll { max-height: 420px; overflow: auto; }
+.code-panel pre { font-size: .8rem; }
