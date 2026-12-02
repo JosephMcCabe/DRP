@@ -22,7 +22,6 @@
 enum class Opcode {
     Invalid,
 
-    // --- Data transfer ---------------------------------------------------
     MOV,                // MOV Rm,Rn
     MOV_IMM,            // MOV #imm,Rn
     MOVW_PCREL,         // MOV.W @(disp,PC),Rn
@@ -44,7 +43,6 @@ enum class Opcode {
     SWAP_W,
     XTRCT,
 
-    // --- Arithmetic --------------------------------------------------------
     ADD,
     ADD_IMM,
     ADDC,
@@ -79,7 +77,6 @@ enum class Opcode {
     SUBC,
     SUBV,
 
-    // --- Logic -------------------------------------------------------------
     AND,
     AND_IMM,
     AND_B_GBR,
@@ -95,7 +92,6 @@ enum class Opcode {
     XOR_IMM,
     XOR_B_GBR,
 
-    // --- Shift / rotate ----------------------------------------------------
     ROTL,
     ROTR,
     ROTCL,
@@ -113,7 +109,6 @@ enum class Opcode {
     SHLL16,
     SHLR16,
 
-    // --- Branch ------------------------------------------------------------
     BT,
     BF,
     BT_S,
@@ -126,7 +121,6 @@ enum class Opcode {
     JSR,
     RTS,
 
-    // --- System control ----------------------------------------------------
     CLRMAC,
     CLRS,
     CLRT,
@@ -151,13 +145,6 @@ enum class Opcode {
     STS_MACH, STS_MACL, STS_PR, STS_FPSCR, STS_FPUL,                        // STS x,Rn
     STSL_MACH, STSL_MACL, STSL_PR, STSL_FPSCR, STSL_FPUL,                   // STS.L x,@-Rn
 
-    // --- Floating point ------------------------------------------------------
-    // Several FPU encodings change meaning with FPSCR.PR (single vs double
-    // precision) and FPSCR.SZ (32- vs 64-bit FMOV, which also exposes the
-    // XD bank). The decoder is stateless, so it reports the encoding only;
-    // the lifter has to resolve the mode. Register fields are kept as the
-    // raw 4-bit values so nothing is lost (e.g. bit 0 of an FMOV register
-    // field selects XDn vs DRn when SZ=1).
     FLDI0,
     FLDI1,
     FMOV,                // FMOV FRm,FRn  (DRm/XDm forms when SZ=1)
@@ -190,35 +177,9 @@ enum class Opcode {
     FRCHG,
     FSCHG,
 
-    // Sentinel only — always keep last. Used purely to size coverage
-    // tables; never assigned to a DecodedInstruction.
     COUNT
 };
 
-// Operand conventions (apply to every opcode):
-//   rn / rm   Register numbers as named in the manual's encoding (n is the
-//             destination-side operand, m the source-side). For FPU opcodes
-//             they are FR register numbers; DR/FV operands are reported as
-//             the FR number of their first register (DR2 -> 2, FV8 -> 8).
-//             For LDC/STC *_BANK, the banked register's index (0-7) goes in
-//             rn (LDC) or rm (STC).
-//             R0 is recorded when it's an implicit data operand
-//             (CMP/EQ #imm,R0; MOV.B R0,@(disp,Rn); MOVCA.L R0,@Rn ...),
-//             but not when it's only an index in @(R0,Rx) / @(R0,GBR) —
-//             the opcode already says that.
-//   imm       Immediate, sign-extended for MOV/ADD/CMP/EQ, zero-extended for
-//             AND/OR/XOR/TST/TRAPA, exactly as the hardware does it.
-//   disp      The displacement field exactly as encoded (sign-extended for
-//             branches, unsigned otherwise), *not* scaled. Multiply by
-//             accessSize to get a byte offset for @(disp,Rn)/@(disp,GBR).
-//   target    Resolved address for anything PC-relative: branch targets and
-//             the effective address of MOV.W/MOV.L @(disp,PC) and MOVA.
-//             Computed for normal execution; the manual defines PC
-//             differently for PC-relative loads executed in a delay slot, so
-//             re-resolve those if you meet them there.
-//   accessSize Memory operand width in bytes (1/2/4), or 0 when the
-//             instruction doesn't touch memory. FMOV.S forms report 4; with
-//             FPSCR.SZ=1 the real access is 8.
 struct DecodedInstruction {
     Opcode op = Opcode::Invalid;
     uint16_t raw = 0;
@@ -232,20 +193,16 @@ struct DecodedInstruction {
 
     uint8_t accessSize = 0;
 
-    bool isBranch = false;      // can change PC (ends a basic block)
-    bool hasDelaySlot = false;  // next instruction executes before the branch takes effect
-    bool isConditional = false; // depends on the T bit (BT, BF, BT/S, BF/S)
-    bool isCall = false;        // BSR, BSRF, JSR (writes PR)
-    bool isReturn = false;      // RTS, RTE
-    bool isIndirect = false;    // target only known at run time (BRAF, BSRF, JMP, JSR, RTS, RTE)
-    bool isPrivileged = false;  // raises an exception in user mode
-    bool isFpu = false;         // FPU instruction or FPU register move
+    bool isBranch = false;      
+    bool hasDelaySlot = false;  
+    bool isConditional = false; 
+    bool isCall = false;       
+    bool isReturn = false;      
+    bool isIndirect = false;    
+    bool isPrivileged = false;  
+    bool isFpu = false;         
 };
 
-// How operand fields are packed into the 16-bit instruction word.
-// Each entry in the instruction table names one of these; decode()
-// uses it to know which bits to pull out and how to interpret them.
-// Bit positions: n = 11-8, m = 7-4 unless noted.
 enum class OperandFormat {
     NONE,        // no operands, e.g. CLRT
     RN_RM,       // nnnn mmmm — two registers
@@ -272,10 +229,6 @@ enum class OperandFormat {
     FV,          // nn(11-10): FTRV XMTRX,FVn
 };
 
-// One row per supported instruction encoding. This table is the single
-// source of truth for decoding, mnemonic lookup, disassembly and coverage
-// reporting — adding an instruction means adding a row here, not a new
-// branch anywhere.
 struct InstructionInfo {
     uint16_t mask;
     uint16_t pattern;
@@ -286,8 +239,6 @@ struct InstructionInfo {
     bool hasDelaySlot;
     bool isConditional;
 
-    // Assembler operand syntax with {n} {m} {imm} {disp} {target} {fvn}
-    // {fvm} placeholders, used by disassemble(). Empty for no operands.
     const char* syntax;
     bool isCall;
     bool isReturn;
@@ -297,12 +248,8 @@ struct InstructionInfo {
     uint8_t accessSize;
 };
 
-// Exposed so tooling/tests can inspect the table directly instead of
-// duplicating it.
 const std::vector<InstructionInfo>& instructionTable();
 
-// The table row that `word` decodes as, or nullptr for an invalid word.
-// O(1): uses the same lookup table as decode().
 const InstructionInfo* lookupInstruction(uint16_t word);
 
 struct CoverageReport {
@@ -311,16 +258,11 @@ struct CoverageReport {
     std::vector<Opcode> missing;
 };
 
-// Diffs the instruction table against the full Opcode enum so we always
-// know exactly what fraction of the ISA is implemented and what's left.
 CoverageReport checkCoverage();
 
 std::string opcodeToString(Opcode op);
 void printInstruction(const DecodedInstruction& insn);
 
-// One-line assembler-style rendering, e.g. "MOV.L @(12,R2),R1". FPU operands
-// are shown with their single-precision (PR=0, SZ=0) names. Invalid words
-// render as ".word 0xXXXX".
 std::string disassemble(const DecodedInstruction& insn);
 
 DecodedInstruction decode(uint16_t word, uint32_t pc);

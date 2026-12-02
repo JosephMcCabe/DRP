@@ -1,7 +1,6 @@
 // End-to-end checks: recompiles small hand-assembled SH-4 programs to C,
 // compiles that C with the system C compiler, runs it, and checks the
-// result. Unlike tests.cpp (which checks IR shape), this proves what the
-// emitted code actually does when it runs.
+// result.
 //
 //   mov            The MOV family computes the right register and memory
 //                  values, and control leaves at the right address.
@@ -86,7 +85,6 @@ namespace fs = std::filesystem;
 
 const uint32_t kBase = 0x8C010000; // main RAM, P1 view
 
-// ---- Scenario: mov ---------------------------------------------------------
 //   addr  word  instruction                 effect
 const std::vector<uint16_t> kMovProgram = {
     0x2F86, // 00 MOV.L R8,@-R15       push R8
@@ -173,7 +171,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: delayed_branches -------------------------------------------
 // Every wrong turn leaves through BRA 0x40 ("bad"); the only correct path
 // leaves through BRA 0x30 ("good"). Both addresses are outside the code.
 //   addr  word  instruction                 effect
@@ -236,7 +233,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: calls -------------------------------------------------------
 // Four functions. main and f1 are found by following BSR; f2 and f3 are only
 // reached through registers (JSR, JMP), so they're passed as extra entry
 // points - as a symbol list would supply them for a real binary.
@@ -324,7 +320,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: alu (Stage 1) -----------------------------------------------
 // The Stage 1 instructions working together in one function: a DT/BF loop
 // computing popcount, a byte swap built from SWAP.B/SWAP.W, extensions,
 // run-time shifts by a negative count, rotates through T, the #imm logic
@@ -454,7 +449,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: carry (Stage 2) ---------------------------------------------
 // 64-bit add, subtract and negate the way compilers emit them (CLRT, then a
 // chained pair through T), signed-overflow detection with ADDV/SUBV, and
 // the corner cases where only T causes the carry/borrow. Results pushed with
@@ -566,7 +560,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: divide (Stage 3) --------------------------------------------
 // Two functions built from the standard SH-4 DIV1 sequences, each called by
 // the driver for hundreds of dividend/divisor pairs and checked against C's
 // own `/` - so DIV0U/DIV0S/DIV1 are tested the way real code uses them, 32
@@ -668,7 +661,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: multiply (Stage 3) ------------------------------------------
 // MUL.L, MULS.W, MULU.W, DMULS.L, DMULU.L read back with STS, then dot
 // products with MAC.L and MAC.W (S = 0), then MAC pushed and popped with
 // STS.L/LDS.L. Inputs: R4 = 0x12345678, R5 = 0xFEDCBA98; R6/R7 point at two
@@ -785,7 +777,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: mac_saturation (Stage 3) ------------------------------------
 // MAC.L and MAC.W with S = 1, on the 8 cases measured on a real SH7091 (the
 // Dreamcast's CPU) by QEMU's 2024 saturation fixes. Ground truth that comes
 // from neither our runtime nor semtest's reference model.
@@ -848,7 +839,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: memory_ops (Stage 4) ----------------------------------------
 // GBR saved/loaded/restored, the four byte ops on @(R0,GBR), TAS.B as a
 // lock taken twice, MOVCA.L and the cache ops, and a store-queue transfer
 // the way KallistiOS does one: eight MOV.L stores into store queue 1, then
@@ -991,8 +981,6 @@ int main(void) {
 }
 )C";
 
-
-// ---- Scenario: fpu (Stage 5) -----------------------------------------------
 // One function, three blocks: [0x00-0x9E] single precision (ends at the
 // LDS that sets PR), [0xA0-0xCA] double precision (ends at the LDS that
 // restores FPSCR), [0xCC] RTS. Results are pushed with FMOV.S/MOV.L to
@@ -1188,7 +1176,6 @@ int main(void) {
 }
 )C";
 
-// ---- Scenario: exceptions ---------------------------------------------------
 // TRAPA into the guest's own (recompiled) handler at VBR + 0x100, which reads
 // EXPEVT/TRA from their P4 addresses, passes a result back through the
 // other register bank and returns with RTE; an interrupt the host delivers
@@ -1340,7 +1327,6 @@ int main(void) {
 }
 )C";
 
-// ---- System stops ----------------------------------------------------------
 const std::vector<uint16_t> kPrivilegedUserModeProgram = {
     0xE001, // 00 MOV #1,R0
     0x0102, // 02 STC SR,R1     privileged; the zeroed CPUState is in user mode
@@ -1391,7 +1377,6 @@ const std::vector<uint16_t> kContextSwitchProgram = {
     0x0000, 0x8C01, // 28 0x8C010000
 };
 
-// ---- FPU stops ---------------------------------------------------------------
 const std::vector<uint16_t> kFpuReservedProgram = {
     0xE018, // 00 MOV #24,R0
     0x4028, // 02 SHLL16 R0           0x00180000: PR and SZ
@@ -1410,7 +1395,6 @@ const std::vector<uint16_t> kFpuDenormalProgram = {
     0x0009, // 0A NOP
 };
 
-// ---- Scenario: bad_return --------------------------------------------------
 const std::vector<uint16_t> kBadReturnProgram = {
     0xB004, // 00 BSR f (0x0C)
     0xE001, // 02 MOV #1,R0            (delay slot)
@@ -1425,7 +1409,6 @@ const std::vector<uint16_t> kBadReturnProgram = {
     0xE404, // 12 MOV #4,R4            (delay slot)
 };
 
-// ---- Scenario: call_unknown ------------------------------------------------
 const std::vector<uint16_t> kCallUnknownProgram = {
     0xD102, // 00 MOV.L @(8,PC),R1     R1 = 0x8C010100 - not a function
     0x410B, // 02 JSR @R1
@@ -1436,7 +1419,6 @@ const std::vector<uint16_t> kCallUnknownProgram = {
     0x0100, 0x8C01, // 0C literal 0x8C010100
 };
 
-// ---- Scenarios that must stop ----------------------------------------------
 // Each runs with no unrecompiled-code handler installed, so the runtime's
 // default (stop the program) applies. Getting back to main() is a failure.
 

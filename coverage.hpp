@@ -38,10 +38,8 @@ struct LiftCoverage {
     std::vector<FunctionCoverage> perFunction; 
 };
 
-// The generic assembler form of an instruction row, used to group the
 std::string instructionForm(const InstructionInfo& info);
 
-// Analyses every function. `names` maps entry addresses to symbol names
 LiftCoverage analyzeCoverage(const std::vector<GuestFunction>& functions,
                              const std::map<uint32_t, std::string>& names = {});
 

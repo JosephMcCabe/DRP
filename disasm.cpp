@@ -13,10 +13,7 @@
 //   address   where that byte sits in Dreamcast memory once loaded
 //   bytes     the bytes exactly as stored in the file (little-endian: low byte first)
 //   meaning   the decoded instruction, or data the code reads (e.g. function addresses)
-//
-// Only code reachable from the entry points is decoded as instructions; every
-// other word is shown as data, which is what it usually is (constants that
-// sit between functions).
+
 
 #include "blockbuilder.hpp"
 #include "loader.hpp"
@@ -89,7 +86,6 @@ int main(int argc, char** argv) {
             return 2;
         }
 
-        // --- Load ------------------------------------------------------------
         std::vector<uint8_t> bytes = readFileBytes(path);
         BinaryImage image;
         std::vector<uint32_t> entries;
@@ -110,7 +106,6 @@ int main(int argc, char** argv) {
         }
         entries.insert(entries.end(), extraEntries.begin(), extraEntries.end());
 
-        // --- Which words are code ----------------------------------------------
         std::vector<GuestFunction> functions = discoverFunctions(image.words, image.baseAddress, entries);
         std::map<uint32_t, DecodedInstruction> code;   // address -> instruction
         std::set<uint32_t> delaySlots;
@@ -128,7 +123,6 @@ int main(int argc, char** argv) {
             }
         }
 
-        // --- Print -------------------------------------------------------------
         std::ostringstream out;
         out << path << ": " << image.words.size() * 2 << " bytes of code at 0x" << hex(image.baseAddress, 8)
             << ", entry point 0x" << hex(entries[0], 8) << "\n\n"
@@ -157,8 +151,6 @@ int main(int argc, char** argv) {
                 continue;
             }
 
-            // Not code: show it as data, as a 32-bit value when it's aligned and
-            // the next word is data too (how constants are usually stored).
             const bool asLong = (address % 4 == 0) && (i + 1 < image.words.size()) &&
                                 !code.count(address + 2) && !functionStarts.count(address + 2);
             if (asLong) {
