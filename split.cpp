@@ -29,7 +29,6 @@ std::string hex8(uint32_t v) {
 
 std::string addr(uint32_t v) { return "0x" + hex8(v); }
 
-// Symbol names and paths can contain anything; keep C comments well-formed.
 std::string commentSafe(std::string text) {
     for (char& c : text) {
         if (c == '*' || static_cast<unsigned char>(c) < 0x20) {
@@ -39,10 +38,8 @@ std::string commentSafe(std::string text) {
     return text;
 }
 
-// ---- Register sets ----------------------------------------------------------
-
 constexpr int kRegCount = static_cast<int>(Reg::R7_BANK) + 1;
-constexpr int kRet = kRegCount; // pseudo-register: "the value in R0 reaches RTS"
+constexpr int kRet = kRegCount; 
 using RegSet = std::bitset<kRegCount + 1>;
 
 int ix(Reg r) { return static_cast<int>(r); }
@@ -67,7 +64,6 @@ RegSet argSet(unsigned mask) {
     return s;
 }
 
-// What a call may change under the calling convention.
 RegSet callClobbers() {
     RegSet s = range(Reg::R0, Reg::R7) | range(Reg::FR0, Reg::FR11);
     for (Reg r : {Reg::SR_T, Reg::SR_Q, Reg::SR_M, Reg::MACH, Reg::MACL, Reg::PR, Reg::FPUL}) s.set(ix(r));
@@ -84,8 +80,6 @@ RegSet fpuRegs() {
 
 RegSet systemRegs() { return range(Reg::VBR, Reg::R7_BANK); }
 
-// Helpers that can change any register: SR writes swap banks, TRAPA and
-// SLEEP run guest handlers.
 bool touchesAllRegisters(const std::string& helper) {
     return helper == "sh4_write_sr" || helper == "sh4_trapa" || helper == "sh4_sleep";
 }
@@ -99,7 +93,6 @@ bool isFpuHelper(const std::string& helper) {
            helper == "sh4_check_fpu_enabled";
 }
 
-// Registers a helper reads through `cpu` rather than through its operands.
 RegSet helperUses(const std::string& helper) {
     if (touchesAllRegisters(helper)) return allRegs();
     RegSet s;
@@ -114,7 +107,6 @@ RegSet helperUses(const std::string& helper) {
     return s;
 }
 
-// ...and the ones it writes that way (for the "writes" list only).
 RegSet helperDefs(const std::string& helper) {
     RegSet s;
     if (helper == "sh4_div1") {
@@ -146,16 +138,11 @@ std::vector<std::string> regNames(const RegSet& set) {
     return names;
 }
 
-// ---- Per-function working data -------------------------------------------
-
 struct Work {
     const GuestFunction* fn = nullptr;
     std::vector<BasicBlock> lifted;
-    std::unordered_map<uint32_t, size_t> blockAt; // block start -> index
+    std::unordered_map<uint32_t, size_t> blockAt;
     size_t entryBlock = 0;
-    // Calls and jumps through a register whose target the forward analysis
-    // worked out (GCC loads function addresses from the literal pool):
-    // (block, instruction) -> target.
     std::map<std::pair<size_t, size_t>, uint32_t> resolved;
     uint32_t stackArgBytes = 0;
 };
@@ -165,15 +152,6 @@ std::optional<uint32_t> resolvedTarget(const Work& w, size_t block, size_t insn)
     if (it == w.resolved.end()) return std::nullopt;
     return it->second;
 }
-
-// ---- Liveness (backward) ----------------------------------------------------
-//
-// Over-approximates which registers may be read before being written. Calls
-// use the callee's argument registers (all of R4-R7 if unknown) and R15, and
-// clobber what callClobbers() lists. Every way out of the decoded code reads
-// everything. That's the safe direction for both uses of the result: an
-// argument register too many, or a result "used" that isn't, only makes the
-// refinement check stricter.
 
 using ArgMasks = std::unordered_map<uint32_t, unsigned>;
 
@@ -198,8 +176,8 @@ RegSet blockLiveIn(const Work& w, size_t b, const std::vector<RegSet>& liveIn, c
         auto it = w.blockAt.find(*target);
         return it == w.blockAt.end() ? allRegs() : liveIn[it->second];
     };
-    RegSet live;   // nothing runs past the end of a block (the emitter stops there)
-    RegSet cases;  // inside an FPU mode switch: the union of the case bodies seen so far
+    RegSet live;   
+    RegSet cases; 
     const auto& ins = block.instructions;
     for (size_t k = ins.size(); k-- > 0;) {
         const IRInstruction& insn = ins[k];
@@ -260,14 +238,6 @@ std::vector<RegSet> solveLiveness(const Work& w, const ArgMasks& masks) {
     return liveIn;
 }
 
-// ---- Stack-argument reads (forward) ------------------------------------------
-//
-// Tracks registers holding "entry R15 + k" or a constant, so loads at or
-// above the entry stack pointer - stack arguments past the fourth - can be
-// found. GCC reaches them as @(disp,R15), through a frame pointer copy
-// (MOV R15,R14), or @(R0,R15); anything this doesn't follow just isn't
-// counted.
-
 struct Val {
     enum Kind { Unknown, Const, Sp } kind = Unknown;
     int64_t v = 0;
@@ -326,7 +296,6 @@ void runBlock(Work& w, size_t b, SpState state, const BinaryImage* image, bool r
                 } else if (!sub && a.kind == Val::Const && c.kind != Val::Unknown) {
                     out = {c.kind, a.v + c.v};
                 }
-                // Constants are 32-bit addresses; SP offsets small signed numbers.
                 if (out.kind == Val::Const) out.v = static_cast<uint32_t>(out.v);
                 if (out.kind == Val::Sp) out.v = static_cast<int32_t>(static_cast<uint32_t>(out.v));
                 setDst(insn, out);
@@ -426,8 +395,6 @@ Work prepare(const GuestFunction& fn, const BinaryImage* image) {
     return w;
 }
 
-// ---- JSON -----------------------------------------------------------------
-
 std::string jsonList(const std::vector<std::string>& items) {
     std::string out = "[";
     for (size_t i = 0; i < items.size(); ++i) {
@@ -480,8 +447,6 @@ std::vector<FunctionFacts> analyzeProgram(const std::vector<GuestFunction>& func
     works.reserve(functions.size());
     for (const auto& fn : functions) works.push_back(prepare(fn, image));
 
-    // Argument registers: a fixed point across the call graph, since a call
-    // reads whatever its callee reads.
     ArgMasks masks;
     for (const auto& fn : functions) masks[fn.entry] = 0;
     std::vector<std::vector<RegSet>> live(works.size());
@@ -568,7 +533,6 @@ std::vector<FunctionFacts> analyzeProgram(const std::vector<GuestFunction>& func
             site.target = insn.op == IROpcode::CallDirect ? insn.target : resolvedTarget(w, c.block, c.insn);
             site.indirect = insn.op != IROpcode::CallDirect;
             if (insn.op == IROpcode::JumpIndirect) {
-                // A tail jump: the callee's result is this function's result.
                 site.tail = true;
                 site.resultReturned = true;
             } else {
@@ -587,9 +551,7 @@ std::vector<FunctionFacts> analyzeProgram(const std::vector<GuestFunction>& func
         }
     }
 
-    // Result use: "used" if any direct caller reads R0 after the call, or
-    // hands it on to a caller of its own whose result is used.
-    std::vector<int> status(functions.size(), 0); // 0 unused, 1 unknown, 2 used
+    std::vector<int> status(functions.size(), 0);
     std::vector<std::vector<size_t>> flowsTo(functions.size());
     std::vector<bool> direct(functions.size(), false);
     std::vector<std::set<uint32_t>> callers(functions.size());
@@ -647,7 +609,6 @@ SplitSummary writeSplitProgram(const std::string& dir, const BinaryImage& image,
     };
     const std::string source = commentSafe(options.sourceName);
 
-    // program.h
     {
         std::vector<uint32_t> entries;
         for (const auto& fn : functions) entries.push_back(fn.entry);
@@ -670,7 +631,6 @@ SplitSummary writeSplitProgram(const std::string& dir, const BinaryImage& image,
         writeFile(root / "program.h", out.str(), summary.files);
     }
 
-    // original/fn_XXXXXXXX.c
     for (size_t i = 0; i < parts.functions.size(); ++i) {
         const auto& fn = parts.functions[i];
         const FunctionFacts& f = facts[i];

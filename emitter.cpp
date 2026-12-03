@@ -83,12 +83,6 @@ std::string regExpr(Reg reg) {
     throw std::runtime_error("emitter: unknown register");
 }
 
-// Renders a temp as a C variable name, namespaced by which block it
-// came from. liftBlock() only guarantees unique temp ids *within* one
-// block's IR - two different blocks each independently start
-// numbering at 0 - so the emitter, which concatenates many blocks
-// into one function, disambiguates by prefixing with the block index
-// rather than re-numbering IR it didn't produce.
 std::string tempName(size_t blockIndex, uint32_t id) {
     return "b" + std::to_string(blockIndex) + "_t" + std::to_string(id);
 }
@@ -130,23 +124,11 @@ uint32_t requireTarget(const std::optional<uint32_t>& target, const char* contex
     return *target;
 }
 
-// Collects every non-const dst across all blocks, in first-seen order,
-// so the emitted function can declare them all up front. Declaring
-// temps at the very top (rather than at first use) sidesteps C's rule
-// against jumping into a variable's scope - every declaration here
-// sits before any label, so every goto in the function is safe.
 struct DeclEntry {
     std::string name;
     IRType type;
 };
 
-// Every address any Jump/BranchIf/Fallthrough in the function actually
-// jumps to. A block whose startPc isn't in this set is never reached
-// by goto - only by falling straight through from the block emitted
-// immediately before it - so labeling it would be a label with no
-// jump to it, which -Werror=unused-label (rightly) rejects. Skipping
-// the label for those is safe precisely because emitFunctionC() never
-// reorders blocks: execution still reaches them by falling through.
 std::unordered_set<uint32_t> collectReferencedTargets(const std::vector<BasicBlock>& blocks) {
     std::unordered_set<uint32_t> targets;
     for (const auto& block : blocks) {
@@ -173,10 +155,6 @@ std::vector<DeclEntry> collectDecls(const std::vector<BasicBlock>& blocks) {
     return decls;
 }
 
-// Loads and stores go through the runtime.h helpers rather than raw
-// pointer casts: guest addresses need translating (region mirrors, RAM
-// vs. hardware registers), and the helpers keep guest memory
-// little-endian regardless of the host.
 void emitLoad(std::ostringstream& out, size_t blockIndex, const IRInstruction& insn,
               const char* helper, const char* context) {
     out << "    " << declExpr(blockIndex, insn.dst, context) << " = " << helper << "(cpu, "
@@ -189,7 +167,6 @@ void emitStore(std::ostringstream& out, size_t blockIndex, const IRInstruction& 
         << valueExpr(blockIndex, insn.b, context) << ");\n";
 }
 
-// Renders `text` as a C string literal.
 std::string cStringLiteral(const std::string& text) {
     std::string out = "\"";
     for (char ch : text) {
@@ -210,9 +187,6 @@ std::string cStringLiteral(const std::string& text) {
     return out + "\"";
 }
 
-// The ops added for Stage 1 check their result type, so a lifter that
-// declares e.g. a Trunc1 result as U32 fails at recompile time instead of
-// producing C that compiles but means something else.
 void requireDstType(const IRInstruction& insn, IRType want, const char* context) {
     if (!insn.dst || insn.dst->type != want) {
         throw std::runtime_error(std::string("emitter: ") + context + " must produce a " +
@@ -220,8 +194,6 @@ void requireDstType(const IRInstruction& insn, IRType want, const char* context)
     }
 }
 
-// Shift counts must be constants 0-31: a C shift by 32 or more is undefined,
-// and a run-time count belongs in a helper that spells out those cases.
 uint32_t requireShiftCount(const IRInstruction& insn, const char* context) {
     if (!insn.b || !insn.b->isConst || insn.b->constU32 > 31) {
         throw std::runtime_error(std::string("emitter: ") + context +
@@ -230,8 +202,6 @@ uint32_t requireShiftCount(const IRInstruction& insn, const char* context) {
     return insn.b->constU32;
 }
 
-// CallHelper names go into the C source verbatim, so only plain
-// identifiers in the runtime's own namespace are accepted.
 const std::string& requireHelperName(const IRInstruction& insn) {
     const std::string& name = insn.text;
     bool ok = name.size() > 4 && name.compare(0, 4, "sh4_") == 0;
@@ -415,9 +385,7 @@ void emitInstruction(std::ostringstream& out, size_t blockIndex, const IRInstruc
             return;
         }
 
-        // Multiplies go through 64-bit arithmetic, so they're defined C for
-        // every operand (a 32-bit unsigned multiply can't overflow there),
-        // and the high word is simply bits 63-32.
+        // Multiplies go through 64-bit arithmetic
         case IROpcode::Mul32:
             requireDstType(insn, IRType::U32, "Mul32");
             out << "    " << declExpr(blockIndex, insn.dst, "Mul32") << " = (uint32_t)((uint64_t)"
@@ -432,8 +400,7 @@ void emitInstruction(std::ostringstream& out, size_t blockIndex, const IRInstruc
                 << valueExpr(blockIndex, insn.b, "MulHiU32.b") << ") >> 32);\n";
             return;
 
-        // Signed: the int32 x int32 product always fits in int64; converting
-        // it to uint64_t is defined (modulo 2^64), so the shift is too.
+        // Signed: the int32 x int32 product always fits in int64
         case IROpcode::MulHiS32:
             requireDstType(insn, IRType::U32, "MulHiS32");
             out << "    " << declExpr(blockIndex, insn.dst, "MulHiS32")
@@ -484,8 +451,7 @@ void emitInstruction(std::ostringstream& out, size_t blockIndex, const IRInstruc
         }
 
         // Sign extension written with unsigned arithmetic only
-        // ((x ^ signbit) - signbit), so it's fully defined C on any
-        // compiler - no implementation-defined narrowing casts.
+        // ((x ^ signbit) - signbit), so it's fully defined C on any compiler
         case IROpcode::SExt8:
             out << "    " << declExpr(blockIndex, insn.dst, "SExt8") << " = (("
                 << valueExpr(blockIndex, insn.a, "SExt8.a") << " & 0xFFu) ^ 0x80u) - 0x80u;\n";
@@ -568,11 +534,7 @@ void emitInstruction(std::ostringstream& out, size_t blockIndex, const IRInstruc
             return;
 
         case IROpcode::ConstU32:
-            // Not currently emitted by liftInstruction()/liftBlock() -
-            // constants are embedded directly into operands instead
-            // (see IRValue::constantU32). Fail loudly rather than
-            // guess which field would hold the value if some future
-            // lifter path starts using it.
+            // Not currently emitted by liftInstruction()/liftBlock()
             throw std::runtime_error("emitter: IROpcode::ConstU32 has no defined lowering yet");
     }
 
@@ -597,10 +559,6 @@ bool isTerminator(IROpcode op) {
            op == IROpcode::FpModeStop || op == IROpcode::FpModeEnd;
 }
 
-// A block with an FPU mode switch must be exactly: [prefix] FpModeSwitch,
-// then groups of FpModeCase markers each followed by a body that ends in a
-// terminator, then FpModeEnd as the block's last instruction. Then no case
-// can fall into the next, and nothing runs after the switch.
 void validateModeSwitch(const BasicBlock& block) {
     const auto& ins = block.instructions;
     size_t sw = ins.size();
@@ -688,13 +646,6 @@ void emitFunctionBody(std::ostringstream& out, const std::vector<BasicBlock>& li
             emitInstruction(out, bi, insn, knownFunctions);
         }
 
-        // liftBlock() always closes a block with a transfer (Jump,
-        // Fallthrough, Return, JumpIndirect, ExitUnrecompiled) or a stop
-        // (Unimplemented). If the IR doesn't, whoever built it never said
-        // where control goes next; falling into the next block's code would
-        // be silently wrong, and a bare return would pretend the function
-        // finished. Stop instead. Correctness never depends on block order
-        // this way.
         if (!isTerminator(block.instructions.back().op)) {
             out << "    sh4_no_successor(0x" << hex8(block.startPc) << "u);\n"
                 << "    return;\n";
@@ -749,10 +700,7 @@ ProgramParts emitProgramParts(const std::vector<GuestFunction>& functions) {
         parts.functions.push_back({fn.entry, functionNameFor(fn.entry), out.str()});
     }
 
-    // Address -> function lookup for calls and jumps whose target is only
-    // known at run time. Keyed by physical address (top 3 bits masked), so
-    // a call through any of the cached/uncached mirrors finds the function.
-    std::vector<std::pair<uint32_t, uint32_t>> table; // (physical, entry)
+    std::vector<std::pair<uint32_t, uint32_t>> table;
     for (uint32_t entry : known) {
         table.emplace_back(entry & 0x1FFFFFFFu, entry);
     }

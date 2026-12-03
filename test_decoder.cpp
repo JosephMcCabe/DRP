@@ -13,7 +13,6 @@ static void dis(uint16_t w, uint32_t pc, const char* expect) {
 }
 
 int main() {
-    // --- existing tests.cpp decode expectations ---
     auto rr = [](uint16_t p, int n, int m) { return uint16_t(p | (n << 8) | (m << 4)); };
     { auto i = decode(rr(0x300C,3,5), 0x1000); CHECK(i.op==Opcode::ADD && *i.rn==3 && *i.rm==5 && !i.isBranch); }
     { auto i = decode(rr(0x3008,1,2), 0x1000); CHECK(i.op==Opcode::SUB); }
@@ -33,7 +32,6 @@ int main() {
       std::printf("coverage: %lu/%lu opcodes, %lu table rows\n", (unsigned long)r.implemented, (unsigned long)r.total, (unsigned long)instructionTable().size()); }
     CHECK(opcodeToString(Opcode::ADD) == "ADD" && opcodeToString(Opcode::BRA) == "BRA" && opcodeToString(Opcode::Invalid) == "Invalid");
 
-    // --- typical Dreamcast prologue/epilogue and common forms ---
     dis(0x2F86, 0, "MOV.L R8,@-R15");
     dis(0x4F22, 0, "STS.L PR,@-R15");
     dis(0x6EF3, 0, "MOV R15,R14");
@@ -62,7 +60,7 @@ int main() {
     dis(0xC202, 0, "MOV.L R0,@(8,GBR)");
     dis(0x021C, 0, "MOV.B @(R0,R1),R2");
     dis(0x0216, 0, "MOV.L R1,@(R0,R2)");
-    dis(0xC9FF, 0, "AND #255,R0");           // zero-extended
+    dis(0xC9FF, 0, "AND #255,R0");            
     dis(0xCD80, 0, "AND.B #128,@(R0,GBR)");
     dis(0xC320, 0, "TRAPA #32");
     dis(0x4110, 0, "DT R1");
@@ -81,7 +79,6 @@ int main() {
     dis(0x406A, 0, "LDS R0,FPSCR");
     dis(0x4F52, 0, "STS.L FPUL,@-R15");
 
-    // --- FPU ---
     dis(0xF12C, 0, "FMOV FR2,FR1");
     dis(0xF128, 0, "FMOV.S @R2,FR1");
     dis(0xF129, 0, "FMOV.S @R2+,FR1");
@@ -104,7 +101,6 @@ int main() {
     dis(0xFBFD, 0, "FRCHG");
     dis(0xF3FD, 0, "FSCHG");
 
-    // --- reserved / SH-4A-only encodings must stay Invalid ---
     const uint16_t invalid[] = {
         0x0000, 0x0001, 0x0010, 0x4014, 0x405E, 0xF00F, 0xF0CD, 0xF0DD, 0xFFFD, 0xF1BD,
         0xF1AD, 0xF1FF, 0xFFFF, 0x0108, /* CLRT with n!=0 */ 0x0063 /* SH-4A MOVLI.L */,
@@ -116,7 +112,6 @@ int main() {
     }
     dis(0xFFFD, 0, ".word 0xFFFD");
 
-    // --- flags ---
     { auto i = decode(0x8D02, 0); CHECK(i.isBranch && i.isConditional && i.hasDelaySlot && !i.isCall); }
     { auto i = decode(0x410B, 0); CHECK(i.isBranch && i.hasDelaySlot && i.isCall && i.isIndirect && !i.target); }
     { auto i = decode(0xB000, 0); CHECK(i.isCall && !i.isIndirect && i.target); }
@@ -128,7 +123,6 @@ int main() {
     { auto i = decode(0x8412, 0); CHECK(*i.disp == 2 && i.accessSize == 1 && *i.rm == 1 && *i.rn == 0); }
     { auto i = decode(0x8132, 0); CHECK(*i.rn == 3 && *i.rm == 0); }
 
-    // Count valid words, for the record.
     size_t valid = 0;
     for (uint32_t w = 0; w < 0x10000; ++w) valid += decode(uint16_t(w), 0).op != Opcode::Invalid;
     std::printf("%lu of 65536 words decode to a valid instruction\n", (unsigned long)valid);

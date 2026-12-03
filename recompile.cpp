@@ -75,7 +75,6 @@ size_t countOccurrences(const std::string& haystack, const std::string& needle) 
     return count;
 }
 
-// Symbol names can come from anywhere; keep the comment well-formed.
 std::string commentSafe(std::string text) {
     for (char& c : text) {
         if (c == '*' || c == '\n' || c == '\r' || static_cast<unsigned char>(c) < 0x20) {
@@ -133,7 +132,6 @@ int main(int argc, char** argv) {
             outPath = "program.c";
         }
 
-        // --- Load --------------------------------------------------------------
         std::vector<uint8_t> bytes = readFileBytes(path);
         BinaryImage image;
         std::vector<uint32_t> entries;
@@ -165,7 +163,6 @@ int main(int argc, char** argv) {
             names[kv.first] = kv.second;
         }
 
-        // --- Recompile ---------------------------------------------------------
         std::vector<GuestFunction> functions = discoverFunctions(image.words, image.baseAddress, entries);
         if (functions.empty()) {
             throw std::runtime_error("the entry point " + hex8(entries[0]) +
@@ -204,7 +201,6 @@ int main(int argc, char** argv) {
             stops = summary.stops;
         }
 
-        // --- Summary -----------------------------------------------------------
         std::cout << "Recompiled " << path << " ->";
         if (!outPath.empty()) std::cout << " " << outPath;
         if (!splitDir.empty()) std::cout << (outPath.empty() ? " " : " and ") << splitDir << "/ (split)";

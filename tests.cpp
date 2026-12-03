@@ -106,10 +106,6 @@ std::vector<IROpcode> opSequence(const BasicBlock& block) {
     return ops;
 }
 
-// ---------------------------------------------------------------------
-// decode() tests
-// ---------------------------------------------------------------------
-
 void test_decode_add() {
     DecodedInstruction insn = decode(wordRnRm(0x300C, 3, 5), 0x1000);
     CHECK_EQ(insn.op, Opcode::ADD);

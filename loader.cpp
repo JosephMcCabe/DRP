@@ -83,7 +83,6 @@ std::vector<uint8_t> readFileBytes(const std::string& path) {
     return std::vector<uint8_t>(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
 }
 
-// --- ELF ---------------------------------------------------------------------
 
 namespace {
 
@@ -176,7 +175,6 @@ ElfProgram parseElf(const std::vector<uint8_t>& bytes) {
     const uint16_t shentsize = r.u16(46, "section header size");
     const uint16_t shnum = r.u16(48, "section header count");
 
-    // --- Code: loadable segments ---------------------------------------------
     std::vector<Segment> segments;
     for (uint32_t i = 0; i < phnum; ++i) {
         const uint64_t ph = phoff + static_cast<uint64_t>(i) * phentsize;
@@ -226,7 +224,6 @@ ElfProgram parseElf(const std::vector<uint8_t>& bytes) {
     program.image.baseAddress = static_cast<uint32_t>(lo);
     program.image.words = packWords(flat, Endianness::Little);
 
-    // --- Function symbols ----------------------------------------------------
     for (uint32_t i = 0; i < shnum && shoff != 0; ++i) {
         const uint64_t sh = shoff + static_cast<uint64_t>(i) * shentsize;
         if (r.u32(sh + 4, "section type") != kShtSymtab) {
